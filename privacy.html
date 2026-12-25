@@ -291,14 +291,14 @@
   <main>
     <div class="prose">
       <h1>Pol&iacute;tica de Privacidad</h1>
-      <p>&Uacute;ltima actualizaci&oacute;n: 7 de mayo de 2026</p>
+      <p>&Uacute;ltima actualizaci&oacute;n: 25 de diciembre de 2026</p>
 
       <h2>1. Informaci&oacute;n que recopilamos</h2>
       <p>Bolsillos NO recopila informaci&oacute;n personal identificable. Tus datos financieros &mdash; cuentas, transacciones, bolsillos, metas, recibos, notas &mdash; se almacenan exclusivamente en tu dispositivo y nunca salen de &eacute;l.</p>
       <p>S&iacute; enviamos a nuestros servidores eventos an&oacute;nimos de uso de la app con el &uacute;nico fin de entender qu&eacute; funciona, qu&eacute; no, y d&oacute;nde la gente abandona los flujos. Estos eventos no contienen datos financieros ni informaci&oacute;n que te identifique &mdash; ver secci&oacute;n 4 para el detalle completo, incluyendo c&oacute;mo desactivarlos.</p>
 
       <h2>2. Almacenamiento de datos</h2>
-      <p>Tus datos se guardan localmente en tu dispositivo. En iOS, est&aacute;n protegidos con iOS Data Protection (encriptaci&oacute;n AES-256 amarrada al passcode del dispositivo, gestionada por el sistema operativo). En Android, usamos encriptaci&oacute;n a nivel de base de datos provista por SQLite3 Multiple Ciphers (sqlite3mc) con AES-256. En ambos casos, ni siquiera nosotros podemos acceder a tu informaci&oacute;n financiera.</p>
+      <p>Tus datos se guardan localmente en tu dispositivo. En iOS, est&aacute;n protegidos con iOS Data Protection (encriptaci&oacute;n AES-256 amarrada al passcode del dispositivo, gestionada por el sistema operativo). En Android, usamos encriptaci&oacute;n a nivel de base de datos provista por SQLite3 Multiple Ciphers (sqlite3mc) con AES-256. En Mac, quedan en la carpeta privada de la app; para cifrarlos en el disco, activa FileVault en Ajustes del Sistema. En todos los casos, ni siquiera nosotros podemos acceder a tu informaci&oacute;n financiera.</p>
 
       <h2>3. Servicios de terceros</h2>
       <p>Bolsillos usa dos servicios externos, con propósitos limitados y sin transmitir tus datos financieros:</p>
@@ -318,11 +318,12 @@
       <p>Si tienes preguntas sobre qu&eacute; eventos espec&iacute;ficos enviamos o quieres que te enviemos la lista completa, esc&iacute;benos a <a href="mailto:soporte@bolsillos.app">soporte@bolsillos.app</a>.</p>
 
       <h2>5. Backups</h2>
-      <p>Si activas los backups en iCloud (funci&oacute;n Pro), tus datos se almacenan en tu cuenta personal de iCloud Drive, protegidos por la seguridad de Apple. Nosotros no tenemos acceso a estos archivos. Los backups locales se guardan en tu dispositivo.</p>
+      <p>Si activas los backups en iCloud (en iPhone y iPad), tus datos se almacenan en tu cuenta personal de iCloud Drive, protegidos por la seguridad de Apple. Nosotros no tenemos acceso a estos archivos. Los backups locales se guardan en tu dispositivo.</p>
 
       <h2>6. Voz y reconocimiento on-device</h2>
       <p>Bolsillos Pro incluye dos funciones que pueden parecer "IA" pero corren completamente en tu dispositivo:</p>
       <p><strong>Transcripci&oacute;n de voz (voice input).</strong> En iOS, usamos Apple Speech Framework con la opci&oacute;n <code>requiresOnDeviceRecognition</code> activada &mdash; el audio nunca sale de tu iPhone.</p>
+      <p>En Mac, usamos el reconocimiento de voz de Apple sin exigir que ocurra en el dispositivo: macOS puede enviar el audio a los servidores de Apple para transcribirlo. Si prefieres evitarlo, registra tus movimientos a mano.</p>
       <p>En Android, el comportamiento depende del modelo de tu dispositivo. Dispositivos modernos con reconocimiento de voz on-device (Pixel 6 y superiores, Galaxy S22 y superiores, y otros equivalentes) procesan el audio localmente. En dispositivos sin esa capacidad, el sistema operativo Android puede enviar el audio temporalmente a Google Speech Services para transcripci&oacute;n &mdash; este comportamiento lo gestiona Android, no Bolsillos. Si esto te incomoda y no est&aacute;s seguro de la capacidad de tu dispositivo, no uses voice input: cualquier transacci&oacute;n se puede registrar manualmente. Bolsillos no almacena ni env&iacute;a a sus servidores el audio ni la transcripci&oacute;n.</p>
       <p><strong>Lectura de recibos (OCR).</strong> Tanto en iOS como en Android usamos Google ML Kit Text Recognition en modo on-device &mdash; el modelo de reconocimiento de texto Latin viene embedded en el bundle de la app y nunca contacta servidores externos. La imagen del recibo se procesa localmente.</p>
       <p>En todos los casos, el reconocimiento solo transcribe audio o texto. <strong>La categor&iacute;a de cada transacci&oacute;n la eliges t&uacute;, siempre.</strong> No usamos LLMs (modelos de lenguaje tipo GPT, Claude, Gemini) para sugerir, categorizar o predecir nada. No mandamos tus transacciones ni patrones de gasto a ning&uacute;n servicio de IA.</p>
@@ -333,7 +334,7 @@
         <li><strong>Desde la app:</strong> Ajustes &rarr; Privacidad y datos &rarr; &ldquo;Borrar todos mis datos&rdquo;. Esta opci&oacute;n pide confirmaci&oacute;n de dos pasos y luego elimina permanentemente todas tus cuentas, bolsillos, transacciones, transferencias, recibos, metas, backups locales y configuraci&oacute;n.</li>
         <li><strong>Desinstalando la app:</strong> al eliminar Bolsillos App de tu dispositivo, todos los datos locales se eliminan permanentemente. No quedan copias en ning&uacute;n servidor porque nunca subimos nada.</li>
       </ol>
-      <p>Si activaste backups en iCloud (funci&oacute;n Pro), esos archivos viven en tu cuenta personal de iCloud Drive, encriptados con una llave derivada de tu contrase&ntilde;a personal v&iacute;a PBKDF2-HMAC-SHA256 (80.000 iteraciones). Puedes eliminarlos desde Ajustes &rarr; iCloud &rarr; Administrar almacenamiento &rarr; Bolsillos en tu dispositivo.</p>
+      <p>Si activaste backups en iCloud (en iPhone y iPad), esos archivos viven en tu cuenta personal de iCloud Drive, encriptados con una llave derivada de tu contrase&ntilde;a personal v&iacute;a PBKDF2-HMAC-SHA256 (80.000 iteraciones). Puedes eliminarlos desde Ajustes &rarr; iCloud &rarr; Administrar almacenamiento &rarr; Bolsillos en tu dispositivo.</p>
       <p>Si tuviste una suscripci&oacute;n Bolsillos Pro gestionada por Apple a trav&eacute;s de RevenueCat, RevenueCat conserva un identificador an&oacute;nimo asociado a tu Apple ID por temas de cumplimiento de pagos. Puedes solicitarnos por correo a <a href="mailto:soporte@bolsillos.app">soporte@bolsillos.app</a> que iniciemos el proceso de eliminaci&oacute;n de ese identificador.</p>
 
       <h2>8. Datos de menores</h2>
