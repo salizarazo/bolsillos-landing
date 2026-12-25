@@ -301,12 +301,13 @@
       <p>Your data is saved locally on your device. On iOS, it is protected with iOS Data Protection (AES-256 encryption tied to the device passcode, managed by the operating system). On Android, we use database-layer encryption provided by SQLite3 Multiple Ciphers (sqlite3mc) with AES-256. On Mac, it stays in the app's private folder; to encrypt it on disk, turn on FileVault in System Settings. In all cases, not even we can access your financial information.</p>
 
       <h2>3. Third-party services</h2>
-      <p>Bolsillos uses two external services with limited purposes and without transmitting your financial data:</p>
+      <p>Bolsillos uses three external services with limited purposes and without transmitting your financial data:</p>
       <ul>
         <li><strong>RevenueCat</strong> &mdash; Processes in-app subscription payments. Only receives an anonymous Apple purchase identifier necessary to manage your subscription. Does not receive your transactions or financial data.</li>
         <li><strong>Supabase</strong> &mdash; Tracks limited-cohort programs (Founder, Pioneer cohorts), the referral program, and anonymous usage events (see section 4). Only receives: the purchased SKU, referral codes, and anonymous events composed of a SHA-256 device_hash + an event name from a closed whitelist + a payload with no PII. Does not receive your transactions, amounts, payees, or pocket names. Data lives on Bolsillos-owned servers in Supabase, protected by Row Level Security.</li>
+        <li><strong>Frankfurter</strong> &mdash; Provides exchange rates when you have accounts in other currencies. Only receives the currency codes (for example, USD and COP) and, as with any internet connection, your IP address. Does not receive amounts or transactions.</li>
       </ul>
-      <p>You can review the privacy policies of RevenueCat and Supabase on their respective websites.</p>
+      <p>You can review the privacy policies of RevenueCat, Supabase and Frankfurter on their respective websites.</p>
 
       <h2>4. Anonymous analytics, no tracking</h2>
       <p>To improve the app we need to know which parts get used, which don't, and where users abandon flows. For that we send anonymous events to our servers. Here is exactly what we collect:</p>
@@ -321,20 +322,20 @@
       <p>If you enable iCloud backups (on iPhone and iPad), your data is stored in your personal iCloud Drive account, protected by Apple's security. We have no access to these files. Local backups are stored on your device.</p>
 
       <h2>6. Voice and on-device recognition</h2>
-      <p>Bolsillos Pro includes two features that may look like "AI" but run entirely on your device:</p>
+      <p>Bolsillos Pro includes two features that may look like "AI". This is what happens with the audio and photos:</p>
       <p><strong>Voice input.</strong> On iOS, we use Apple Speech Framework with <code>requiresOnDeviceRecognition</code> enabled &mdash; audio never leaves your iPhone.</p>
       <p>On Mac, we use Apple's speech recognition without requiring it to run on the device: macOS may send audio to Apple's servers to transcribe it. If you'd rather avoid this, enter your transactions manually.</p>
       <p>On Android, behavior depends on your device model. Modern devices with on-device speech recognition (Pixel 6 and newer, Galaxy S22 and newer, and equivalent models) process audio locally. On devices without that capability, the Android operating system may temporarily send audio to Google Speech Services for transcription &mdash; this behavior is governed by Android, not by Bolsillos. If this concerns you and you're unsure of your device's capability, don't use voice input: any transaction can be entered manually. Bolsillos does not store or send to its servers either the audio or the transcription.</p>
       <p><strong>Receipt scanning (OCR).</strong> Both on iOS and Android we use Google ML Kit Text Recognition in on-device mode &mdash; the Latin text recognition model is embedded in the app bundle and never contacts external servers. The receipt image is processed locally.</p>
-      <p>In all cases, recognition only transcribes audio or text. <strong>You always choose the category of each transaction.</strong> Neither voice nor receipts use language models like GPT, Claude or Gemini.</p>
+      <p>In all cases, recognition only transcribes audio or text. <strong>The app may suggest the envelope; you review it before saving.</strong> Neither voice nor receipts use language models like GPT, Claude or Gemini.</p>
 
       <h3 id="ia">Connect with AI (optional)</h3>
       <p>Starting with version 2.0 you can use your Bolsillos data with an artificial intelligence assistant. Bolsillos doesn't send anything to an AI on its own: it only happens if you decide so.</p>
       <ul>
-        <li><strong>On iPhone and iPad</strong>, Bolsillos prepares a summary of your envelopes, goals and totals, and you share it with the app you choose. Your transactions are only included if you turn on that option.</li>
-        <li><strong>On Mac</strong>, the connection is off by default. If you turn it on and install the extension, the Claude app can read a summary of your envelopes, goals, totals and account names. Transactions, net worth and recording purchases are separate permissions, also off by default. While it is on, the extension can read the latest summary even if Bolsillos is closed or locked.</li>
+        <li><strong>On iPhone and iPad</strong>, Bolsillos prepares a summary of your envelopes, goals and totals, and you share it with the app you choose. Your transactions, with date, merchant and account, are only included if you turn on that option.</li>
+        <li><strong>On Mac</strong>, the connection is off by default. If you turn it on and install the extension, the Claude app can read a summary: your envelopes and goals, each month's totals, the indicators in Reports and your account names. Your transactions (date, merchant, account, amount and status) and your net worth are separate permissions, also off by default. So is recording purchases and suggesting changes: if you allow it, Claude also sees the purchases waiting for your review and the changes it suggested. While it is on, the extension can read the latest summary even if Bolsillos is closed or locked.</li>
       </ul>
-      <p>Whatever you share or the AI looks up reaches its provider (for example, Anthropic, the company behind Claude) and falls under that provider's privacy policy. Bolsillos doesn't receive your conversations or a copy of that data. Turning off the connection on Mac deletes the summary, but not what is already in your chats: you delete that in the AI app.</p>
+      <p>Whatever you share or the AI looks up reaches its provider (for example, Anthropic, the company behind Claude) and falls under that provider's privacy policy. Bolsillos doesn't receive your conversations or a copy of that data. Turning off the connection on Mac deletes the summary, but not what is already in your chats or the PDF reports saved in Downloads: you delete those yourself.</p>
 
       <h2 id="data-deletion">7. How to delete your data</h2>
       <p>Since your data lives on your device, you can delete it at any time in two ways:</p>
