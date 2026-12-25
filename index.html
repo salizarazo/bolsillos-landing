@@ -3,21 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bolsillos &mdash; Organiza tu plata | App de finanzas para Colombia</title>
-  <meta name="description" content="La app de finanzas personales para freelancers e independientes en Colombia. Organiza tu plata en bolsillos, registra gastos con tu voz. Sin Excel.">
+  <title>Bolsillos: app de finanzas personales y presupuesto en Colombia</title>
+  <meta name="description" content="App de finanzas personales para organizar tu presupuesto en bolsillos, controlar tus gastos y preguntarle a Claude por tu dinero. Hecha en Colombia para ingresos variables.">
+
+  <link rel="canonical" href="https://www.bolsillos.app/">
+  <link rel="alternate" hreflang="es" href="https://www.bolsillos.app/">
+  <link rel="alternate" hreflang="en" href="https://www.bolsillos.app/en/">
+  <link rel="alternate" hreflang="x-default" href="https://www.bolsillos.app/">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Bolsillos","description":"App de finanzas personales para organizar tu presupuesto en bolsillos, controlar tus gastos y preguntarle a Claude por tu dinero. Hecha en Colombia para ingresos variables.","applicationCategory":"FinanceApplication","operatingSystem":"iOS, iPadOS, macOS","inLanguage":["es","en"],"url":"https://www.bolsillos.app/","downloadUrl":"https://apps.apple.com/app/id6760193935","offers":{"@type":"Offer","price":"0","priceCurrency":"COP"}}
+  </script>
 
   <!-- Smart App Banner — prompts iOS Safari visitors to get the app from the App Store -->
   <meta name="apple-itunes-app" content="app-id=6760193935">
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Bolsillos &mdash; Organiza tu plata">
-  <meta property="og:description" content="La app de finanzas personales para freelancers e independientes en Colombia. Organiza tu plata en bolsillos, registra gastos con tu voz. Sin Excel.">
+  <meta property="og:title" content="Bolsillos &mdash; Organiza tu dinero">
+  <meta property="og:description" content="App de finanzas personales para organizar tu presupuesto en bolsillos, controlar tus gastos y preguntarle a Claude por tu dinero. Hecha en Colombia para ingresos variables.">
   <meta property="og:url" content="https://bolsillos.app">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="https://www.bolsillos.app/images/reporte-pdf.png">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Bolsillos &mdash; Organiza tu plata">
+  <meta name="twitter:title" content="Bolsillos &mdash; Organiza tu dinero">
   <meta name="twitter:description" content="La app de finanzas personales para freelancers e independientes en Colombia. Sin Excel. Sin complicaciones.">
 
   <!-- Privacy-friendly analytics by Plausible -->
@@ -812,6 +821,24 @@
       margin-top: 8px;
     }
 
+    .chat-demo {
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
+      padding: 20px;
+      background: var(--papel);
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(43,107,133,0.12);
+      flex-shrink: 0;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+    .chat-demo p { border-radius: 16px; padding: 12px 16px; margin-bottom: 12px; }
+    .chat-demo .yo { background: var(--azul-oscuro); color: var(--blanco); margin-left: 32px; }
+    .chat-demo .ia { background: var(--blanco); color: var(--texto); margin-right: 16px; }
+    .chat-demo small { display: block; text-align: center; color: #6B6B5F; }
+    .feature-text a { color: var(--azul-oscuro); font-weight: 600; }
+
     /* ===== FOOTER ===== */
     .footer {
       background: var(--papel);
@@ -969,8 +996,8 @@
 
   <!-- ===== HERO ===== -->
   <section class="hero">
-    <h1><span id="hero-rotate">Organiza tu plata</span></h1>
-    <p class="subtitle">No es un bolsillo de banco. Es el m&eacute;todo para freelancers e independientes que organizan toda su plata &mdash;Nequi, Bancolombia, efectivo, d&oacute;lares&mdash; antes de gastarla.</p>
+    <h1><span id="hero-rotate">Organiza tu dinero</span></h1>
+    <p class="subtitle">No es un bolsillo de banco. Es el m&eacute;todo para freelancers e independientes que organizan todo su dinero &mdash;Nequi, Bancolombia, efectivo, d&oacute;lares&mdash; antes de gastarlo.</p>
     <div class="hero-ctas">
       <a href="https://apps.apple.com/app/id6760193935" class="btn-appstore-badge" target="_blank" rel="noopener" aria-label="Descargar Bolsillos en el App Store">
         <img src="appstore/download-on-app-store-es.svg" alt="Desc&aacute;rgalo en el App Store" width="156" height="52">
@@ -1000,7 +1027,7 @@
       <div class="step-card">
         <div class="emoji">&#x1F4B0;</div>
         <h3>Registra tu ingreso</h3>
-        <p>&iquest;Te lleg&oacute; plata? Dile a la app cu&aacute;nto y de d&oacute;nde.</p>
+        <p>&iquest;Te lleg&oacute; dinero? Dile a la app cu&aacute;nto y de d&oacute;nde.</p>
       </div>
       <div class="step-card">
         <div class="emoji">&#x1F4C2;</div>
@@ -1028,10 +1055,30 @@
     <div class="features-inner">
 
       <div class="feature-row">
-        <img src="images/screenshot-budget.png" alt="Organiza tu plata en bolsillos" class="feature-screenshot" loading="lazy">
+        <div class="chat-demo">
+          <p class="yo">&iquest;C&oacute;mo voy este mes con mi dinero?</p>
+          <p class="ia">Has gastado $3.278.000, el 57,5 % de lo que te entr&oacute;. Restaurantes est&aacute; $225.000 en rojo. Lo puedes cubrir con dinero de otro bolsillo.</p>
+          <small>Ejemplo con datos inventados</small>
+        </div>
+        <div class="feature-text">
+          <h3>Preg&uacute;ntale a Claude por tu dinero</h3>
+          <p>Claude es un asistente de inteligencia artificial. Desde tu iPhone o tu iPad le compartes un resumen. En tu Mac lo conectas con Bolsillos y, con Pro, tambi&eacute;n registra tus compras y te propone cambios. T&uacute; decides qu&eacute; compartes. <a href="claude.html">Mira c&oacute;mo se conecta</a></p>
+        </div>
+      </div>
+
+      <div class="feature-row reverse">
+        <img src="images/reporte-pdf.png" alt="Reporte del mes en PDF con datos de prueba" class="feature-screenshot" style="max-width:340px" loading="lazy">
+        <div class="feature-text">
+          <h3>Tu mes en un PDF</h3>
+          <p>Cu&aacute;nto entr&oacute;, cu&aacute;nto gastaste, qu&eacute; bolsillos necesitan atenci&oacute;n y c&oacute;mo te fue frente a los meses anteriores. El del mes es gratis; el del a&ntilde;o viene con Pro.</p>
+        </div>
+      </div>
+
+      <div class="feature-row">
+        <img src="images/screenshot-budget.png" alt="Organiza tu dinero en bolsillos" class="feature-screenshot" loading="lazy">
         <div class="feature-text">
           <h3>Cada peso tiene su bolsillo</h3>
-          <p>Asigna tu plata apenas llega. Gastos fijos, mercado, ahorro &mdash; todo separado antes de que te lo gastes sin darte cuenta.</p>
+          <p>Asigna tu dinero apenas llega. Gastos fijos, mercado, ahorro &mdash; todo separado antes de que te lo gastes sin darte cuenta.</p>
         </div>
       </div>
 
@@ -1046,7 +1093,7 @@
       <div class="feature-row">
         <img src="images/screenshot-reports.png" alt="Reportes de gastos" class="feature-screenshot" loading="lazy">
         <div class="feature-text">
-          <h3>Entiende tu plata</h3>
+          <h3>Entiende tu dinero</h3>
           <p>Reportes claros: a d&oacute;nde se va, cu&aacute;nto ahorras, tu ritmo de gasto. Sin jerga financiera.</p>
         </div>
       </div>
@@ -1062,8 +1109,8 @@
       <div class="feature-row">
         <img src="images/screenshot-privacy.png" alt="Privacidad y seguridad" class="feature-screenshot" loading="lazy">
         <div class="feature-text">
-          <h3>100% privada y local</h3>
-          <p>Tus datos se quedan en tu celular. Encriptados. Sin nube. Sin rastreo. Tu informaci&oacute;n es solo tuya.</p>
+          <h3>Privada por defecto</h3>
+          <p>Tus datos financieros se quedan en tu dispositivo. No los subimos a nuestros servidores ni los vendemos. Solo salen si t&uacute; los compartes.</p>
         </div>
       </div>
 
@@ -1116,8 +1163,9 @@
         <ul class="pricing-features">
           <li>2 cuentas</li>
           <li>5 grupos de bolsillos</li>
-          <li>50 transacciones/mes</li>
-          <li>Reportes b&aacute;sicos</li>
+          <li>100 movimientos/mes</li>
+          <li>Reportes y PDF del mes</li>
+          <li>Preguntarle a Claude por tu dinero</li>
           <li>Metas</li>
           <li>Backup local</li>
         </ul>
@@ -1138,17 +1186,19 @@
           <li>Todo lo de Gratis sin l&iacute;mites</li>
           <li class="separator">M&aacute;s:</li>
           <li>Cuentas y bolsillos ilimitados</li>
-          <li>Transacciones ilimitadas</li>
-          <li>Entrada por voz</li>
+          <li>Movimientos ilimitados</li>
+          <li>Claude registra tus compras desde tu Mac</li>
+          <li>Reporte anual en PDF</li>
+          <li>Registro por voz o con un recibo</li>
           <li>Tu A&ntilde;o en Bolsillos</li>
           <li>Iconos y temas</li>
           <li>Backup en iCloud</li>
-          <li>Import desde YNAB</li>
+          <li>Importar de tu banco o de YNAB</li>
         </ul>
         <a href="https://apps.apple.com/app/id6760193935" class="btn-appstore-badge btn-appstore-card" target="_blank" rel="noopener" aria-label="Descargar Bolsillos en el App Store">
           <img src="appstore/download-on-app-store-es.svg" alt="Desc&aacute;rgalo en el App Store" width="156" height="52">
         </a>
-        <p class="trial-text" id="pro-trial">3 meses gratis con plan anual</p>
+        <p class="trial-text" id="pro-trial">30 d&iacute;as gratis</p>
       </div>
 
     </div>
@@ -1197,19 +1247,29 @@
           <span class="faq-toggle"></span>
         </div>
         <div class="faq-answer">
-          No. Los bolsillos de un banco son compartimentos para separar plata dentro de ese banco espec&iacute;fico. Bolsillos App es algo distinto: un m&eacute;todo para planear y organizar TODA tu plata &mdash;la que tienes en Bancolombia, en Davivienda, en Nequi, en efectivo, en d&oacute;lares&mdash; antes de gastarla.<br><br>
-          Si tu plata est&aacute; repartida entre varios lugares (t&iacute;pico cuando eres freelancer o tienes ingresos variables), Bolsillos App te da una vista &uacute;nica. Los bolsillos de tu banco solo ven la plata que est&aacute; en ese banco.<br><br>
-          Bolsillos App no compite con los bolsillos de tu banco &mdash; los complementa. Si tienes ahorros con rentabilidad en alg&uacute;n banco, siguen ah&iacute;; Bolsillos App te ayuda a saber cu&aacute;nta plata tienes disponible para gastar este mes sin tocarlos.
+          No. Los bolsillos de un banco son compartimentos para separar dinero dentro de ese banco espec&iacute;fico. Bolsillos App es algo distinto: un m&eacute;todo para planear y organizar TODO tu dinero &mdash;el que tienes en Bancolombia, en Davivienda, en Nequi, en efectivo, en d&oacute;lares&mdash; antes de gastarlo.<br><br>
+          Si tu dinero est&aacute; repartido entre varios lugares (t&iacute;pico cuando eres freelancer o tienes ingresos variables), Bolsillos App te da una vista &uacute;nica. Los bolsillos de tu banco solo ven el dinero que est&aacute; en ese banco.<br><br>
+          Bolsillos App no compite con los bolsillos de tu banco &mdash; los complementa. Si tienes ahorros con rentabilidad en alg&uacute;n banco, siguen ah&iacute;; Bolsillos App te ayuda a saber cu&aacute;nto dinero tienes disponible para gastar este mes sin tocarlos.
         </div>
       </div>
 
       <div class="faq-item">
         <div class="faq-question">
-          <span>&iquest;Es seguro usar Bolsillos App con mi plata?</span>
+          <span>&iquest;Bolsillos usa inteligencia artificial?</span>
           <span class="faq-toggle"></span>
         </div>
         <div class="faq-answer">
-          S&iacute;, 100%. Toda tu informaci&oacute;n se guarda localmente en tu celular, encriptada con AES-256. No hay servidor nuestro que la almacene, no hay nube, no hay rastreo. Ni nosotros podemos ver tus datos.
+          Solo si t&uacute; quieres. Puedes compartirle tu resumen a Claude, o conectarlo en tu Mac, para preguntarle por tu dinero. Bolsillos no le env&iacute;a nada a una IA por su cuenta, y sin ella la app funciona igual. <a href="claude.html">As&iacute; se conecta</a>.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>&iquest;Es seguro usar Bolsillos App con mi dinero?</span>
+          <span class="faq-toggle"></span>
+        </div>
+        <div class="faq-answer">
+          S&iacute;. Tu informaci&oacute;n financiera se guarda en tu dispositivo y no en un servidor nuestro: ni nosotros podemos verla. Solo sale si t&uacute; la compartes, por ejemplo con un respaldo en tu iCloud o con una IA. El detalle est&aacute; en la <a href="privacy.html">pol&iacute;tica de privacidad</a>.
         </div>
       </div>
 
@@ -1239,17 +1299,17 @@
           <span class="faq-toggle"></span>
         </div>
         <div class="faq-answer">
-          S&iacute;. Con el plan mensual tienes 15 d&iacute;as gratis. Con el plan anual, 3 meses gratis. Sin tarjeta de cr&eacute;dito requerida para iniciar.
+          S&iacute;. Tienes 30 d&iacute;as gratis con el plan mensual o el anual. Si cancelas antes de que terminen, no pagas nada.
         </div>
       </div>
 
       <div class="faq-item">
         <div class="faq-question">
-          <span>&iquest;Solo funciona en iPhone?</span>
+          <span>&iquest;En qu&eacute; dispositivos funciona?</span>
           <span class="faq-toggle"></span>
         </div>
         <div class="faq-answer">
-          Saldr&aacute; primero en iOS. Android est&aacute; en camino &mdash; deja tu correo en la secci&oacute;n de abajo y te avisamos apenas cada una est&eacute; lista.
+          En iPhone, iPad y Mac con chip Apple. Cada dispositivo guarda sus propios datos; ya estamos trabajando para que se sincronicen. Android est&aacute; en camino: deja tu correo en la secci&oacute;n de abajo y te avisamos.
         </div>
       </div>
 
@@ -1269,7 +1329,7 @@
           <span class="faq-toggle"></span>
         </div>
         <div class="faq-answer">
-          No todav&iacute;a. Registrar los gastos manualmente (o con voz) es parte de la experiencia &mdash; te mantiene consciente de tu plata. La conexi&oacute;n con Open Finance est&aacute; en el roadmap para 2027.
+          No todav&iacute;a. Registrar los gastos manualmente (o con voz) es parte de la experiencia &mdash; te mantiene consciente de tu dinero. La conexi&oacute;n con Open Finance est&aacute; en el roadmap para 2027.
         </div>
       </div>
 
@@ -1278,7 +1338,7 @@
 
   <!-- ===== CTA FINAL + WAITLIST ===== -->
   <section class="cta-final" id="waitlist">
-    <h2>Tu plata merece un sistema que funcione</h2>
+    <h2>Tu dinero merece un sistema que funcione</h2>
     <p class="sub">No otro mes haciendo c&aacute;lculos mentales. No otra hoja de Excel.</p>
 
     <hr class="cta-divider">
@@ -1301,7 +1361,7 @@
     <div class="bolo-pill-center" style="margin-top:32px;">
       <div class="bolo-pill">
         <img src="images/bolo_avatar.png" alt="Bolo">
-        <div class="bolo-bubble">Bolo dice: lo peor que puede pasar es que organices tu plata. Lo mejor&hellip; bueno, eso lo decides t&uacute;.</div>
+        <div class="bolo-bubble">Bolo dice: lo peor que puede pasar es que organices tu dinero. Lo mejor&hellip; bueno, eso lo decides t&uacute;.</div>
       </div>
     </div>
   </section>
@@ -1316,6 +1376,7 @@
           <ul>
             <li><a href="#caracteristicas">Caracter&iacute;sticas</a></li>
             <li><a href="#precios">Precios</a></li>
+            <li><a href="claude.html">Conectar con Claude</a></li>
             <li><a href="https://apps.apple.com/app/id6760193935" target="_blank" rel="noopener">iOS &mdash; App Store</a></li>
             <li><a href="#android">Android (pronto)</a></li>
           </ul>
@@ -1355,7 +1416,7 @@
   <script>
     // --- Hero headline rotation ---
     (function() {
-      var headlines = ['Organiza tu plata', 'Gasta sin culpa', 'Ahorra tranquilo'];
+      var headlines = ['Organiza tu dinero', 'Gasta sin culpa', 'Ahorra tranquilo'];
       var idx = 0;
       var el = document.getElementById('hero-rotate');
       if (!el) return;
@@ -1397,14 +1458,14 @@
         btnMensual.classList.add('active');
         btnAnual.classList.remove('active');
         proPrice.innerHTML = '$19.900/mes';
-        proTrial.textContent = '15 d\u00edas gratis';
+        proTrial.textContent = '30 d\u00edas gratis';
       });
 
       btnAnual.addEventListener('click', function() {
         btnAnual.classList.add('active');
         btnMensual.classList.remove('active');
         proPrice.innerHTML = '$199.900/a\u00f1o<span>$16.658/mes</span>';
-        proTrial.textContent = '3 meses gratis con plan anual';
+        proTrial.textContent = '30 d&iacute;as gratis';
       });
     })();
 

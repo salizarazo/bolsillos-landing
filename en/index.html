@@ -6,6 +6,14 @@
   <title>Bolsillos &mdash; Organize your money | Personal finance app from Colombia</title>
   <meta name="description" content="The personal finance app for freelancers and independent workers. Organize your money into envelopes, log expenses with your voice. No spreadsheets.">
 
+  <link rel="canonical" href="https://www.bolsillos.app/en/">
+  <link rel="alternate" hreflang="es" href="https://www.bolsillos.app/">
+  <link rel="alternate" hreflang="en" href="https://www.bolsillos.app/en/">
+  <link rel="alternate" hreflang="x-default" href="https://www.bolsillos.app/">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Bolsillos","description":"Personal finance app to organize your budget into envelopes, track your spending and ask Claude about your money.","applicationCategory":"FinanceApplication","operatingSystem":"iOS, iPadOS, macOS","inLanguage":["es","en"],"url":"https://www.bolsillos.app/en/","downloadUrl":"https://apps.apple.com/app/id6760193935","offers":{"@type":"Offer","price":"0","priceCurrency":"COP"}}
+  </script>
+
   <!-- Smart App Banner — prompts iOS Safari visitors to get the app from the App Store -->
   <meta name="apple-itunes-app" content="app-id=6760193935">
 
@@ -14,6 +22,7 @@
   <meta property="og:description" content="The personal finance app for freelancers and independent workers. Organize your money into envelopes, log expenses with your voice. No spreadsheets.">
   <meta property="og:url" content="https://bolsillos.app/en/">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="https://www.bolsillos.app/images/reporte-pdf.png">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
@@ -812,6 +821,24 @@
       margin-top: 8px;
     }
 
+    .chat-demo {
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
+      padding: 20px;
+      background: var(--papel);
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(43,107,133,0.12);
+      flex-shrink: 0;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+    .chat-demo p { border-radius: 16px; padding: 12px 16px; margin-bottom: 12px; }
+    .chat-demo .yo { background: var(--azul-oscuro); color: var(--blanco); margin-left: 32px; }
+    .chat-demo .ia { background: var(--blanco); color: var(--texto); margin-right: 16px; }
+    .chat-demo small { display: block; text-align: center; color: #6B6B5F; }
+    .feature-text a { color: var(--azul-oscuro); font-weight: 600; }
+
     /* ===== FOOTER ===== */
     .footer {
       background: var(--papel);
@@ -1028,6 +1055,26 @@
     <div class="features-inner">
 
       <div class="feature-row">
+        <div class="chat-demo">
+          <p class="yo">How am I doing with my money this month?</p>
+          <p class="ia">You have spent $3,278,000, which is 57.5% of what came in. Restaurants is $225,000 in the red. You can cover it with money from another envelope.</p>
+          <small>Example with made-up data, in Colombian pesos</small>
+        </div>
+        <div class="feature-text">
+          <h3>Ask Claude about your money</h3>
+          <p>Claude is an artificial intelligence assistant. From your iPhone or iPad you share a summary with it. On your Mac you connect it to Bolsillos and, with Pro, it also records your purchases and suggests changes. You decide what you share. <a href="claude.html">See how to connect it</a></p>
+        </div>
+      </div>
+
+      <div class="feature-row reverse">
+        <img src="../images/reporte-pdf.png" alt="Monthly PDF report with test data" class="feature-screenshot" style="max-width:340px" loading="lazy">
+        <div class="feature-text">
+          <h3>Your month in a PDF</h3>
+          <p>How much came in, how much you spent, which envelopes need attention and how you did compared to previous months. The monthly one is free; the yearly one comes with Pro.</p>
+        </div>
+      </div>
+
+      <div class="feature-row">
         <img src="../images/screenshot-budget.png" alt="Organize your money into envelopes" class="feature-screenshot" loading="lazy">
         <div class="feature-text">
           <h3>Every dollar has its envelope</h3>
@@ -1062,8 +1109,8 @@
       <div class="feature-row">
         <img src="../images/screenshot-privacy.png" alt="Privacy and security" class="feature-screenshot" loading="lazy">
         <div class="feature-text">
-          <h3>100% private and local</h3>
-          <p>Your data stays on your phone. Encrypted. No cloud. No tracking. Your information is yours alone.</p>
+          <h3>Private by default</h3>
+          <p>Your financial data stays on your device. We don&rsquo;t upload it to our servers or sell it. It only leaves if you share it.</p>
         </div>
       </div>
 
@@ -1116,8 +1163,9 @@
         <ul class="pricing-features">
           <li>2 accounts</li>
           <li>5 envelope groups</li>
-          <li>50 transactions/month</li>
-          <li>Basic reports</li>
+          <li>100 transactions/month</li>
+          <li>Reports and monthly PDF</li>
+          <li>Ask Claude about your money</li>
           <li>Goals</li>
           <li>Local backup</li>
         </ul>
@@ -1139,16 +1187,18 @@
           <li class="separator">Plus:</li>
           <li>Unlimited accounts and envelopes</li>
           <li>Unlimited transactions</li>
-          <li>Voice input</li>
+          <li>Claude records your purchases from your Mac</li>
+          <li>Yearly report in PDF</li>
+          <li>Log by voice or with a receipt</li>
           <li>Your Year in Bolsillos</li>
           <li>Icons and themes</li>
           <li>iCloud backup</li>
-          <li>YNAB import</li>
+          <li>Import from your bank or YNAB</li>
         </ul>
         <a href="https://apps.apple.com/app/id6760193935" class="btn-appstore-badge btn-appstore-card" target="_blank" rel="noopener" aria-label="Download Bolsillos on the App Store">
           <img src="../appstore/download-on-app-store-en.svg" alt="Download on the App Store" width="156" height="52">
         </a>
-        <p class="trial-text" id="pro-trial">3 months free with annual plan</p>
+        <p class="trial-text" id="pro-trial">30 days free</p>
       </div>
 
     </div>
@@ -1205,11 +1255,21 @@
 
       <div class="faq-item">
         <div class="faq-question">
+          <span>Does Bolsillos use artificial intelligence?</span>
+          <span class="faq-toggle"></span>
+        </div>
+        <div class="faq-answer">
+          Only if you want it to. You can share your summary with Claude, or connect it on your Mac, to ask about your money. Bolsillos doesn&rsquo;t send anything to an AI on its own, and the app works the same without it. <a href="claude.html">How to connect it</a>.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
           <span>Is it safe to use Bolsillos App with my money?</span>
           <span class="faq-toggle"></span>
         </div>
         <div class="faq-answer">
-          Yes, 100%. All your information is stored locally on your phone, encrypted with AES-256. There&rsquo;s no server of ours that stores it, no cloud, no tracking. Not even we can see your data.
+          Yes. Your financial information is stored on your device, not on a server of ours: not even we can see it. It only leaves if you share it, for example with an iCloud backup or with an AI. See the <a href="privacy.html">privacy policy</a> for details.
         </div>
       </div>
 
@@ -1239,7 +1299,7 @@
           <span class="faq-toggle"></span>
         </div>
         <div class="faq-answer">
-          Yes. With the monthly plan you get 15 days free. With the annual plan, 3 months free. No credit card required to start.
+          Yes. You get 30 days free with the monthly or the annual plan. If you cancel before they end, you pay nothing.
         </div>
       </div>
 
@@ -1316,6 +1376,7 @@
           <ul>
             <li><a href="#features">Features</a></li>
             <li><a href="#pricing">Pricing</a></li>
+            <li><a href="claude.html">Connect to Claude</a></li>
             <li><a href="https://apps.apple.com/app/id6760193935" target="_blank" rel="noopener">iOS &mdash; App Store</a></li>
             <li><a href="#android">Android (coming soon)</a></li>
           </ul>
@@ -1397,14 +1458,14 @@
         btnMensual.classList.add('active');
         btnAnual.classList.remove('active');
         proPrice.innerHTML = '$4.99/month';
-        proTrial.textContent = '15 days free';
+        proTrial.textContent = '30 days free';
       });
 
       btnAnual.addEventListener('click', function() {
         btnAnual.classList.add('active');
         btnMensual.classList.remove('active');
         proPrice.innerHTML = '$49.99/year<span>~$4.17/month</span>';
-        proTrial.textContent = '3 months free with annual plan';
+        proTrial.textContent = '30 days free';
       });
     })();
 

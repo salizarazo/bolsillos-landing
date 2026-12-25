@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy Policy &mdash; Bolsillos</title>
-  <meta name="description" content="Bolsillos privacy policy. Your financial data stays on your device, always.">
+  <meta name="description" content="Bolsillos privacy policy. Your financial data stays on your device unless you share it.">
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -294,7 +294,7 @@
       <p>Last updated: December 25, 2026</p>
 
       <h2>1. Information we collect</h2>
-      <p>Bolsillos does NOT collect personally identifiable information. Your financial data &mdash; accounts, transactions, pockets, goals, receipts, notes &mdash; is stored exclusively on your device and never leaves it.</p>
+      <p>Bolsillos does NOT collect personally identifiable information. Your financial data &mdash; accounts, transactions, pockets, goals, receipts, notes &mdash; is stored on your device. Bolsillos doesn't send it to its servers. It only leaves if you share it, for example by backing up to your iCloud, exporting a file or using &ldquo;Connect with AI&rdquo; (see <a href="#ia">Connect with AI</a>).</p>
       <p>We do send anonymous app usage events to our servers for the sole purpose of understanding which features work, which don't, and where users abandon flows. These events contain no financial data and no information that identifies you &mdash; see section 4 for the full detail, including how to disable them.</p>
 
       <h2>2. Data storage</h2>
@@ -326,13 +326,21 @@
       <p>On Mac, we use Apple's speech recognition without requiring it to run on the device: macOS may send audio to Apple's servers to transcribe it. If you'd rather avoid this, enter your transactions manually.</p>
       <p>On Android, behavior depends on your device model. Modern devices with on-device speech recognition (Pixel 6 and newer, Galaxy S22 and newer, and equivalent models) process audio locally. On devices without that capability, the Android operating system may temporarily send audio to Google Speech Services for transcription &mdash; this behavior is governed by Android, not by Bolsillos. If this concerns you and you're unsure of your device's capability, don't use voice input: any transaction can be entered manually. Bolsillos does not store or send to its servers either the audio or the transcription.</p>
       <p><strong>Receipt scanning (OCR).</strong> Both on iOS and Android we use Google ML Kit Text Recognition in on-device mode &mdash; the Latin text recognition model is embedded in the app bundle and never contacts external servers. The receipt image is processed locally.</p>
-      <p>In all cases, recognition only transcribes audio or text. <strong>You always choose the category of each transaction.</strong> We don't use LLMs (language models like GPT, Claude, Gemini) to suggest, categorize, or predict anything. We don't send your transactions or spending patterns to any AI service.</p>
+      <p>In all cases, recognition only transcribes audio or text. <strong>You always choose the category of each transaction.</strong> Neither voice nor receipts use language models like GPT, Claude or Gemini.</p>
+
+      <h3 id="ia">Connect with AI (optional)</h3>
+      <p>Starting with version 2.0 you can use your Bolsillos data with an artificial intelligence assistant. Bolsillos doesn't send anything to an AI on its own: it only happens if you decide so.</p>
+      <ul>
+        <li><strong>On iPhone and iPad</strong>, Bolsillos prepares a summary of your envelopes, goals and totals, and you share it with the app you choose. Your transactions are only included if you turn on that option.</li>
+        <li><strong>On Mac</strong>, the connection is off by default. If you turn it on and install the extension, the Claude app can read a summary of your envelopes, goals, totals and account names. Transactions, net worth and recording purchases are separate permissions, also off by default. While it is on, the extension can read the latest summary even if Bolsillos is closed or locked.</li>
+      </ul>
+      <p>Whatever you share or the AI looks up reaches its provider (for example, Anthropic, the company behind Claude) and falls under that provider's privacy policy. Bolsillos doesn't receive your conversations or a copy of that data. Turning off the connection on Mac deletes the summary, but not what is already in your chats: you delete that in the AI app.</p>
 
       <h2 id="data-deletion">7. How to delete your data</h2>
-      <p>Since all your data lives only on your device, you can delete it at any time in two ways:</p>
+      <p>Since your data lives on your device, you can delete it at any time in two ways:</p>
       <ol>
         <li><strong>From the app:</strong> Settings &rarr; Privacy &amp; data &rarr; &ldquo;Delete all my data&rdquo;. This option requires two-step confirmation and then permanently removes all your accounts, pockets, transactions, transfers, receipts, goals, local backups, and configuration.</li>
-        <li><strong>By uninstalling the app:</strong> when you remove Bolsillos App from your device, all local data is permanently deleted. No copies remain on any server because we never upload anything.</li>
+        <li><strong>By uninstalling the app:</strong> when you remove Bolsillos App from your device, all local data is permanently deleted. No copies remain on our servers because we don't upload your financial data. Anything you shared with another app, such as an AI, you delete in that app.</li>
       </ol>
       <p>If you enabled iCloud backups (on iPhone and iPad), those files live in your personal iCloud Drive account, encrypted with a key derived from your personal password via PBKDF2-HMAC-SHA256 (80,000 iterations). You can delete them from Settings &rarr; iCloud &rarr; Manage storage &rarr; Bolsillos on your device.</p>
       <p>If you had a Bolsillos Pro subscription managed by Apple through RevenueCat, RevenueCat retains an anonymous identifier associated with your Apple ID for payment compliance reasons. You can email us at <a href="mailto:support@bolsillos.app">support@bolsillos.app</a> to request that we initiate the deletion process for that identifier.</p>
