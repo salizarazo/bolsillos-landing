@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bolsillos and AI &#8212; Bolsillos</title>
+  <meta name="description" content="Ask about your money, record purchases and create reports with an AI such as Claude. What it can do, what it sees and how you control it.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== CUSTOM PROPERTIES ===== */
+    :root {
+      --azul: #4FA5CF;
+      --azul-hover: #3A7FA3;
+      --azul-oscuro: #2B6B85;
+      --verde: #8DB87C;
+      --verde-oscuro: #5A8A2F;
+      --verde-claro: #F0F7E9;
+      --crema: #FCF8E1;
+      --crema-borde: #F0E9C0;
+      --cielo: #B8DFF0;
+      --cielo-claro: #E8F4FA;
+      --papel: #F5F3EE;
+      --texto: #3D3D3D;
+      --texto-hint: #8B8B7D;
+      --blanco: #ffffff;
+      --sombra: rgba(43,107,133,0.12);
+    }
+
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 400;
+      color: var(--texto);
+      background: var(--papel);
+      line-height: 1.7;
+    }
+    a { color: var(--azul); text-decoration: underline; }
+    img { display: block; max-width: 100%; }
+
+    /* ===== NAV ===== */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .nav-logo {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 500;
+      font-size: 18px;
+      color: var(--verde-oscuro);
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-weight: 500;
+      font-size: 14px;
+      color: var(--texto);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--azul); }
+    .nav-cta-btn {
+      display: inline-block;
+      background: var(--azul);
+      color: var(--blanco);
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 0 var(--azul-hover);
+      transition: background 0.2s, transform 0.1s;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .nav-cta-btn:hover { background: var(--azul-hover); }
+    .nav-cta-btn:active { transform: translateY(1px); box-shadow: none; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 32px;
+      height: 32px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      height: 2px;
+      background: var(--texto);
+      border-radius: 2px;
+      transition: opacity 0.2s;
+    }
+
+    /* Mobile overlay menu */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 99;
+      background: rgba(255,255,255,0.98);
+      backdrop-filter: blur(16px);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-weight: 600;
+      font-size: 22px;
+      color: var(--texto);
+      text-decoration: none;
+    }
+    .mobile-menu a:hover { color: var(--azul); }
+    .mobile-menu .mobile-close {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      background: none;
+      border: none;
+      font-size: 28px;
+      cursor: pointer;
+      color: var(--texto-hint);
+    }
+
+    /* ===== PROSE ===== */
+    .prose {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 64px 24px;
+    }
+    .prose h1 {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 32px;
+      color: var(--azul-oscuro);
+      margin-bottom: 8px;
+    }
+    .prose h2 {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--azul-oscuro);
+      margin-top: 32px;
+      margin-bottom: 12px;
+    }
+    .prose p {
+      font-size: 16px;
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+    .prose ul, .prose ol {
+      padding-left: 20px;
+      margin: 12px 0;
+    }
+    .prose li {
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+    .prose a:not(.nav-cta-btn) {
+      color: var(--azul);
+      text-decoration: underline;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: var(--papel);
+      padding: 48px 24px;
+      border-top: 1px solid #E8E3DB;
+    }
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .footer-logo {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 500;
+      font-size: 20px;
+      color: var(--verde-oscuro);
+      margin-bottom: 32px;
+      display: block;
+      text-decoration: none;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-bottom: 40px;
+    }
+    .footer-col h4 {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--texto-hint);
+      margin-bottom: 12px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 8px; }
+    .footer-col ul li a {
+      font-size: 14px;
+      color: var(--texto);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--azul); }
+    .footer-copy {
+      font-size: 13px;
+      color: var(--texto-hint);
+      border-top: 1px solid #E8E3DB;
+      padding-top: 24px;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .nav-cta-btn.desktop-only { display: none; }
+      .footer-grid { grid-template-columns: 1fr; text-align: center; }
+      .footer-logo { text-align: center; }
+      .prose { padding: 40px 20px; }
+      .prose h1 { font-size: 26px; }
+    }
+    /* ===== IA ===== */
+    .prose.ancha { max-width: 860px; }
+    .ia-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 20px 0 28px; }
+    .ia-grid.dos { grid-template-columns: 1fr 1fr; }
+    .ia-card { background: var(--blanco); border-radius: 18px; padding: 22px; box-shadow: 0 4px 18px var(--sombra); }
+    .ia-card h3 { margin: 0 0 10px; font-size: 18px; color: var(--azul-oscuro); }
+    .ia-card ul { list-style: none; padding: 0; margin: 0; }
+    .ia-card li { margin: 0; padding: 9px 0; border-top: 1px solid var(--papel); font-size: 15px; line-height: 1.5; }
+    .ia-card li:first-child { border-top: none; }
+    .ia-card p { font-size: 15px; margin: 0 0 12px; }
+    .ia-card p:last-child { margin-bottom: 0; }
+    .ia-pro { display: inline-block; font-size: 12px; font-weight: 700; color: var(--azul-oscuro); background: var(--cielo-claro); border-radius: 10px; padding: 2px 9px; margin-left: 6px; vertical-align: 2px; }
+    @media (max-width: 760px) { .ia-grid, .ia-grid.dos { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAV ===== -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">~ bolsillos ~</a>
+      <ul class="nav-links">
+        <li><a href="index.html#features">Features</a></li>
+        <li><a href="index.html#pricing">Pricing</a></li>
+        <li><a href="ai.html">AI</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="../ia.html">ES</a></li>
+      </ul>
+      <a href="index.html" class="nav-cta-btn desktop-only">Download</a>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Open menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu overlay -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" id="mobileClose">&times;</button>
+    <a href="index.html#features">Features</a>
+    <a href="index.html#pricing">Pricing</a>
+    <a href="ai.html">AI</a>
+    <a href="support.html">Support</a>
+    <a href="../ia.html">ES</a>
+    <a href="index.html" class="nav-cta-btn">Download</a>
+  </div>
+
+  <!-- ===== CONTENT ===== -->
+  <main>
+    <div class="prose ancha">
+      <h1>Bolsillos and artificial intelligence</h1>
+      <p>You can talk about your money with an artificial intelligence assistant, such as Claude. Bolsillos does the math; the AI explains it. It is optional: if you don't use it, the app works the same.</p>
+
+      <h2>What you can ask</h2>
+      <div class="ia-grid">
+        <div class="ia-card">
+          <h3>Understand</h3>
+          <ul>
+            <li>&#8220;How am I doing with my money this month?&#8221;</li>
+            <li>&#8220;Which envelopes are in the red, and where could I cover them from?&#8221;</li>
+            <li>&#8220;Compare my spending this month with previous months.&#8221;</li>
+          </ul>
+        </div>
+        <div class="ia-card">
+          <h3>Record<span class="ia-pro">Pro</span></h3>
+          <ul>
+            <li>&#8220;Go through my emails from this week and record the purchases in Bolsillos.&#8221;</li>
+            <li>&#8220;I got paid $1,500 today. Record it and help me assign it.&#8221;</li>
+          </ul>
+        </div>
+        <div class="ia-card">
+          <h3>Organize<span class="ia-pro">Pro</span></h3>
+          <ul>
+            <li>&#8220;Move this month's Uber Eats purchases to Restaurants.&#8221;</li>
+            <li>&#8220;Create a goal of $300 a month in my Travel envelope.&#8221;</li>
+            <li>&#8220;Schedule the $1,200 rent for the 5th of every month.&#8221;</li>
+          </ul>
+        </div>
+      </div>
+      <p>Recording and organizing work on Mac. For Claude to find a purchase, turn on &#8220;Include movements&#8221; in Bolsillos. For Claude to read your emails, you first connect your email in Claude.</p>
+
+      <h2>On which device</h2>
+      <div class="ia-grid dos">
+        <div class="ia-card">
+          <h3>iPhone and iPad</h3>
+          <p>Bolsillos prepares a summary of your month and you share it with Claude or the AI you use. There is nothing else to install.</p>
+          <p>The AI only sees that summary. It can't record or change anything in Bolsillos.</p>
+          <p><a href="claude.html#iphone">See the steps</a></p>
+        </div>
+        <div class="ia-card">
+          <h3>Mac</h3>
+          <p>You connect Bolsillos to the Claude app once, with an extension. From then on Claude looks up what you have in Bolsillos on that Mac and creates your monthly PDF report. What you enter on your iPhone doesn't show up there yet.</p>
+          <p>With Pro, it also creates the yearly report, records purchases and suggests changes.</p>
+          <p><a href="claude.html#mac">Download the extension and see the steps</a></p>
+        </div>
+      </div>
+
+      <h2>You are in control</h2>
+      <ul>
+        <li><strong>It is off by default on Mac.</strong> On iPhone and iPad, nothing leaves until you tap Share.</li>
+        <li><strong>You choose what it sees.</strong> On Mac, your transactions, your net worth and the permission to record are turned on separately.</li>
+        <li><strong>You approve the changes.</strong> Claude suggests, Bolsillos shows you the before and after, and you can undo them.</li>
+        <li><strong>Clear purchases are recorded automatically</strong>, marked &#8220;unconfirmed&#8221;, and you can undo them. Doubtful or repeated ones wait for your review.</li>
+        <li><strong>It can't</strong> delete your accounts or your data, or move money in your bank.</li>
+      </ul>
+
+      <h2>Your privacy</h2>
+      <p>Bolsillos doesn't send anything to an AI on its own. Whatever you share or the AI looks up reaches its provider, for example Anthropic, the company behind Claude, and stays in your chat history. Check its policy before you start. The <a href="privacy.html#ia">Bolsillos privacy policy</a> says what is shared.</p>
+      <p>Voice entry and receipt scanning are separate: they don't use models like Claude, ChatGPT or Gemini.</p>
+      <p>An AI can make mistakes. Before an important decision, check the number in Bolsillos.</p>
+
+      <h2>Get started</h2>
+      <p>Asking is free in Bolsillos. You need an account with the AI you use.</p>
+      <p><a href="claude.html" class="nav-cta-btn">Connect to Claude</a></p>
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <a href="index.html" class="footer-logo">~ bolsillos ~</a>
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="index.html#features">Features</a></li>
+            <li><a href="index.html#pricing">Pricing</a></li>
+            <li><a href="index.html">Download iOS</a></li>
+            <li><a href="index.html#android">Android (soon)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="support.html">Support</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:hello@bolsillos.app">hello@bolsillos.app</a></li>
+            <li><a href="https://instagram.com/bolsillos.app" target="_blank" rel="noopener">@bolsillos.app</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-copy">&copy; 2026 Bolsillos &middot; Made with &#x1F49A; in Colombia</p>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      var btn = document.getElementById('hamburgerBtn');
+      var menu = document.getElementById('mobileMenu');
+      var closeBtn = document.getElementById('mobileClose');
+      if (!btn || !menu || !closeBtn) return;
+      btn.addEventListener('click', function() { menu.classList.add('open'); });
+      closeBtn.addEventListener('click', function() { menu.classList.remove('open'); });
+      menu.querySelectorAll('a').forEach(function(link) {
+        link.addEventListener('click', function() { menu.classList.remove('open'); });
+      });
+    })();
+  </script>
+
+</body>
+</html>
