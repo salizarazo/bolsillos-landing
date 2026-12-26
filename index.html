@@ -1,1472 +1,989 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bolsillos &mdash; Organiza tu plata | App de finanzas para Colombia</title>
-  <meta name="description" content="La app de finanzas personales para freelancers e independientes en Colombia. Organiza tu plata en bolsillos, registra gastos con tu voz. Sin Excel.">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1d4170" />
+    <link rel="icon" type="image/png" sizes="96x96" href="images/icono-96.png" />
+    <link rel="apple-touch-icon" href="images/icono-180.png" />
+    <title>Bolsillos: app de finanzas personales y presupuesto en Colombia</title>
+    <meta
+      name="description"
+      content="App de finanzas personales para organizar tu presupuesto en bolsillos, controlar tus gastos y preguntarle a Claude por tu dinero. Hecha en Colombia para ingresos variables."
+    />
 
-  <!-- Smart App Banner — prompts iOS Safari visitors to get the app from the App Store -->
-  <meta name="apple-itunes-app" content="app-id=6760193935">
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="Bolsillos &mdash; Organiza tu plata">
-  <meta property="og:description" content="La app de finanzas personales para freelancers e independientes en Colombia. Organiza tu plata en bolsillos, registra gastos con tu voz. Sin Excel.">
-  <meta property="og:url" content="https://bolsillos.app">
-  <meta property="og:type" content="website">
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Bolsillos &mdash; Organiza tu plata">
-  <meta name="twitter:description" content="La app de finanzas personales para freelancers e independientes en Colombia. Sin Excel. Sin complicaciones.">
-
-  <!-- Privacy-friendly analytics by Plausible -->
-  <script async src="https://plausible.io/js/pa-NfOdtGZ3wQtwoDxZc6xLN.js"></script>
-  <script>
-    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
-    plausible.init()
-  </script>
-
-  <!-- Sender.net forms SDK -->
-  <script>
-    (function (s, e, n, d, er) {
-      s['Sender'] = er;
-      s[er] = s[er] || function () {
-        (s[er].q = s[er].q || []).push(arguments)
-      }, s[er].l = 1 * new Date();
-      s[er].on = function(event, callback) {
-        s[er].listeners = s[er].listeners || {};
-        (s[er].listeners[event] = s[er].listeners[event] || []).push(callback);
-      };
-      var a = e.createElement(n),
-          m = e.getElementsByTagName(n)[0];
-      a.async = 1;
-      a.src = d;
-      m.parentNode.insertBefore(a, m)
-    })(window, document, 'script', 'https://cdn.sender.net/accounts_resources/universal.js', 'sender');
-    sender('8dcfe82a080065')
-  </script>
-
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <style>
-    /* ===== CUSTOM PROPERTIES ===== */
-    :root {
-      --azul: #4FA5CF;
-      --azul-hover: #3A7FA3;
-      --azul-oscuro: #2B6B85;
-      --verde: #8DB87C;
-      --verde-oscuro: #5A8A2F;
-      --verde-claro: #F0F7E9;
-      --crema: #FCF8E1;
-      --crema-borde: #F0E9C0;
-      --cielo: #B8DFF0;
-      --cielo-claro: #E8F4FA;
-      --papel: #F5F3EE;
-      --texto: #3D3D3D;
-      --texto-hint: #8B8B7D;
-      --blanco: #ffffff;
-      --sombra: rgba(43,107,133,0.12);
-    }
-
-    /* ===== RESET & BASE ===== */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Quicksand', sans-serif;
-      font-weight: 400;
-      color: var(--texto);
-      background: var(--blanco);
-      line-height: 1.6;
-    }
-    a { color: inherit; text-decoration: none; }
-    img { display: block; max-width: 100%; }
-
-    /* ===== NAV ===== */
-    .nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(255,255,255,0.95);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(0,0,0,0.06);
-    }
-    .nav-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0 24px;
-      height: 60px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .nav-logo {
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 500;
-      font-size: 18px;
-      color: var(--verde-oscuro);
-      white-space: nowrap;
-    }
-    .nav-links {
-      display: flex;
-      gap: 28px;
-      list-style: none;
-    }
-    .nav-links a {
-      font-weight: 500;
-      font-size: 14px;
-      color: var(--texto);
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--azul); }
-    .nav-cta-btn {
-      display: inline-block;
-      background: var(--azul);
-      color: var(--blanco);
-      font-family: 'Quicksand', sans-serif;
-      font-weight: 700;
-      font-size: 14px;
-      padding: 10px 20px;
-      border-radius: 10px;
-      box-shadow: 0 2px 0 var(--azul-hover);
-      transition: background 0.2s, transform 0.1s;
-      white-space: nowrap;
-    }
-    .nav-cta-btn:hover { background: var(--azul-hover); }
-    .nav-cta-btn:active { transform: translateY(1px); box-shadow: none; }
-
-    /* Hamburger */
-    .hamburger {
-      display: none;
-      flex-direction: column;
-      justify-content: center;
-      gap: 5px;
-      width: 32px;
-      height: 32px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 4px;
-    }
-    .hamburger span {
-      display: block;
-      height: 2px;
-      background: var(--texto);
-      border-radius: 2px;
-      transition: opacity 0.2s;
-    }
-
-    /* Mobile overlay menu */
-    .mobile-menu {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 99;
-      background: rgba(255,255,255,0.98);
-      backdrop-filter: blur(16px);
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 32px;
-    }
-    .mobile-menu.open { display: flex; }
-    .mobile-menu a {
-      font-weight: 600;
-      font-size: 22px;
-      color: var(--texto);
-    }
-    .mobile-menu a:hover { color: var(--azul); }
-    .mobile-menu .mobile-close {
-      position: absolute;
-      top: 20px;
-      right: 24px;
-      background: none;
-      border: none;
-      font-size: 28px;
-      cursor: pointer;
-      color: var(--texto-hint);
-    }
-
-    /* ===== HERO ===== */
-    .hero {
-      background: linear-gradient(180deg, var(--cielo) 0%, var(--cielo-claro) 60%, var(--blanco) 100%);
-      padding: 64px 24px 0;
-      text-align: center;
-    }
-    .hero h1 {
-      font-family: 'Quicksand', sans-serif;
-      font-weight: 700;
-      font-size: clamp(32px, 6vw, 48px);
-      color: var(--azul-oscuro);
-      line-height: 1.2;
-      margin-bottom: 20px;
-    }
-    #hero-rotate {
-      display: inline-block;
-      transition: opacity 0.4s ease;
-    }
-    .hero p.subtitle {
-      font-size: 17px;
-      color: #5C8A9E;
-      max-width: 520px;
-      margin: 0 auto 32px;
-    }
-    .hero-ctas {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 48px;
-    }
-    .btn-appstore {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: #000;
-      color: #fff;
-      font-family: 'Quicksand', sans-serif;
-      font-weight: 700;
-      font-size: 15px;
-      height: 48px;
-      padding: 0 24px;
-      border-radius: 12px;
-      transition: opacity 0.2s;
-    }
-    .btn-appstore:hover { opacity: 0.85; }
-    .btn-android {
-      font-family: 'Quicksand', sans-serif;
-      font-weight: 600;
-      font-size: 14px;
-      color: var(--azul);
-      transition: color 0.2s;
-    }
-    .btn-android:hover { color: var(--azul-hover); }
-    .btn-appstore-soon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: #E8E8E4;
-      color: var(--texto-hint);
-      font-family: 'Quicksand', sans-serif;
-      font-weight: 700;
-      font-size: 15px;
-      height: 52px;
-      padding: 0 24px;
-      border-radius: 12px;
-      cursor: pointer;
-      text-decoration: none;
-      transition: background 0.2s, color 0.2s;
-    }
-    .btn-appstore-soon:hover { background: #DCDCD8; color: var(--azul-oscuro); }
-    /* Official "Download on the App Store" badge — used "as is", unmodified,
-       per Apple Marketing Resources & Identity Guidelines. */
-    .btn-appstore-badge {
-      display: inline-flex;
-      align-items: center;
-      transition: opacity 0.2s;
-    }
-    .btn-appstore-badge:hover { opacity: 0.85; }
-    .btn-appstore-badge img { display: block; height: 52px; width: auto; }
-    .footer-legal {
-      margin-top: 8px;
-      font-size: 12px;
-      color: var(--texto-hint);
-      opacity: 0.85;
-    }
-    .launch-note {
-      width: 100%;
-      font-size: 13px;
-      color: var(--texto-hint);
-      margin-top: -4px;
-      text-align: center;
-    }
-    .btn-coming-soon {
-      display: block;
-      width: 100%;
-      background: #E8E8E4;
-      color: var(--texto-hint);
-      font-family: 'Quicksand', sans-serif;
-      font-weight: 600;
-      font-size: 15px;
-      padding: 14px 24px;
-      border-radius: 14px;
-      cursor: default;
-      text-align: center;
-      user-select: none;
-    }
-    .btn-appstore-card { display: flex; justify-content: center; width: 100%; margin-top: 4px; }
-
-    /* Launch cohort offers (Fundador / Pionero) */
-    .cohort-offers { max-width: 700px; margin: 40px auto 0; text-align: center; }
-    .cohort-title {
-      font-family: 'Quicksand', sans-serif; font-weight: 700;
-      font-size: 20px; color: var(--azul-oscuro); margin-bottom: 4px;
-    }
-    .cohort-sub { font-size: 14px; color: var(--texto-hint); margin-bottom: 20px; }
-    .cohort-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .cohort-card {
-      background: var(--blanco); border: 2px dashed var(--azul);
-      border-radius: 16px; padding: 28px; text-align: center;
-    }
-    .cohort-badge {
-      display: inline-block; background: var(--verde-claro); color: var(--verde-oscuro);
-      font-family: 'Fredoka', sans-serif; font-weight: 500; font-size: 13px;
-      padding: 4px 14px; border-radius: 20px; margin-bottom: 12px;
-    }
-    .cohort-price {
-      font-family: 'Quicksand', sans-serif; font-weight: 700;
-      font-size: 28px; color: var(--texto); margin-bottom: 12px;
-    }
-    .cohort-price span {
-      font-size: 13px; font-weight: 500; color: var(--texto-hint);
-      display: block; margin-top: 2px;
-    }
-    .cohort-benefit { font-size: 14px; color: var(--texto); margin-bottom: 14px; line-height: 1.5; }
-    .cohort-remaining { font-size: 14px; color: var(--azul-oscuro); margin-bottom: 16px; }
-    .cohort-remaining strong {
-      font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 18px; color: var(--azul);
-    }
-    @media (max-width: 600px) { .cohort-grid { grid-template-columns: 1fr; } }
-
-    /* Screenshot stack */
-    .screenshots {
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      gap: 12px;
-    }
-    .screenshot-card {
-      width: 180px;
-      height: auto;
-      border-radius: 20px;
-      box-shadow: 0 12px 40px rgba(43,107,133,0.15);
-      object-fit: contain;
-      flex-shrink: 0;
-    }
-    .screenshot-card.center {
-      width: 200px;
-      z-index: 2;
-      transform: translateY(-10px);
-    }
-    .screenshot-card.left { transform: rotate(-3deg); }
-    .screenshot-card.right { transform: rotate(3deg); }
-
-    /* ===== SOCIAL PROOF BAR ===== */
-    .social-proof {
-      background: var(--blanco);
-      padding: 24px;
-      text-align: center;
-      border-bottom: 1px solid rgba(0,0,0,0.05);
-    }
-    .social-proof-inner {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 32px;
-    }
-    .proof-item {
-      font-family: 'Quicksand', sans-serif;
-      font-weight: 600;
-      font-size: 14px;
-      color: var(--texto-hint);
-    }
-
-    /* ===== SECTION HELPERS ===== */
-    .section { padding: 64px 24px; }
-    .section-paper { padding: 64px 24px; background: var(--papel); }
-    .section-white { padding: 64px 24px; background: var(--blanco); }
-    .section-center { text-align: center; }
-    .section-label {
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 500;
-      font-size: 13px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--azul);
-      text-align: center;
-      margin-bottom: 12px;
-    }
-    h2.section-title {
-      font-family: 'Quicksand', sans-serif;
-      font-weight: 700;
-      font-size: 26px;
-      color: var(--azul-oscuro);
-      text-align: center;
-      margin-bottom: 40px;
-    }
-
-    /* ===== BOLO PILL ===== */
-    .bolo-pill {
-      display: inline-flex;
-      align-items: flex-start;
-      gap: 10px;
-      margin-top: 32px;
-    }
-    .bolo-pill img {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 2px solid var(--verde);
-      flex-shrink: 0;
-      object-fit: cover;
-    }
-    .bolo-bubble {
-      background: var(--verde-claro);
-      border-radius: 4px 12px 12px 12px;
-      padding: 10px 16px;
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 400;
-      font-size: 14px;
-      font-style: italic;
-      color: var(--verde-oscuro);
-      text-align: left;
-    }
-
-    /* ===== HOW IT WORKS ===== */
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      max-width: 860px;
-      margin: 0 auto 32px;
-    }
-    .step-card {
-      background: var(--blanco);
-      border-radius: 16px;
-      padding: 28px;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
-      text-align: center;
-    }
-    .step-card .emoji {
-      font-size: 36px;
-      margin-bottom: 12px;
-    }
-    .step-card h3 {
-      font-family: 'Quicksand', sans-serif;
-      font-weight: 700;
-      font-size: 17px;
-      color: var(--azul-oscuro);
-      margin-bottom: 8px;
-    }
-    .step-card p {
-      font-size: 14px;
-      color: var(--texto-hint);
-      line-height: 1.5;
-    }
-    .steps-dots {
-      text-align: center;
-      font-family: 'Quicksand', sans-serif;
-      font-weight: 600;
-      font-size: 13px;
-      color: var(--azul);
-      margin-bottom: 0;
-    }
-    .bolo-pill-center {
-      display: flex;
-      justify-content: center;
-    }
-
-    /* ===== FEATURES ===== */
-    .features-inner {
-      max-width: 960px;
-      margin: 0 auto;
-    }
-    .feature-row {
-      display: flex;
-      align-items: center;
-      gap: 48px;
-      margin-bottom: 80px;
-    }
-    .feature-row:last-child { margin-bottom: 0; }
-    .feature-row.reverse { flex-direction: row-reverse; }
-    .feature-screenshot {
-      width: 100%;
-      max-width: 280px;
-      border-radius: 20px;
-      box-shadow: 0 8px 30px rgba(43,107,133,0.12);
-      display: block;
-      margin: 0 auto;
-      object-fit: contain;
-      flex-shrink: 0;
-    }
-    .feature-text {
-      flex: 1;
-    }
-    .feature-text h3 {
-      font-family: 'Quicksand', sans-serif;
-      font-weight: 700;
-      font-size: 24px;
-      color: var(--azul-oscuro);
-      margin-bottom: 12px;
-    }
-    .feature-text p {
-      font-size: 16px;
-      color: var(--texto);
-      line-height: 1.7;
-    }
-
-    /* ===== BOLO SECTION ===== */
-    .bolo-section {
-      background: linear-gradient(180deg, var(--verde-claro) 0%, var(--blanco) 100%);
-      padding: 64px 24px;
-      text-align: center;
-    }
-    .bolo-section .bolo-avatar {
-      width: 120px;
-      height: 120px;
-      border-radius: 50%;
-      border: 4px solid var(--verde);
-      box-shadow: 0 6px 24px var(--sombra);
-      margin: 0 auto 20px;
-      object-fit: cover;
-    }
-    .bolo-section h2 {
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 600;
-      font-size: 24px;
-      color: var(--verde-oscuro);
-      margin-bottom: 12px;
-    }
-    .bolo-section p.desc {
-      max-width: 480px;
-      margin: 0 auto 24px;
-      font-size: 16px;
-      color: var(--texto);
-    }
-
-    /* ===== TESTIMONIALS (hidden) ===== */
-    .testimonials { display: none; }
-    .testimonial-card {
-      background: var(--crema);
-      border: 1px solid var(--crema-borde);
-      border-radius: 16px;
-      padding: 24px;
-    }
-
-    /* ===== PRICING ===== */
-    .pricing-toggle {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 32px;
-    }
-    .toggle-btn {
-      font-family: 'Quicksand', sans-serif;
-      font-weight: 600;
-      font-size: 14px;
-      padding: 8px 20px;
-      border-radius: 10px;
-      border: 2px solid var(--azul);
-      background: transparent;
-      color: var(--azul);
-      cursor: pointer;
-      transition: background 0.2s, color 0.2s;
-    }
-    .toggle-btn.active {
-      background: var(--azul);
-      color: var(--blanco);
-    }
-    .savings-badge {
-      background: var(--verde-claro);
-      color: var(--verde-oscuro);
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 500;
-      font-size: 12px;
-      padding: 4px 10px;
-      border-radius: 10px;
-    }
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      max-width: 700px;
-      margin: 0 auto;
-    }
-    .pricing-card {
-      background: var(--blanco);
-      border: 1px solid #E8E3DB;
-      border-radius: 16px;
-      padding: 32px;
-      position: relative;
-    }
-    .pricing-card.pro {
-      border: 2px solid var(--azul);
-    }
-    .popular-badge {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      background: var(--azul);
-      color: var(--blanco);
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 500;
-      font-size: 12px;
-      padding: 4px 12px;
-      border-radius: 20px;
-    }
-    .pricing-card h3 {
-      font-family: 'Quicksand', sans-serif;
-      font-weight: 700;
-      font-size: 20px;
-      color: var(--azul-oscuro);
-      margin-bottom: 8px;
-    }
-    .pricing-price {
-      font-family: 'Quicksand', sans-serif;
-      font-weight: 700;
-      font-size: 32px;
-      color: var(--texto);
-      margin-bottom: 20px;
-    }
-    .pricing-price span {
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--texto-hint);
-      display: block;
-      margin-top: 2px;
-    }
-    .pricing-features {
-      list-style: none;
-      margin-bottom: 24px;
-    }
-    .pricing-features li {
-      font-size: 14px;
-      color: var(--texto);
-      padding: 5px 0;
-      padding-left: 22px;
-      position: relative;
-    }
-    .pricing-features li::before {
-      content: '✓';
-      position: absolute;
-      left: 0;
-      color: var(--verde);
-      font-weight: 700;
-    }
-    .pricing-features li.separator {
-      font-weight: 700;
-      color: var(--azul-oscuro);
-      font-size: 13px;
-      padding-left: 0;
-      margin-top: 8px;
-    }
-    .pricing-features li.separator::before { display: none; }
-    .btn-primary {
-      display: block;
-      width: 100%;
-      background: var(--azul);
-      color: var(--blanco);
-      font-family: 'Quicksand', sans-serif;
-      font-weight: 700;
-      font-size: 15px;
-      padding: 13px;
-      border-radius: 12px;
-      border: none;
-      cursor: pointer;
-      text-align: center;
-      transition: background 0.2s;
-    }
-    .btn-primary:hover { background: var(--azul-hover); }
-    .btn-secondary {
-      display: block;
-      width: 100%;
-      background: var(--blanco);
-      color: var(--azul);
-      font-family: 'Quicksand', sans-serif;
-      font-weight: 700;
-      font-size: 15px;
-      padding: 13px;
-      border-radius: 12px;
-      border: 2px solid var(--azul);
-      cursor: pointer;
-      text-align: center;
-      transition: background 0.2s;
-    }
-    .btn-secondary:hover { background: var(--cielo-claro); }
-    .trial-text {
-      font-size: 13px;
-      color: var(--texto-hint);
-      text-align: center;
-      margin-top: 8px;
-    }
-
-    /* ===== FAQ ===== */
-    .faq-inner {
-      max-width: 680px;
-      margin: 0 auto;
-    }
-    .faq-item {
-      border-bottom: 2px dashed #E8E3DB;
-      padding: 20px 0;
-    }
-    .faq-question {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      font-family: 'Quicksand', sans-serif;
-      font-weight: 700;
-      font-size: 16px;
-      color: var(--azul-oscuro);
-      gap: 12px;
-    }
-    .faq-toggle {
-      font-size: 22px;
-      color: var(--azul);
-      flex-shrink: 0;
-      line-height: 1;
-      user-select: none;
-    }
-    .faq-answer {
-      display: none;
-      font-size: 15px;
-      color: var(--texto);
-      line-height: 1.7;
-      margin-top: 12px;
-      padding-right: 32px;
-    }
-    .faq-item.open .faq-answer { display: block; }
-    .faq-item.open .faq-toggle::after { content: '−'; }
-    .faq-toggle::after { content: '+'; }
-
-    /* ===== CTA FINAL ===== */
-    .cta-final {
-      background: linear-gradient(180deg, var(--cielo-claro) 0%, var(--blanco) 100%);
-      padding: 64px 24px;
-      text-align: center;
-    }
-    .cta-final h2 {
-      font-family: 'Quicksand', sans-serif;
-      font-weight: 700;
-      font-size: clamp(24px, 4vw, 34px);
-      color: var(--azul-oscuro);
-      margin-bottom: 12px;
-    }
-    .cta-final p.sub {
-      font-size: 16px;
-      color: var(--texto-hint);
-      margin-bottom: 28px;
-    }
-    .cta-divider {
-      border: none;
-      border-top: 2px dashed #D0E8F0;
-      max-width: 200px;
-      margin: 32px auto;
-    }
-    .cta-final h3 {
-      font-family: 'Quicksand', sans-serif;
-      font-weight: 700;
-      font-size: 20px;
-      color: var(--azul-oscuro);
-      margin-bottom: 8px;
-    }
-    .cta-final p.android-sub {
-      font-size: 15px;
-      color: var(--texto-hint);
-      margin-bottom: 20px;
-    }
-    .waitlist-form {
-      display: flex;
-      gap: 10px;
-      max-width: 400px;
-      margin: 0 auto 12px;
-    }
-    .waitlist-form input[type="email"] {
-      flex: 1;
-      padding: 12px 16px;
-      border: 2px solid #D0E8F0;
-      border-radius: 12px;
-      font-family: 'Quicksand', sans-serif;
-      font-size: 15px;
-      color: var(--texto);
-      background: var(--blanco);
-      outline: none;
-      transition: border-color 0.2s;
-    }
-    .waitlist-form input[type="email"]:focus { border-color: var(--azul); }
-    .waitlist-form button {
-      background: var(--azul);
-      color: var(--blanco);
-      font-family: 'Quicksand', sans-serif;
-      font-weight: 700;
-      font-size: 15px;
-      padding: 12px 20px;
-      border-radius: 12px;
-      border: none;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.2s;
-    }
-    .waitlist-form button:hover { background: var(--azul-hover); }
-    .privacy-note {
-      font-size: 13px;
-      color: var(--texto-hint);
-      margin-top: 8px;
-    }
-
-    /* ===== FOOTER ===== */
-    .footer {
-      background: var(--papel);
-      padding: 48px 24px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-    }
-    .footer-logo {
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 500;
-      font-size: 20px;
-      color: var(--verde-oscuro);
-      margin-bottom: 32px;
-      display: block;
-    }
-    .footer-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 32px;
-      margin-bottom: 40px;
-    }
-    .footer-col h4 {
-      font-family: 'Quicksand', sans-serif;
-      font-weight: 700;
-      font-size: 13px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: var(--texto-hint);
-      margin-bottom: 12px;
-    }
-    .footer-col ul { list-style: none; }
-    .footer-col ul li { margin-bottom: 8px; }
-    .footer-col ul li a {
-      font-size: 14px;
-      color: var(--texto);
-      transition: color 0.2s;
-    }
-    .footer-col ul li a:hover { color: var(--azul); }
-    .footer-copy {
-      font-size: 13px;
-      color: var(--texto-hint);
-      border-top: 1px solid #E8E3DB;
-      padding-top: 24px;
-    }
-
-    /* ===== REFERRAL BANNER ===== */
-    .referral-banner {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: var(--blanco);
-      border-top: 3px solid var(--verde);
-      padding: 16px 24px;
-      z-index: 200;
-      display: none;
-      animation: slideUp 0.4s ease-out;
-    }
-    .referral-banner .inner {
-      max-width: 600px;
-      margin: 0 auto;
-      text-align: center;
-    }
-    .referral-banner .code {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--verde-oscuro);
-      background: var(--verde-claro);
-      padding: 6px 16px;
-      border-radius: 8px;
-      display: inline-block;
-      margin: 8px 0;
-    }
-    .referral-banner .close-btn {
-      position: absolute;
-      top: 8px;
-      right: 16px;
-      background: none;
-      border: none;
-      font-size: 20px;
-      cursor: pointer;
-      color: var(--texto-hint);
-    }
-    @keyframes slideUp {
-      from { transform: translateY(100%); }
-      to { transform: translateY(0); }
-    }
-
-    /* ===== RESPONSIVE ===== */
-    @media (max-width: 768px) {
-      .nav-links { display: none; }
-      .hamburger { display: flex; }
-      .nav-cta-btn.desktop-only { display: none; }
-
-      .steps-grid { grid-template-columns: 1fr; }
-
-      .feature-row,
-      .feature-row.reverse { flex-direction: column; gap: 28px; }
-      .feature-screenshot { max-width: 220px; width: 100%; }
-
-      .pricing-grid {
-        grid-template-columns: 1fr;
+    <link rel="canonical" href="https://www.bolsillos.app/" />
+    <link rel="alternate" hreflang="es" href="https://www.bolsillos.app/" />
+    <link rel="alternate" hreflang="en" href="https://www.bolsillos.app/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.bolsillos.app/" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Bolsillos",
+        "description": "App de finanzas personales para organizar tu presupuesto en bolsillos, controlar tus gastos y preguntarle a Claude por tu dinero. Hecha en Colombia para ingresos variables.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "iOS, iPadOS, macOS",
+        "inLanguage": ["es", "en"],
+        "url": "https://www.bolsillos.app/",
+        "downloadUrl": "https://apps.apple.com/app/id6760193935",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "COP" }
       }
-      .pricing-card.pro { order: -1; }
+    </script>
 
-      .footer-grid { grid-template-columns: 1fr; text-align: center; }
-      .footer-logo { text-align: center; }
+    <!-- Smart App Banner — prompts iOS Safari visitors to get the app from the App Store -->
+    <meta name="apple-itunes-app" content="app-id=6760193935" />
 
-      .screenshots { gap: 6px; }
-      .screenshot-card.center { width: 150px; }
-      .screenshot-card.side { width: 130px; }
+    <!-- Open Graph -->
+    <meta property="og:title" content="Bolsillos — Organiza tu dinero" />
+    <meta
+      property="og:description"
+      content="App de finanzas personales para organizar tu presupuesto en bolsillos, controlar tus gastos y preguntarle a Claude por tu dinero. Hecha en Colombia para ingresos variables."
+    />
+    <meta property="og:url" content="https://www.bolsillos.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://www.bolsillos.app/images/compartir-es.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
 
-      .waitlist-form { flex-direction: column; }
-    }
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Bolsillos — Organiza tu dinero" />
+    <meta
+      name="twitter:description"
+      content="La app de finanzas personales para freelancers e independientes en Colombia. Sin Excel. Sin complicaciones."
+    />
 
-    @media (max-width: 480px) {
-      .social-proof-inner { gap: 16px; }
-      .hero { padding: 40px 16px 0; }
-      .screenshot-card.side { display: none; }
-      .screenshot-card.center { width: 180px; }
-    }
-  </style>
-</head>
-<body>
+    <!-- Privacy-friendly analytics by Plausible -->
+    <script async src="https://plausible.io/js/pa-NfOdtGZ3wQtwoDxZc6xLN.js"></script>
+    <script>
+      window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+      plausible.init()
+    </script>
 
-  <!-- ===== NAV ===== -->
-  <nav class="nav">
-    <div class="nav-inner">
-      <a href="#" class="nav-logo">~ bolsillos ~</a>
-      <ul class="nav-links">
-        <li><a href="#caracteristicas">Caracter&iacute;sticas</a></li>
-        <li><a href="#precios">Precios</a></li>
-        <li><a href="support.html">Soporte</a></li>
-        <li><a href="en/" class="lang-switch">EN</a></li>
-      </ul>
-      <button class="hamburger" id="hamburgerBtn" aria-label="Abrir men&uacute;">
-        <span></span>
-        <span></span>
-        <span></span>
+    <!-- Sender.net forms SDK -->
+    <script>
+      (function (s, e, n, d, er) {
+        s['Sender'] = er;
+        s[er] = s[er] || function () {
+          (s[er].q = s[er].q || []).push(arguments)
+        }, s[er].l = 1 * new Date();
+        s[er].on = function(event, callback) {
+          s[er].listeners = s[er].listeners || {};
+          (s[er].listeners[event] = s[er].listeners[event] || []).push(callback);
+        };
+        var a = e.createElement(n),
+            m = e.getElementsByTagName(n)[0];
+        a.async = 1;
+        a.src = d;
+        m.parentNode.insertBefore(a, m)
+      })(window, document, 'script', 'https://cdn.sender.net/accounts_resources/universal.js', 'sender');
+      // Sin cookies ni datos de quién llegó desde un correo
+      sender('8dcfe82a080065', { disableAttribution: true })
+    </script>
+
+    <!-- Letras y estilos -->
+    <link rel="preload" href="letras/fredoka-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="letras/bolsillos-texto.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/bolsillos.css" />
+    <link rel="stylesheet" href="css/inicio.css" />
+    <!-- El movimiento se enciende solo si js/inicio.js llega a correr. Si no, la página se ve quieta y completa -->
+    <script>
+      (function (raiz) {
+        raiz.classList.add(matchMedia('(prefers-reduced-motion: reduce)').matches ? 'quieto' : 'vivo');
+        addEventListener('load', function () {
+          if (!raiz.classList.contains('listo')) raiz.classList.remove('vivo', 'quieto');
+        });
+      })(document.documentElement);
+    </script>
+    <script src="js/inicio.js" defer></script>
+  </head>
+  <body>
+    <!-- Dibujos que se repiten -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="papel" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#fff" />
+          <stop offset="1" stop-color="#eef3f8" />
+        </linearGradient>
+        <linearGradient id="acero" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#8d99a8" />
+          <stop offset=".45" stop-color="#fff" />
+          <stop offset="1" stop-color="#7d8998" />
+        </linearGradient>
+        <symbol id="f-precio" viewBox="0 0 142 164" preserveAspectRatio="none">
+          <path
+            fill="url(#papel)"
+            fill-rule="evenodd"
+            d="M36 1h70q6 0 10 4l20 20q5 5 5 11v119q0 8-8 8H9q-8 0-8-8V36q0-6 5-11L26 5q4-4 10-4zM71 10a8 8 0 1 0 .01 0z"
+          />
+          <path
+            fill="none"
+            stroke="#c5d3e2"
+            stroke-width="1.5"
+            d="M37 7h68q4 0 7 3l19 19q4 4 4 8v116q0 4-4 4H11q-4 0-4-4V37q0-4 4-8l19-19q3-3 7-3z"
+          />
+          <circle cx="71" cy="18" r="9" fill="none" stroke="#b5652f" stroke-width="3" />
+          <circle cx="71" cy="18" r="9" fill="none" stroke="#f0b98c" stroke-width="1" />
+        </symbol>
+        <symbol id="i-tenis" viewBox="0 0 48 48">
+          <path d="M5 31V20c0-2 2-3 4-2 4 2 8 1 10-3l1-2c1-1 2-1 3 0l10 10c2 2 5 3 8 3 3 1 5 3 5 6v3H7c-1 0-2-1-2-4z" />
+          <path d="M5 35h41v1c0 2-1 3-3 3H8c-2 0-3-1-3-3z" fill="currentColor" />
+          <path d="M24 19l-4 4M28 23l-4 4M32 26l-3 4" />
+        </symbol>
+        <symbol id="i-mercado" viewBox="0 0 48 48">
+          <path d="M9 21h30l-3 19H12z" />
+          <path d="M16 21c0-7 3-12 8-12s8 5 8 12" />
+          <path d="M19 28v6M24 28v6M29 28v6" />
+        </symbol>
+        <symbol id="i-viaje" viewBox="0 0 48 48">
+          <rect x="8" y="16" width="32" height="24" rx="4" />
+          <path d="M18 16v-4c0-2 1-3 3-3h6c2 0 3 1 3 3v4M16 16v24M32 16v24" />
+        </symbol>
+        <symbol id="mas" viewBox="0 0 28 28"><path d="M14 5v18M5 14h18" /></symbol>
+      </defs>
+    </svg>
+
+    <a class="salta" href="#contenido">Saltar al contenido</a>
+    <i id="lupa" aria-hidden="true">0</i>
+    <script src="js/comun.js"></script>
+
+    <header class="tela oscuro">
+      <div class="w">
+        <a class="parche" href="#contenido" aria-label="Bolsillos.app, inicio">Bolsillos.app</a>
+        <i class="pasador"></i>
+        <nav aria-label="Secciones">
+          <a href="#caracteristicas">La app</a><a href="#ia">IA</a><a href="#precios">Precios</a><a href="#faq">Preguntas</a>
+        </nav>
+        <i class="pasador"></i>
+        <div class="idioma" role="group" aria-label="Idioma">
+          <a href="./" hreflang="es" lang="es" aria-label="Español" aria-current="true">ES</a
+          ><a href="en/" hreflang="en" lang="en" aria-label="English">EN</a>
+        </div>
+        <a class="bajar" href="https://apps.apple.com/app/id6760193935" target="_blank" rel="noopener">Descargar</a>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <section class="hero tela oscuro flecos" id="inicio">
+        <canvas id="atras" aria-hidden="true"></canvas><canvas id="adelante" aria-hidden="true"></canvas>
+        <div class="w">
+          <div class="dice">
+            <h1>¿Me alcanza para esto?</h1>
+            <p class="entrada">
+              Con Bolsillos lo sabes antes de pagar. Es la app para organizar tu dinero cuando no ganas lo mismo todos los meses.
+            </p>
+            <div class="bajada">
+              <a class="tienda" href="https://apps.apple.com/app/id6760193935" target="_blank" rel="noopener"
+                ><img src="appstore/download-on-app-store-es.svg" alt="Descárgalo en el App Store" width="162" height="54"
+              /></a>
+              <div>
+                <p>Empezar es gratis (<a href="#precios">mira los precios</a>). Es una app, no un banco: tu dinero se queda donde está.</p>
+                <p class="equipos">
+                  <svg viewBox="0 0 74 26" aria-hidden="true">
+                    <rect x="1.500" y="5.500" width="10" height="19" rx="2.500" />
+                    <rect x="18.500" y="2.500" width="17" height="22" rx="2.500" />
+                    <path
+                      d="M45.500 19.500V6a2.500 2.500 0 0 1 2.500-2.500h17a2.500 2.500 0 0 1 2.500 2.500v13.500M41 21.500h31l-1.500 3h-28z"
+                    /></svg
+                  ><span>iPhone, iPad y Mac con chip Apple</span>
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="juego" id="juego">
+            <div class="etiquetas" role="group" aria-label="Elige una compra">
+              <button type="button" class="precio colgante" data-c="tenis">
+                <i class="cuerda"></i
+                ><span class="papelito"
+                  ><svg class="forma" aria-hidden="true"><use href="#f-precio" /></svg
+                  ><svg class="icono" aria-hidden="true"><use href="#i-tenis" /></svg><span>Unos tenis</span> <b>$200.000</b
+                  ><svg class="listo-c" viewBox="0 0 62 62" aria-hidden="true">
+                    <mask id="m-tenis"><path class="corte" d="M9 33l15 15L53 14" /></mask>
+                    <g mask="url(#m-tenis)">
+                      <path d="M9 34.500l15 15L53 15.500" stroke="#4a2c00" stroke-opacity=".5" stroke-width="8" />
+                      <path d="M9 33l15 15L53 14" stroke="#c07d0c" stroke-width="8" />
+                      <path d="M9 33l15 15L53 14" stroke="#ffd163" stroke-width="5" stroke-dasharray="8 7" />
+                    </g></svg
+                ></span>
+              </button>
+              <button type="button" class="precio colgante" data-c="mercado">
+                <i class="cuerda"></i
+                ><span class="papelito"
+                  ><svg class="forma" aria-hidden="true"><use href="#f-precio" /></svg
+                  ><svg class="icono" aria-hidden="true"><use href="#i-mercado" /></svg><span>El mercado</span> <b>$650.000</b
+                  ><svg class="listo-c" viewBox="0 0 62 62" aria-hidden="true">
+                    <mask id="m-mercado"><path class="corte" d="M9 33l15 15L53 14" /></mask>
+                    <g mask="url(#m-mercado)">
+                      <path d="M9 34.500l15 15L53 15.500" stroke="#4a2c00" stroke-opacity=".5" stroke-width="8" />
+                      <path d="M9 33l15 15L53 14" stroke="#c07d0c" stroke-width="8" />
+                      <path d="M9 33l15 15L53 14" stroke="#ffd163" stroke-width="5" stroke-dasharray="8 7" />
+                    </g></svg
+                ></span>
+              </button>
+              <button type="button" class="precio colgante" data-c="viaje">
+                <i class="cuerda"></i
+                ><span class="papelito"
+                  ><svg class="forma" aria-hidden="true"><use href="#f-precio" /></svg
+                  ><svg class="icono" aria-hidden="true"><use href="#i-viaje" /></svg><span>Un viaje</span> <b>$1.500.000</b
+                  ><i class="pagos" aria-hidden="true"><i class="ya"></i><i></i><i></i><i></i><i></i></i
+                  ><svg class="listo-c" viewBox="0 0 62 62" aria-hidden="true">
+                    <mask id="m-viaje"><path class="corte" d="M9 33l15 15L53 14" /></mask>
+                    <g mask="url(#m-viaje)">
+                      <path d="M9 34.500l15 15L53 15.500" stroke="#4a2c00" stroke-opacity=".5" stroke-width="8" />
+                      <path d="M9 33l15 15L53 14" stroke="#c07d0c" stroke-width="8" />
+                      <path d="M9 33l15 15L53 14" stroke="#ffd163" stroke-width="5" stroke-dasharray="8 7" />
+                    </g></svg
+                ></span>
+              </button>
+            </div>
+            <div class="respuesta">
+              <div id="dice" aria-live="polite">
+                <p class="p">Te pagaron $2.400.000 y ya le diste un bolsillo a cada peso.</p>
+                <strong>¿Qué quieres comprar?</strong>
+                <p class="d">Toca una etiqueta.</p>
+              </div>
+              <button type="button" class="otra" id="otra" hidden>Te pagan otra vez</button>
+            </div>
+          </div>
+          <div class="fila" id="fila">
+            <button type="button" class="bol" data-b="0">
+              <picture
+                ><source media="(max-width:600px)" srcset="images/jean/b0w.webp" width="1120" height="420" />
+                <img
+                  src="images/jean/b0.webp"
+                  srcset="images/jean/b0-s.webp 400w, images/jean/b0.webp 720w"
+                  sizes="(max-width:820px) 24vw,330px"
+                  alt=""
+                  width="720"
+                  height="792" /></picture
+              ><span class="tejida"><span>Arriendo</span> <b>$1.200.000</b></span>
+            </button>
+            <button type="button" class="bol" data-b="1">
+              <img
+                src="images/jean/b1.webp"
+                srcset="images/jean/b1-s.webp 400w, images/jean/b1.webp 720w"
+                sizes="(max-width:600px) 31vw,(max-width:820px) 24vw,330px"
+                alt=""
+                width="720"
+                height="792"
+              /><span class="tejida"><span>Mercado</span> <b>$600.000</b></span>
+            </button>
+            <button type="button" class="bol" data-b="2">
+              <img
+                src="images/jean/b2.webp"
+                srcset="images/jean/b2-s.webp 400w, images/jean/b2.webp 720w"
+                sizes="(max-width:600px) 31vw,(max-width:820px) 24vw,330px"
+                alt=""
+                width="720"
+                height="792"
+              /><span class="tejida"><span>Viajes</span> <b>$300.000</b></span>
+            </button>
+            <button type="button" class="bol" data-b="3">
+              <img
+                src="images/jean/b3.webp"
+                srcset="images/jean/b3-s.webp 400w, images/jean/b3.webp 720w"
+                sizes="(max-width:600px) 31vw,(max-width:820px) 24vw,330px"
+                alt=""
+                width="720"
+                height="792"
+              /><span class="tejida"><span>Disfrutar</span> <b>$300.000</b></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="saldo" id="saldo">
+        <div class="fijo">
+          <div class="w">
+            <h2>Tu saldo no te dice cuánto puedes gastar</h2>
+            <p class="intro">Primero separas lo que ya tiene destino. Lo que queda es tuyo de verdad.</p>
+            <p class="oculto">
+              Te pagaron $2.400.000. Separas el arriendo, el mercado y algo para el viaje, y te quedan $300.000 para disfrutar sin culpa.
+            </p>
+            <div class="cifra" aria-hidden="true">
+              <div class="frase" id="frase">
+                <span>Te pagaron</span><span>Separas el arriendo y te quedan</span><span>Separas el mercado y te quedan</span
+                ><span>Guardas algo para el viaje y te quedan</span><span class="ya">Esto sí es para disfrutar. Sin culpa.</span>
+              </div>
+              <div class="numero" id="numero">$300.000</div>
+            </div>
+            <div class="tira" id="tira">
+              <div class="trozo cosido">
+                <div class="tejida"><span>Arriendo</span> <b>$1.200.000</b></div>
+              </div>
+              <div class="trozo cosido">
+                <div class="tejida"><span>Mercado</span> <b>$600.000</b></div>
+              </div>
+              <div class="trozo cosido">
+                <div class="tejida"><span>Viajes</span> <b>$300.000</b></div>
+              </div>
+              <div class="trozo cosido">
+                <div class="tejida"><span>Disfrutar</span> <b>$300.000</b></div>
+              </div>
+              <div class="entera" aria-hidden="true">
+                <div class="tejida"><span>Tu saldo</span> <b>$2.400.000</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mes" id="caracteristicas">
+        <div class="w">
+          <h2>Un mes en tus bolsillos</h2>
+
+          <div class="cuerpo-mes">
+            <div class="pasos" id="pasos">
+              <article class="paso" data-p="0" style="--vis: 0.82; --baja: 0.22">
+                <div class="texto">
+                  <h3>Cuando cobras</h3>
+                  <p>
+                    Anotas <span class="pt">lo que llegó</span> y lo asignas: arriendo, servicios, salud y pensión. Cuando
+                    <span class="pt l">«Por asignar» queda en cero</span>, cada peso tiene su lugar.
+                  </p>
+                </div>
+                <figure class="tel">
+                  <div class="adentro">
+                    <div class="fono">
+                      <div class="pantalla">
+                        <img
+                          loading="lazy"
+                          src="images/jean/es-cobra0.webp"
+                          alt="Bolsillos de octubre el día del pago: 2.800.000 pesos por asignar y todos los bolsillos en cero"
+                          width="620"
+                          height="1344"
+                        /><svg class="aro" aria-hidden="true" style="--x: 8.6%; --y: 22.3%; --an: 82.8%; --al: 13.2%">
+                          <rect class="s" />
+                          <rect class="h" />
+                        </svg>
+                        <div class="luego">
+                          <img
+                            loading="lazy"
+                            src="images/jean/es-cobra1.webp"
+                            alt="Los mismos bolsillos después de asignar: cero pesos por asignar, 1.200.000 en Arriendo, 210.000 en Servicios, 134.800 en Internet y celular, y 499.000 en Salud y pensión"
+                            width="620"
+                            height="1344"
+                          /><svg class="aro" aria-hidden="true" style="--x: 8.6%; --y: 22.3%; --an: 82.8%; --al: 13.2%">
+                            <rect class="s" />
+                            <rect class="h" />
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <img class="tapa" loading="lazy" src="images/jean/ancho-s.webp" alt="" width="1604" height="618" />
+                  <div class="cara" aria-hidden="true">
+                    <div class="tejida dato">
+                      <span>Por asignar</span> <b class="va"><i>$2.800.000</i><i>$0</i></b>
+                    </div>
+                  </div>
+                </figure>
+              </article>
+              <article class="paso" data-p="1" style="--vis: 0.955; --baja: 0.37">
+                <div class="texto">
+                  <h3>Cuando gastas</h3>
+                  <p>
+                    Dilo en voz alta: «Almuerzo en <span class="pt">El Corral</span> por <span class="pt">25.000</span>, bolsillo
+                    <span class="pt">Restaurantes</span>». La app llena el sitio, el valor y el bolsillo. Tú confirmas, guardas y
+                    <span class="pt l">queda anotado</span>.
+                  </p>
+                  <p class="chica">Registrar por voz viene con Pro, el plan de pago. Escribir el gasto es gratis.</p>
+                </div>
+                <figure class="tel">
+                  <div class="adentro">
+                    <div class="fono">
+                      <div class="pantalla">
+                        <img
+                          loading="lazy"
+                          src="images/jean/es-voz.webp"
+                          alt="Entrada por voz con el gasto ya lleno: 25.000 pesos, El Corral, bolsillo Restaurantes, y los botones De nuevo y Confirmar"
+                          width="620"
+                          height="1344"
+                        /><i class="hilo h1"></i><i class="hilo h2"></i><i class="hilo h3"></i>
+                        <div class="luego">
+                          <img
+                            loading="lazy"
+                            src="images/jean/es-iphone.webp"
+                            alt="La lista de movimientos, con el almuerzo de 25.000 pesos en El Corral de primero"
+                            width="620"
+                            height="1344"
+                          /><svg class="aro" aria-hidden="true" style="--x: 1.4%; --y: 25.1%; --an: 97.2%; --al: 8.6%">
+                            <rect class="s" />
+                            <rect class="h" />
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <img class="tapa" loading="lazy" src="images/jean/ancho-s.webp" alt="" width="1604" height="618" />
+                  <div class="cara" aria-hidden="true">
+                    <div class="tejida dato"><span>El Corral</span> <b>$25.000</b></div>
+                  </div>
+                </figure>
+              </article>
+              <article class="paso" data-p="2" style="--vis: 0.955; --baja: 0.37">
+                <div class="texto">
+                  <h3>Cuando te pasas</h3>
+                  <p>
+                    La app te muestra <span class="pt">cuánto y dónde</span>, sin regaños. <span class="pt l">Cubres Restaurantes</span> con
+                    dinero de otro bolsillo y sigues con tu mes.
+                  </p>
+                </div>
+                <figure class="tel">
+                  <div class="adentro">
+                    <div class="fono">
+                      <div class="pantalla">
+                        <img
+                          loading="lazy"
+                          src="images/jean/es-reportes.webp"
+                          alt="Reportes: te pasaste en Restaurantes por 225.000 pesos, tranquilo, puedes cubrirlo desde otro bolsillo"
+                          width="620"
+                          height="1344"
+                        /><svg class="aro" aria-hidden="true" style="--x: 3.8%; --y: 23.7%; --an: 92.4%; --al: 13%">
+                          <rect class="s" />
+                          <rect class="h" />
+                        </svg>
+                        <div class="luego">
+                          <img
+                            loading="lazy"
+                            src="images/jean/es-cubrir.webp"
+                            alt="Cubrir Restaurantes: faltan 225.000 pesos, y debajo los bolsillos con dinero, como Vacaciones, Fondo de emergencia y Computador"
+                            width="620"
+                            height="1344"
+                          /><svg class="aro" aria-hidden="true" style="--x: 3.4%; --y: 56.9%; --an: 93.2%; --al: 7%">
+                            <rect class="s" />
+                            <rect class="h" />
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <img class="tapa" loading="lazy" src="images/jean/ancho-s.webp" alt="" width="1604" height="618" />
+                  <div class="cara" aria-hidden="true">
+                    <div class="tejida dato"><span>Restaurantes</span> <b>-$225.000</b></div>
+                  </div>
+                </figure>
+              </article>
+              <article class="paso" data-p="3" style="--vis: 0.78; --baja: 0.14">
+                <div class="texto">
+                  <h3>Cuando ahorras</h3>
+                  <p>
+                    Le pones valor y fecha a lo que quieres, y la app calcula cuánto apartar. Al computador le faltan $360.000: son
+                    <span class="pt">$72.000 al mes</span>, este mes y los cuatro que faltan.
+                  </p>
+                </div>
+                <figure class="tel">
+                  <div class="adentro">
+                    <div class="fono">
+                      <div class="pantalla">
+                        <img
+                          loading="lazy"
+                          src="images/jean/es-meta.webp"
+                          alt="Meta del bolsillo Computador: ahorrar 4.500.000 pesos para el 15 de febrero de 2027, 72.000 pesos al mes"
+                          width="620"
+                          height="1344"
+                        /><svg class="aro" aria-hidden="true" style="--x: 6.6%; --y: 68.45%; --an: 86.8%; --al: 7.1%">
+                          <rect class="s" />
+                          <rect class="h" />
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                  <img class="tapa" loading="lazy" src="images/jean/ancho-s.webp" alt="" width="1604" height="618" />
+                  <div class="cara" aria-hidden="true">
+                    <div class="tejida dato">
+                      <span>Computador</span> <b><i>$72.000</i> <i>al mes</i></b>
+                    </div>
+                  </div>
+                </figure>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tallas" id="tallas">
+        <div class="w">
+          <h2>Viene en tres tallas</h2>
+          <div class="repisa" id="repisa">
+            <div class="estante" id="estante">
+              <div class="adentro">
+                <div class="eq iphone sale">
+                  <div class="fono">
+                    <div class="pantalla">
+                      <img
+                        loading="lazy"
+                        src="images/jean/es-gasto.webp"
+                        alt="Bolsillos en el iPhone: un gasto nuevo de 25.000 pesos en El Corral, del bolsillo Restaurantes"
+                        width="620"
+                        height="1344"
+                      />
+                    </div>
+                  </div>
+                </div>
+                <div class="eq ipad sale">
+                  <div class="marco">
+                    <img
+                      loading="lazy"
+                      src="images/jean/es-ipad.webp"
+                      alt="Bolsillos en el iPad: todos los bolsillos de octubre con lo que queda en cada uno y, arriba, lo que se ha gastado en el mes"
+                      width="900"
+                      height="1288"
+                    />
+                  </div>
+                </div>
+                <div class="eq mac sale">
+                  <div class="marco">
+                    <img
+                      loading="lazy"
+                      src="images/jean/es-mac.webp"
+                      alt="Bolsillos en el Mac: la tabla de movimientos con buscador, filtros y saldo de las cuentas"
+                      width="1500"
+                      height="975"
+                    />
+                  </div>
+                </div>
+              </div>
+              <picture
+                ><source
+                  media="(max-width:900px) and (min-height:561px),(max-width:600px)"
+                  srcset="images/jean/grande-s.webp"
+                  width="640"
+                  height="597" />
+                <img class="tapa" loading="lazy" src="images/jean/ancho.webp" alt="" width="1604" height="618"
+              /></picture>
+              <div class="talla">
+                <div class="cual" role="group" aria-label="Elige el equipo">
+                  <button type="button" aria-pressed="false">iPhone</button><button type="button" aria-pressed="false">iPad</button
+                  ><button type="button" aria-pressed="true">Mac</button>
+                </div>
+                <p id="talla">Revisa tus movimientos en una tabla, con buscador, filtros y atajos de teclado.</p>
+              </div>
+            </div>
+          </div>
+          <p class="chica">Por ahora cada dispositivo guarda sus propios datos. Ya estamos trabajando para que se sincronicen.</p>
+        </div>
+      </section>
+
+      <section class="ia oscuro" id="ia">
+        <div class="w">
+          <div>
+            <h2>¿Me alcanza? Pregúntale a Claude</h2>
+            <p class="sub">Escríbele con tus palabras y te responde con tus números.</p>
+            <div class="preguntas" id="preguntas">
+              <button type="button" aria-expanded="true">¿Me alcanza para un computador de $4.500.000?</button>
+              <div class="contesta" id="contesta" aria-live="polite">
+                <b>Claude</b><span>Casi. En Computador tienes $4.140.000 y te faltan $360.000.</span>
+              </div>
+              <button type="button" aria-expanded="false">¿Cómo voy este mes?</button>
+              <button type="button" aria-expanded="false">Hazme el reporte del mes en PDF</button>
+            </div>
+            <p class="que">
+              Es opcional. Claude es una inteligencia artificial de otra empresa, Anthropic: con tu cuenta de Claude le compartes un resumen
+              desde el iPhone o el iPad, o lo conectas con Bolsillos en el Mac. Lo que le compartes le llega a Anthropic.
+              <a href="ia.html">Mira qué puede hacer y cómo se conecta</a>.
+            </p>
+            <p class="chica">Ejemplo con datos inventados. El reporte desde Claude se hace en Mac y necesita Chrome, Edge o Brave.</p>
+          </div>
+          <div class="lado">
+            <div class="saca" id="saca">
+              <div class="dentro">
+                <div class="hoja nota">
+                  <b>Computador</b>
+                  <div class="barra"><i style="--n: 92%"></i></div>
+                  <p>$4.140.000 de&nbsp;$4.500.000</p>
+                  <p class="falta">Faltan $360.000</p>
+                </div>
+                <div class="hoja nota">
+                  <b>Octubre</b>
+                  <dl>
+                    <dt>Entró</dt>
+                    <dd>$5.700.000</dd>
+                    <dt>Gastaste</dt>
+                    <dd>$3.278.000</dd>
+                  </dl>
+                  <div class="barra"><i style="--n: 57.5%"></i></div>
+                  <dl>
+                    <dt>Restaurantes</dt>
+                    <dd class="rojo">-$225.000</dd>
+                    <dt>Planes</dt>
+                    <dd>$240.700</dd>
+                  </dl>
+                </div>
+                <div class="hoja pdf">
+                  <img loading="lazy" src="images/jean/reporte-3.webp" alt="" width="760" height="983" /><img
+                    loading="lazy"
+                    src="images/jean/reporte-2.webp"
+                    alt=""
+                    width="760"
+                    height="983"
+                  /><img
+                    loading="lazy"
+                    src="images/jean/reporte-1.webp"
+                    alt="Primera página del reporte de octubre en PDF"
+                    width="760"
+                    height="983"
+                  />
+                </div>
+              </div>
+              <img
+                class="tapa"
+                loading="lazy"
+                src="images/jean/medio.webp"
+                srcset="images/jean/medio-s.webp 560w, images/jean/medio.webp 960w"
+                sizes="470px"
+                alt=""
+                width="960"
+                height="907"
+              />
+              <img
+                class="insignia"
+                loading="lazy"
+                src="images/jean/es-parche.webp"
+                alt="Parche bordado de Bolo disfrazado de robot, con cajas de cartón y papel aluminio. Dice: Bolo no es un robot"
+                width="620"
+                height="620"
+              />
+            </div>
+            <p class="chica cuento">
+              Bolo, el chigüiro de Bolsillos, se disfrazó de robot para contar monedas más rápido. Se le cayeron todas.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="tuyo" id="tuyo">
+        <div class="w">
+          <div class="caja abierta" id="caja">
+            <div class="adentro">
+              <div class="fono">
+                <div class="pantalla"><img loading="lazy" src="images/jean/es-presupuesto.webp" alt="" width="620" height="1344" /></div>
+              </div>
+            </div>
+            <img
+              class="tapa"
+              loading="lazy"
+              src="images/jean/oscuro.webp"
+              srcset="images/jean/oscuro-s.webp 560w, images/jean/oscuro.webp 960w"
+              sizes="460px"
+              alt=""
+              width="960"
+              height="907"
+            />
+            <div class="solapa">
+              <img class="reves" loading="lazy" src="images/jean/reves.webp" alt="" width="640" height="271" /><img
+                class="cara"
+                loading="lazy"
+                src="images/jean/solapa-o.webp"
+                alt=""
+                width="960"
+                height="406"
+              />
+            </div>
+            <button type="button" class="abre" id="abre">Abrir el bolsillo</button>
+          </div>
+          <div>
+            <h2>Lo que hay en tus bolsillos es tuyo</h2>
+            <p>
+              Tus datos financieros se guardan en tu dispositivo. No los subimos a nuestros servidores ni los vendemos. Solo salen si tú los
+              compartes o los respaldas.
+            </p>
+            <ul class="cuidado">
+              <li>
+                <svg viewBox="0 0 30 30" aria-hidden="true">
+                  <rect x="8" y="2.5" width="14" height="25" rx="3.5" />
+                  <path d="M13 24h4" /></svg
+                ><span>Guardar en tu dispositivo</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 30 30" aria-hidden="true">
+                  <path d="M9 22a5 5 0 0 1 0-10 7 7 0 0 1 13 1 4.500 4.500 0 0 1 0 9zM4 26L26 4" /></svg
+                ><span>No subir tus datos financieros</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M4 14V5h9l13 13-9 9zM9.500 10h.01M4 27L27 4" /></svg
+                ><span>No vender</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M5 12h4l10-6v18l-10-6H5zM4 27L27 4" /></svg
+                ><span>No mostrar anuncios</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 30 30" aria-hidden="true">
+                  <path d="M15 26S4 19 4 11.500A5.500 5.500 0 0 1 15 9a5.500 5.500 0 0 1 11 2.500C26 19 15 26 15 26z" /></svg
+                ><span>Hecho en Colombia</span>
+              </li>
+            </ul>
+            <p class="chica">
+              Medimos de forma anónima qué partes de la app se usan, nunca tus montos. Lo puedes apagar. Si registras por voz, Apple puede
+              recibir el audio para volverlo texto.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="quien" id="quien">
+        <div class="w">
+          <div class="marquilla">
+            <h2>La hice porque la necesitaba</h2>
+            <div>
+              <p>
+                Soy Sergio, colombiano y desarrollador independiente. Como freelancer, necesitaba una app que entendiera mis ingresos
+                variables, que me ayudara a separar el dinero de la PILA (salud y pensión) antes de gastármelo y que no me hiciera sentir
+                culpable cada vez que compraba un café. Así que la construí.
+              </p>
+              <p>
+                Hago Bolsillos solo. Si algo no te funciona o tienes una idea, escríbeme a
+                <a href="mailto:soporte@bolsillos.app">soporte@bolsillos.app</a>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="planes tela" id="precios">
+        <div class="pespunte"></div>
+        <div class="w">
+          <div class="cab"><h2>Empieza gratis. Paga si te hace falta más.</h2></div>
+          <div class="colgadas">
+            <div class="percha">
+              <div class="plan colgante">
+                <i class="cuerda"></i>
+                <div class="cuerpo">
+                  <svg class="forma" aria-hidden="true">
+                    <path fill="url(#papel)" fill-rule="evenodd" />
+                    <path fill="none" stroke="#c5d3e2" stroke-width="1.5" />
+                    <circle r="15" fill="none" stroke="#b5652f" stroke-width="5" />
+                    <circle r="15" fill="none" stroke="#f0b98c" stroke-width="1.5" />
+                  </svg>
+                  <h3>Gratis</h3>
+                  <p class="vale">$0</p>
+                  <p class="det">Lo que necesitas para organizar tu mes.</p>
+                  <ul>
+                    <li>2 cuentas (tarjetas, deudas y efectivo también cuentan)</li>
+                    <li>5 grupos de bolsillos</li>
+                    <li>100 movimientos al mes</li>
+                    <li>Metas y reportes, con el PDF del mes</li>
+                    <li>Preguntarle a Claude por tu dinero</li>
+                    <li>Respaldo con contraseña (en iPhone y iPad, también en iCloud)</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="percha">
+              <div class="plan colgante" id="pro">
+                <i class="cuerda"></i>
+                <div class="cuerpo">
+                  <svg class="forma" aria-hidden="true">
+                    <path fill="url(#papel)" fill-rule="evenodd" />
+                    <path fill="none" stroke="#c5d3e2" stroke-width="1.5" />
+                    <circle r="15" fill="none" stroke="#b5652f" stroke-width="5" />
+                    <circle r="15" fill="none" stroke="#f0b98c" stroke-width="1.5" />
+                  </svg>
+                  <h3>Pro</h3>
+                  <div class="modo" role="group" aria-label="Forma de pago">
+                    <button type="button" data-m="mes" aria-pressed="false">Mensual</button
+                    ><button type="button" data-m="ano" aria-pressed="true">Anual</button>
+                  </div>
+                  <p class="vale" id="vale">$199.900 <small>al año</small></p>
+                  <p class="det" id="det">Son $16.658 al mes: ahorras casi dos meses. El primer mes es gratis.</p>
+                  <ul>
+                    <li>Cuentas, grupos y movimientos sin límite</li>
+                    <li>Registrar por voz, y con la foto de un recibo en iPhone y iPad</li>
+                    <li>Claude anota las compras que le pases en tu Mac</li>
+                    <li>El reporte del año en PDF</li>
+                    <li>Importar de Bancolombia, Davivienda o YNAB (otra app de presupuesto)</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Ofertas de lanzamiento: js/inicio.js muestra solo las que todavía tienen cupo -->
+          <div class="ofertas" id="cohort-offers" hidden>
+            <h3>Ofertas de lanzamiento</h3>
+            <p>Para los primeros en creer en Bolsillos. Cupos limitados. Se compran dentro de la app y no tienen mes de prueba.</p>
+            <div class="cupos">
+              <div class="cupo cosida" data-cohort="founder" hidden>
+                <h4>Fundador</h4>
+                <p class="vale">$799.900 <small>pago único</small></p>
+                <p>
+                  Bolsillos Pro para siempre y un canal privado conmigo, el creador. Después de comprar, escríbeme a
+                  <a href="mailto:soporte@bolsillos.app">soporte@bolsillos.app</a>.
+                </p>
+                <p class="quedan">Quedan <strong data-remaining>—</strong> de <span data-cap>50</span> cupos</p>
+              </div>
+              <div class="cupo cosida" data-cohort="pioneer-2026" hidden>
+                <h4>Pionero</h4>
+                <p class="vale">$119.900 <small>al año</small></p>
+                <p>40% de descuento para siempre, mientras tu suscripción siga activa.</p>
+                <p class="quedan">Quedan <strong data-remaining>—</strong> de <span data-cap>100</span> cupos</p>
+              </div>
+            </div>
+          </div>
+          <div class="cierra">
+            <a class="tienda" href="https://apps.apple.com/app/id6760193935" target="_blank" rel="noopener"
+              ><img src="appstore/download-on-app-store-es.svg" alt="Descárgalo en el App Store" width="162" height="54"
+            /></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="dudas" id="faq">
+        <div class="w">
+          <h2>Preguntas frecuentes</h2>
+          <div class="lista">
+            <details open>
+              <summary>
+                <span>¿Es lo mismo que los bolsillos de mi banco?</span><svg aria-hidden="true"><use href="#mas" /></svg>
+              </summary>
+              <p>
+                No. Los de tu banco separan el dinero que tienes en ese banco. Bolsillos organiza junto lo de Bancolombia, lo de Nequi y el
+                efectivo, y tu dinero no se mueve de donde está. Gratis caben dos cuentas; con Pro, todas.
+              </p>
+            </details>
+            <details>
+              <summary>
+                <span>No gano lo mismo todos los meses. ¿Me sirve?</span><svg aria-hidden="true"><use href="#mas" /></svg>
+              </summary>
+              <p>
+                Para eso está hecha. Asignas lo que ya te llegó, no lo que esperas ganar. Si te pagan tres veces en el mes, asignas tres
+                veces.
+              </p>
+            </details>
+            <details>
+              <summary>
+                <span>Ya intenté con Excel y lo dejé. ¿Por qué esto sí?</span><svg aria-hidden="true"><use href="#mas" /></svg>
+              </summary>
+              <p>Porque no hay fórmulas que cuidar. Registras un gasto en segundos y la app hace las cuentas.</p>
+            </details>
+            <details>
+              <summary>
+                <span>¿Se conecta con mi banco?</span><svg aria-hidden="true"><use href="#mas" /></svg>
+              </summary>
+              <p>
+                Todavía no. Registras tus movimientos tú y, con Pro, también puedes importar el archivo de tu cuenta de Bancolombia o
+                Davivienda (Excel, CSV o TXT, no PDF) o tus datos de YNAB. Esperamos poder conectarla con bancos colombianos en 2027.
+              </p>
+            </details>
+            <details>
+              <summary>
+                <span>¿Tengo que usar inteligencia artificial?</span><svg aria-hidden="true"><use href="#mas" /></svg>
+              </summary>
+              <p>No. Bolsillos no le envía nada a una IA por su cuenta, y sin ella la app funciona igual.</p>
+            </details>
+            <details>
+              <summary>
+                <span>¿Puedo probar Pro sin pagar?</span><svg aria-hidden="true"><use href="#mas" /></svg>
+              </summary>
+              <p>
+                Sí. Tienes un mes gratis con el plan mensual o el anual. Después se cobra solo. Si no quieres seguir, cancela en
+                <a href="https://apps.apple.com/account/subscriptions" target="_blank" rel="noopener">tus suscripciones de Apple</a> al
+                menos 24 horas antes de que termine y no pagas nada. Borrar la app no cancela la suscripción.
+              </p>
+            </details>
+            <details>
+              <summary>
+                <span>¿En qué dispositivos funciona?</span><svg aria-hidden="true"><use href="#mas" /></svg>
+              </summary>
+              <p>
+                En iPhone y iPad con la versión 16 del sistema o una más nueva, y en Mac con chip Apple y macOS 13 o más nuevo. Por ahora
+                cada uno guarda sus propios datos; ya estamos trabajando para que se sincronicen. Android está en camino:
+                <a href="#android">deja tu correo</a> y te avisamos.
+              </p>
+            </details>
+            <details>
+              <summary>
+                <span>¿Y si pierdo el celular?</span><svg aria-hidden="true"><use href="#mas" /></svg>
+              </summary>
+              <p>
+                Antes de que pase, entra a Configuración y luego a Datos y respaldo. Enciende el respaldo automático, crea una contraseña y
+                elige iCloud Drive, para que la copia no se quede solo en el celular. La app hace una al día, cuando sales de ella, y con la
+                contraseña recuperas la última en otro iPhone. Es gratis. También puedes exportar una copia y guardarla donde quieras.
+              </p>
+            </details>
+          </div>
+          <div class="avisame" id="android">
+            <span id="waitlist"></span>
+            <h3>¿Usas Android?</h3>
+            <p>Déjanos tu correo y te avisamos apenas salga.</p>
+            <div class="sender-form-field" data-sender-form-id="elYyWl"></div>
+            <p class="sinforma" id="sinforma">
+              ¿No ves el formulario? Escríbenos a <a href="mailto:soporte@bolsillos.app">soporte@bolsillos.app</a> y te anotamos.
+            </p>
+            <p class="chica">
+              Tu correo queda en Sender, el servicio que usamos para escribirte. Mira la <a href="privacy.html">política de privacidad</a>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="fin tela oscuro" id="fin">
+        <div class="w">
+          <div class="dentro" id="ios">
+            <h2>Sí, me alcanza.</h2>
+            <p>La próxima vez que te paguen, ya tendrás los bolsillos listos.</p>
+            <a class="tienda" href="https://apps.apple.com/app/id6760193935" target="_blank" rel="noopener"
+              ><img src="appstore/download-on-app-store-es.svg" alt="Descárgalo en el App Store" width="162" height="54"
+            /></a>
+          </div>
+          <div>
+            <div class="viaje" id="viaje">
+              <img
+                class="bolo"
+                loading="lazy"
+                src="images/jean/bolo-maleta.webp"
+                alt="Bolo, el chigüiro de Bolsillos, con una maleta"
+                width="560"
+                height="560"
+              />
+              <div class="bol frente">
+                <img loading="lazy" src="images/jean/b2.webp" alt="" width="720" height="792" />
+                <div class="tejida"><span>Viajes</span> <b>$1.500.000</b></div>
+              </div>
+              <div class="precio colgante" id="fin-et">
+                <i class="cuerda"></i
+                ><span class="papelito"
+                  ><svg class="forma" aria-hidden="true"><use href="#f-precio" /></svg
+                  ><svg class="icono" aria-hidden="true"><use href="#i-viaje" /></svg><span>Un viaje</span> <b>$1.500.000</b
+                  ><i class="pagos" aria-hidden="true"
+                    ><i class="ya"></i><i class="ya"></i><i class="ya"></i><i class="ya"></i><i class="ya"></i></i
+                ></span>
+              </div>
+            </div>
+            <p class="pie">Te pagaron cinco veces y Bolo ya tiene la maleta lista.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="tela oscuro">
+      <div class="pespunte"></div>
+      <div class="w">
+        <nav aria-label="Más páginas">
+          <a class="corto" href="#caracteristicas">La app</a><a class="corto" href="#precios">Precios</a
+          ><a class="corto" href="#faq">Preguntas</a><a href="ia.html">Bolsillos y la IA</a><a href="claude.html">Conectar con Claude</a
+          ><a href="#android">Android</a><a href="about.html">Sobre Bolsillos</a><a href="support.html">Soporte</a
+          ><a href="privacy.html">Privacidad</a><a href="terms.html">Términos</a
+          ><a href="https://instagram.com/bolsillos.app" target="_blank" rel="noopener">@bolsillos.app</a
+          ><a href="mailto:soporte@bolsillos.app">soporte@bolsillos.app</a>
+        </nav>
+        <p class="legal">
+          © 2026 Bolsillos. Hecho en Colombia. Apple, el logo de Apple, iPhone, iPad y Mac son marcas de Apple Inc. App Store es una marca
+          de servicio de Apple Inc.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Invitación de un amigo: aparece con ?ref=BOLSI-XXXX -->
+    <div class="invita cosida" id="invita" hidden>
+      <button type="button" aria-label="Cerrar">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M6 6l16 16M22 6L6 22" /></svg>
       </button>
+      <p class="grande">Un amigo te recomendó Bolsillos</p>
+      <p>
+        Empezar es gratis. <a href="https://apps.apple.com/app/id6760193935" target="_blank" rel="noopener">Descárgala en el App Store</a>
+      </p>
     </div>
-  </nav>
-
-  <!-- Mobile menu overlay -->
-  <div class="mobile-menu" id="mobileMenu">
-    <button class="mobile-close" id="mobileClose">&times;</button>
-    <a href="#caracteristicas" class="mobile-link">Caracter&iacute;sticas</a>
-    <a href="#precios" class="mobile-link">Precios</a>
-    <a href="support.html" class="mobile-link">Soporte</a>
-    <a href="en/" class="mobile-link lang-switch">EN</a>
-  </div>
-
-  <!-- ===== HERO ===== -->
-  <section class="hero">
-    <h1><span id="hero-rotate">Organiza tu plata</span></h1>
-    <p class="subtitle">No es un bolsillo de banco. Es el m&eacute;todo para freelancers e independientes que organizan toda su plata &mdash;Nequi, Bancolombia, efectivo, d&oacute;lares&mdash; antes de gastarla.</p>
-    <div class="hero-ctas">
-      <a href="https://apps.apple.com/app/id6760193935" class="btn-appstore-badge" target="_blank" rel="noopener" aria-label="Descargar Bolsillos en el App Store">
-        <img src="appstore/download-on-app-store-es.svg" alt="Desc&aacute;rgalo en el App Store" width="156" height="52">
-      </a>
-      <a href="#android" class="btn-android">Pronto en Android &rarr;</a>
-      <p class="launch-note">Ya disponible en el App Store &middot; Android pr&oacute;ximamente</p>
-    </div>
-    <div class="screenshots">
-      <img src="images/screenshot-budget.png" alt="Presupuesto en Bolsillos" class="screenshot-card side left" loading="eager">
-      <img src="images/screenshot-home.png" alt="Inicio de Bolsillos" class="screenshot-card center" loading="eager">
-      <img src="images/screenshot-reports.png" alt="Reportes en Bolsillos" class="screenshot-card side right" loading="eager">
-    </div>
-  </section>
-
-  <!-- ===== SOCIAL PROOF BAR ===== -->
-  <div class="social-proof">
-    <div class="social-proof-inner">
-      <span class="proof-item">50 fundadores &middot; beta cerrada ✓</span>
-      <span class="proof-item">Hecha en Colombia &#x1F1E8;&#x1F1F4;</span>
-    </div>
-  </div>
-
-  <!-- ===== C&Oacute;MO FUNCIONA ===== -->
-  <section class="section-paper section-center">
-    <h2 class="section-title">As&iacute; de simple</h2>
-    <div class="steps-grid">
-      <div class="step-card">
-        <div class="emoji">&#x1F4B0;</div>
-        <h3>Registra tu ingreso</h3>
-        <p>&iquest;Te lleg&oacute; plata? Dile a la app cu&aacute;nto y de d&oacute;nde.</p>
-      </div>
-      <div class="step-card">
-        <div class="emoji">&#x1F4C2;</div>
-        <h3>Organiza en bolsillos</h3>
-        <p>Cada peso tiene su lugar. Arriendo, mercado, ahorro, lo que quieras gozar.</p>
-      </div>
-      <div class="step-card">
-        <div class="emoji">&#x1F60C;</div>
-        <h3>Gasta tranquilo</h3>
-        <p>Lo que queda es tuyo de verdad. Sin culpa.</p>
-      </div>
-    </div>
-    <p class="steps-dots">1 &middot; 2 &middot; 3</p>
-    <div class="bolo-pill-center">
-      <div class="bolo-pill">
-        <img src="images/bolo_avatar.png" alt="Bolo">
-        <div class="bolo-bubble">Bolo recomienda empezar con 5 bolsillos. No necesitas 47. Relax.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== FEATURES ===== -->
-  <section class="section-white" id="caracteristicas">
-    <p class="section-label">Lo que puedes hacer</p>
-    <div class="features-inner">
-
-      <div class="feature-row">
-        <img src="images/screenshot-budget.png" alt="Organiza tu plata en bolsillos" class="feature-screenshot" loading="lazy">
-        <div class="feature-text">
-          <h3>Cada peso tiene su bolsillo</h3>
-          <p>Asigna tu plata apenas llega. Gastos fijos, mercado, ahorro &mdash; todo separado antes de que te lo gastes sin darte cuenta.</p>
-        </div>
-      </div>
-
-      <div class="feature-row reverse">
-        <img src="images/screenshot-voice.png" alt="Registra gastos con tu voz" class="feature-screenshot" loading="lazy">
-        <div class="feature-text">
-          <h3>Registra con tu voz</h3>
-          <p>Di &laquo;Almuerzo en El Corral por $25.000&raquo; y listo. La app reconoce la tienda y asigna el bolsillo.</p>
-        </div>
-      </div>
-
-      <div class="feature-row">
-        <img src="images/screenshot-reports.png" alt="Reportes de gastos" class="feature-screenshot" loading="lazy">
-        <div class="feature-text">
-          <h3>Entiende tu plata</h3>
-          <p>Reportes claros: a d&oacute;nde se va, cu&aacute;nto ahorras, tu ritmo de gasto. Sin jerga financiera.</p>
-        </div>
-      </div>
-
-      <div class="feature-row reverse">
-        <img src="images/screenshot-goals.png" alt="Dream Board de metas" class="feature-screenshot" loading="lazy">
-        <div class="feature-text">
-          <h3>Metas que se cumplen</h3>
-          <p>Vacaciones, moto, fondo de emergencia &mdash; ponle imagen y Bolsillos App calcula cu&aacute;nto apartar cada mes.</p>
-        </div>
-      </div>
-
-      <div class="feature-row">
-        <img src="images/screenshot-privacy.png" alt="Privacidad y seguridad" class="feature-screenshot" loading="lazy">
-        <div class="feature-text">
-          <h3>100% privada y local</h3>
-          <p>Tus datos se quedan en tu celular. Encriptados. Sin nube. Sin rastreo. Tu informaci&oacute;n es solo tuya.</p>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ===== BOLO SECTION ===== -->
-  <section class="bolo-section">
-    <img src="images/bolo_avatar.png" alt="Bolo" class="bolo-avatar">
-    <h2>Conoce a Bolo</h2>
-    <p class="desc">Tu chig&uuml;iro financiero personal. Te acompa&ntilde;a, te celebra, y de vez en cuando te recuerda que Excel no es un plan financiero.</p>
-    <div class="bolo-pill-center">
-      <div class="bolo-pill">
-        <img src="images/bolo_avatar.png" alt="Bolo">
-        <div class="bolo-bubble">Bolo organiz&oacute; sus bellotas en bolsillos antes de que fuera cool. Ahora te ense&ntilde;a a ti.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== TESTIMONIALS (hidden placeholder) ===== -->
-  <section class="testimonials">
-    <div class="testimonial-card">
-      <p>&ldquo;[Testimonio pendiente]&rdquo;</p>
-      <p>&mdash; Nombre, Ciudad</p>
-    </div>
-    <div class="testimonial-card">
-      <p>&ldquo;[Testimonio pendiente]&rdquo;</p>
-      <p>&mdash; Nombre, Ciudad</p>
-    </div>
-    <div class="testimonial-card">
-      <p>&ldquo;[Testimonio pendiente]&rdquo;</p>
-      <p>&mdash; Nombre, Ciudad</p>
-    </div>
-  </section>
-
-  <!-- ===== PRICING ===== -->
-  <section class="section-paper" id="precios">
-    <h2 class="section-title">Planes</h2>
-    <div class="pricing-toggle">
-      <button class="toggle-btn" id="toggle-mensual">Mensual</button>
-      <button class="toggle-btn active" id="toggle-anual">Anual</button>
-      <span class="savings-badge">ahorras 2 meses</span>
-    </div>
-    <div class="pricing-grid">
-
-      <!-- Gratis -->
-      <div class="pricing-card">
-        <h3>Gratis</h3>
-        <div class="pricing-price">$0<span>/mes</span></div>
-        <ul class="pricing-features">
-          <li>2 cuentas</li>
-          <li>5 grupos de bolsillos</li>
-          <li>50 transacciones/mes</li>
-          <li>Reportes b&aacute;sicos</li>
-          <li>Metas</li>
-          <li>Backup local</li>
-        </ul>
-        <a href="https://apps.apple.com/app/id6760193935" class="btn-appstore-badge btn-appstore-card" target="_blank" rel="noopener" aria-label="Descargar Bolsillos en el App Store">
-          <img src="appstore/download-on-app-store-es.svg" alt="Desc&aacute;rgalo en el App Store" width="156" height="52">
-        </a>
-      </div>
-
-      <!-- Pro -->
-      <div class="pricing-card pro">
-        <div class="popular-badge">Popular</div>
-        <h3>Pro</h3>
-        <div class="pricing-price" id="pro-price">
-          $199.900/a&ntilde;o
-          <span>$16.658/mes</span>
-        </div>
-        <ul class="pricing-features">
-          <li>Todo lo de Gratis sin l&iacute;mites</li>
-          <li class="separator">M&aacute;s:</li>
-          <li>Cuentas y bolsillos ilimitados</li>
-          <li>Transacciones ilimitadas</li>
-          <li>Entrada por voz</li>
-          <li>Tu A&ntilde;o en Bolsillos</li>
-          <li>Iconos y temas</li>
-          <li>Backup en iCloud</li>
-          <li>Import desde YNAB</li>
-        </ul>
-        <a href="https://apps.apple.com/app/id6760193935" class="btn-appstore-badge btn-appstore-card" target="_blank" rel="noopener" aria-label="Descargar Bolsillos en el App Store">
-          <img src="appstore/download-on-app-store-es.svg" alt="Desc&aacute;rgalo en el App Store" width="156" height="52">
-        </a>
-        <p class="trial-text" id="pro-trial">Un mes gratis</p>
-      </div>
-
-    </div>
-
-    <!-- Ofertas de lanzamiento (cupos en vivo desde Supabase) -->
-    <div class="cohort-offers" id="cohort-offers" hidden>
-      <h3 class="cohort-title">Ofertas de lanzamiento</h3>
-      <p class="cohort-sub">Para los primeros en creer en Bolsillos. Cupos limitados.</p>
-      <div class="cohort-grid">
-
-        <!-- Fundador -->
-        <div class="cohort-card" data-cohort="founder" hidden>
-          <span class="cohort-badge">Fundador</span>
-          <div class="cohort-price">$799.900<span>pago &uacute;nico &middot; Pro de por vida</span></div>
-          <p class="cohort-benefit">Bolsillos Pro para siempre + canal privado con el creador.</p>
-          <p class="cohort-remaining">Quedan <strong data-remaining>&mdash;</strong> de <span data-cap>50</span> cupos</p>
-          <a href="https://apps.apple.com/app/id6760193935" class="btn-appstore-badge btn-appstore-card" target="_blank" rel="noopener" aria-label="Descargar Bolsillos en el App Store">
-            <img src="appstore/download-on-app-store-es.svg" alt="Desc&aacute;rgalo en el App Store" width="156" height="52">
-          </a>
-        </div>
-
-        <!-- Pionero -->
-        <div class="cohort-card" data-cohort="pioneer-2026" hidden>
-          <span class="cohort-badge">Pionero</span>
-          <div class="cohort-price">$119.900<span>/a&ntilde;o &middot; 40% de por vida</span></div>
-          <p class="cohort-benefit">40% de descuento para siempre, mientras tu suscripci&oacute;n siga activa.</p>
-          <p class="cohort-remaining">Quedan <strong data-remaining>&mdash;</strong> de <span data-cap>100</span> cupos</p>
-          <a href="https://apps.apple.com/app/id6760193935" class="btn-appstore-badge btn-appstore-card" target="_blank" rel="noopener" aria-label="Descargar Bolsillos en el App Store">
-            <img src="appstore/download-on-app-store-es.svg" alt="Desc&aacute;rgalo en el App Store" width="156" height="52">
-          </a>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== FAQ ===== -->
-  <section class="section-white" id="faq">
-    <p class="section-label">Preguntas frecuentes</p>
-    <h2 class="section-title">Resolvemos tus dudas</h2>
-    <div class="faq-inner">
-
-      <div class="faq-item open">
-        <div class="faq-question">
-          <span>&iquest;Esto es como los Bolsillos de mi banco (Bancolombia, Davivienda, Nequi, Bold)?</span>
-          <span class="faq-toggle"></span>
-        </div>
-        <div class="faq-answer">
-          No. Los bolsillos de un banco son compartimentos para separar plata dentro de ese banco espec&iacute;fico. Bolsillos App es algo distinto: un m&eacute;todo para planear y organizar TODA tu plata &mdash;la que tienes en Bancolombia, en Davivienda, en Nequi, en efectivo, en d&oacute;lares&mdash; antes de gastarla.<br><br>
-          Si tu plata est&aacute; repartida entre varios lugares (t&iacute;pico cuando eres freelancer o tienes ingresos variables), Bolsillos App te da una vista &uacute;nica. Los bolsillos de tu banco solo ven la plata que est&aacute; en ese banco.<br><br>
-          Bolsillos App no compite con los bolsillos de tu banco &mdash; los complementa. Si tienes ahorros con rentabilidad en alg&uacute;n banco, siguen ah&iacute;; Bolsillos App te ayuda a saber cu&aacute;nta plata tienes disponible para gastar este mes sin tocarlos.
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-question">
-          <span>&iquest;Es seguro usar Bolsillos App con mi plata?</span>
-          <span class="faq-toggle"></span>
-        </div>
-        <div class="faq-answer">
-          S&iacute;, 100%. Toda tu informaci&oacute;n se guarda localmente en tu celular, encriptada con AES-256. No hay servidor nuestro que la almacene, no hay nube, no hay rastreo. Ni nosotros podemos ver tus datos.
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-question">
-          <span>Ya intent&eacute; con Excel y fall&eacute;. &iquest;Por qu&eacute; esto funcionar&iacute;a?</span>
-          <span class="faq-toggle"></span>
-        </div>
-        <div class="faq-answer">
-          Porque Bolsillos App hace el trabajo pesado por ti. No tienes que crear f&oacute;rmulas ni mantener una hoja actualizada. Registras un gasto en segundos &mdash;hasta con tu voz&mdash; y la app hace las cuentas sola.
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-question">
-          <span>Soy freelancer con ingresos variables. &iquest;Funciona para m&iacute;?</span>
-          <span class="faq-toggle"></span>
-        </div>
-        <div class="faq-answer">
-          Fue dise&ntilde;ada exactamente para eso. Puedes registrar ingresos irregulares, asignar lo que lleg&oacute; a los bolsillos que necesitas, y ver siempre con claridad cu&aacute;nto tienes disponible para gastar sin culpa.
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-question">
-          <span>&iquest;Puedo probar Pro gratis?</span>
-          <span class="faq-toggle"></span>
-        </div>
-        <div class="faq-answer">
-          S&iacute;. Tienes un mes gratis con el plan mensual o el anual. Despu&eacute;s se cobra solo. Si no quieres seguir, cancela en <a href="https://apps.apple.com/account/subscriptions" target="_blank" rel="noopener">tus suscripciones de Apple</a> al menos 24 horas antes de que termine y no pagas nada.
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-question">
-          <span>&iquest;Solo funciona en iPhone?</span>
-          <span class="faq-toggle"></span>
-        </div>
-        <div class="faq-answer">
-          Saldr&aacute; primero en iOS. Android est&aacute; en camino &mdash; deja tu correo en la secci&oacute;n de abajo y te avisamos apenas cada una est&eacute; lista.
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-question">
-          <span>&iquest;Qu&eacute; pasa si pierdo mi celular?</span>
-          <span class="faq-toggle"></span>
-        </div>
-        <div class="faq-answer">
-          Con Pro, tienes backup autom&aacute;tico en iCloud que puedes restaurar en cualquier iPhone. Con el plan Gratis, puedes exportar tu backup manualmente y guardarlo donde quieras.
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-question">
-          <span>&iquest;Se conecta con mi banco?</span>
-          <span class="faq-toggle"></span>
-        </div>
-        <div class="faq-answer">
-          No todav&iacute;a. Registrar los gastos manualmente (o con voz) es parte de la experiencia &mdash; te mantiene consciente de tu plata. La conexi&oacute;n con Open Finance est&aacute; en el roadmap para 2027.
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ===== CTA FINAL + WAITLIST ===== -->
-  <section class="cta-final" id="waitlist">
-    <h2>Tu plata merece un sistema que funcione</h2>
-    <p class="sub">No otro mes haciendo c&aacute;lculos mentales. No otra hoja de Excel.</p>
-
-    <hr class="cta-divider">
-
-    <!-- iOS — live on the App Store -->
-    <div id="ios" style="margin: 32px auto 24px;">
-      <a href="https://apps.apple.com/app/id6760193935" class="btn-appstore-badge" target="_blank" rel="noopener" aria-label="Descargar Bolsillos en el App Store">
-        <img src="appstore/download-on-app-store-es.svg" alt="Desc&aacute;rgalo en el App Store" width="180" height="60" style="height:60px;">
-      </a>
-    </div>
-
-    <h3>Android (pr&oacute;ximamente)</h3>
-    <p class="android-sub">D&eacute;janos tu correo y te avisamos apenas salga.</p>
-
-    <!-- Android waitlist -->
-    <div id="android" class="sender-embed-wrapper" style="max-width: 520px; margin: 0 auto;">
-      <div style="text-align: left" class="sender-form-field" data-sender-form-id="elYyWl"></div>
-    </div>
-
-    <div class="bolo-pill-center" style="margin-top:32px;">
-      <div class="bolo-pill">
-        <img src="images/bolo_avatar.png" alt="Bolo">
-        <div class="bolo-bubble">Bolo dice: lo peor que puede pasar es que organices tu plata. Lo mejor&hellip; bueno, eso lo decides t&uacute;.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== FOOTER ===== -->
-  <footer class="footer">
-    <div class="footer-inner">
-      <a href="#" class="footer-logo">~ bolsillos ~</a>
-      <div class="footer-grid">
-        <div class="footer-col">
-          <h4>Producto</h4>
-          <ul>
-            <li><a href="#caracteristicas">Caracter&iacute;sticas</a></li>
-            <li><a href="#precios">Precios</a></li>
-            <li><a href="https://apps.apple.com/app/id6760193935" target="_blank" rel="noopener">iOS &mdash; App Store</a></li>
-            <li><a href="#android">Android (pronto)</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Legal</h4>
-          <ul>
-            <li><a href="privacy.html">Privacidad</a></li>
-            <li><a href="terms.html">T&eacute;rminos de Servicio</a></li>
-            <li><a href="support.html">Soporte</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Contacto</h4>
-          <ul>
-            <li><a href="mailto:soporte@bolsillos.app">soporte@bolsillos.app</a></li>
-            <li><a href="https://instagram.com/bolsillos.app" target="_blank" rel="noopener">@bolsillos.app</a></li>
-          </ul>
-        </div>
-      </div>
-      <p class="footer-copy">&copy; 2026 Bolsillos &middot; Hecho con &#x1F49A; en Colombia</p>
-      <p class="footer-legal">Apple, el logo de Apple y App Store son marcas de Apple Inc. App Store es una marca de servicio de Apple Inc.</p>
-    </div>
-  </footer>
-
-  <!-- ===== REFERRAL BANNER ===== -->
-  <div class="referral-banner" id="referralBanner">
-    <div class="inner">
-      <button class="close-btn" onclick="document.getElementById('referralBanner').style.display='none'">&times;</button>
-      <p style="margin:0 0 4px;font-size:14px;">Tu amigo te invit&oacute; a Bolsillos:</p>
-      <div class="code" id="referralCode"></div>
-      <p style="margin:4px 0 0;font-size:13px;color:var(--texto-hint);">Descarga la app &rarr; Configuraci&oacute;n &rarr; Ingresa este c&oacute;digo</p>
-    </div>
-  </div>
-
-  <!-- ===== JAVASCRIPT ===== -->
-  <script>
-    // --- Hero headline rotation ---
-    (function() {
-      var headlines = ['Organiza tu plata', 'Gasta sin culpa', 'Ahorra tranquilo'];
-      var idx = 0;
-      var el = document.getElementById('hero-rotate');
-      if (!el) return;
-      setInterval(function() {
-        el.style.opacity = '0';
-        setTimeout(function() {
-          idx = (idx + 1) % headlines.length;
-          el.textContent = headlines[idx];
-          el.style.opacity = '1';
-        }, 400);
-      }, 3000);
-    })();
-
-    // --- FAQ accordion ---
-    (function() {
-      var items = document.querySelectorAll('.faq-item');
-      items.forEach(function(item) {
-        var question = item.querySelector('.faq-question');
-        if (!question) return;
-        question.addEventListener('click', function() {
-          var isOpen = item.classList.contains('open');
-          // Close all
-          items.forEach(function(i) { i.classList.remove('open'); });
-          // Toggle current
-          if (!isOpen) { item.classList.add('open'); }
-        });
-      });
-    })();
-
-    // --- Pricing toggle ---
-    (function() {
-      var btnMensual = document.getElementById('toggle-mensual');
-      var btnAnual = document.getElementById('toggle-anual');
-      var proPrice = document.getElementById('pro-price');
-      var proTrial = document.getElementById('pro-trial');
-      if (!btnMensual || !btnAnual || !proPrice || !proTrial) return;
-
-      btnMensual.addEventListener('click', function() {
-        btnMensual.classList.add('active');
-        btnAnual.classList.remove('active');
-        proPrice.innerHTML = '$19.900/mes';
-        proTrial.textContent = 'Un mes gratis';
-      });
-
-      btnAnual.addEventListener('click', function() {
-        btnAnual.classList.add('active');
-        btnMensual.classList.remove('active');
-        proPrice.innerHTML = '$199.900/a\u00f1o<span>$16.658/mes</span>';
-        proTrial.textContent = 'Un mes gratis';
-      });
-    })();
-
-    // --- Ofertas de lanzamiento: cupos restantes en vivo ---
-    (function() {
-      var wrap = document.getElementById('cohort-offers');
-      if (!wrap || !window.fetch) return;
-      var url = 'https://nikexrzipcotlqsiomob.supabase.co/rest/v1/cohort_status?select=*';
-      // Anon key: protegida por RLS, solo SELECT sobre la vista cohort_status. Segura en cliente.
-      var key = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5pa2V4cnppcGNvdGxxc2lvbW9iIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM3ODg1NDAsImV4cCI6MjA4OTM2NDU0MH0.wUodUEEii1Oj1PBTHG_AhUpNq-L3uex2Ob7PZPpN350';
-      fetch(url, { headers: { apikey: key, Authorization: 'Bearer ' + key, Accept: 'application/json' } })
-        .then(function(r) { return r.ok ? r.json() : Promise.reject(r.status); })
-        .then(function(rows) {
-          if (!Array.isArray(rows)) return;
-          var shown = false;
-          rows.forEach(function(c) {
-            if (!c || typeof c.remaining !== 'number' || c.remaining <= 0) return;
-            var card = wrap.querySelector('.cohort-card[data-cohort="' + c.slug + '"]');
-            if (!card) return;
-            var rem = card.querySelector('[data-remaining]');
-            var cap = card.querySelector('[data-cap]');
-            if (rem) rem.textContent = c.remaining;
-            if (cap && typeof c.cap === 'number') cap.textContent = c.cap;
-            card.hidden = false;
-            shown = true;
-          });
-          if (shown) wrap.hidden = false;
-        })
-        .catch(function() { /* backend inaccesible: las ofertas quedan ocultas */ });
-    })();
-
-    // --- Hamburger menu ---
-    (function() {
-      var btn = document.getElementById('hamburgerBtn');
-      var menu = document.getElementById('mobileMenu');
-      var closeBtn = document.getElementById('mobileClose');
-      if (!btn || !menu || !closeBtn) return;
-
-      btn.addEventListener('click', function() {
-        menu.classList.add('open');
-      });
-      closeBtn.addEventListener('click', function() {
-        menu.classList.remove('open');
-      });
-      // Close on link click
-      menu.querySelectorAll('a').forEach(function(link) {
-        link.addEventListener('click', function() {
-          menu.classList.remove('open');
-        });
-      });
-    })();
-
-    // --- Referral banner ---
-    (function() {
-      var params = new URLSearchParams(window.location.search);
-      var ref = params.get('ref');
-      if (ref && /^BOLSI-[A-Z0-9]{4,}$/i.test(ref)) {
-        document.getElementById('referralCode').textContent = ref.toUpperCase();
-        document.getElementById('referralBanner').style.display = 'block';
-      }
-    })();
-  </script>
-
-</body>
+  </body>
 </html>

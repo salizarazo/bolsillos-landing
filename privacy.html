@@ -1,400 +1,343 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pol&iacute;tica de Privacidad &mdash; Bolsillos</title>
-  <meta name="description" content="Pol&iacute;tica de privacidad de Bolsillos. Tus datos financieros se quedan en tu dispositivo, siempre.">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1d4170" />
+    <link rel="icon" type="image/png" sizes="96x96" href="images/icono-96.png" />
+    <link rel="apple-touch-icon" href="images/icono-180.png" />
+    <title>Política de Privacidad — Bolsillos</title>
+    <meta
+      name="description"
+      content="Política de privacidad de Bolsillos. Tus datos financieros se quedan en tu dispositivo, salvo que tú los compartas."
+    />
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="canonical" href="https://www.bolsillos.app/privacy.html" />
+    <link rel="alternate" hreflang="es" href="https://www.bolsillos.app/privacy.html" />
+    <link rel="alternate" hreflang="en" href="https://www.bolsillos.app/en/privacy.html" />
+    <link rel="alternate" hreflang="x-default" href="https://www.bolsillos.app/privacy.html" />
 
-  <style>
-    /* ===== CUSTOM PROPERTIES ===== */
-    :root {
-      --azul: #4FA5CF;
-      --azul-hover: #3A7FA3;
-      --azul-oscuro: #2B6B85;
-      --verde: #8DB87C;
-      --verde-oscuro: #5A8A2F;
-      --verde-claro: #F0F7E9;
-      --crema: #FCF8E1;
-      --crema-borde: #F0E9C0;
-      --cielo: #B8DFF0;
-      --cielo-claro: #E8F4FA;
-      --papel: #F5F3EE;
-      --texto: #3D3D3D;
-      --texto-hint: #8B8B7D;
-      --blanco: #ffffff;
-      --sombra: rgba(43,107,133,0.12);
-    }
+    <!-- Lo que sale al compartir el enlace -->
+    <meta property="og:title" content="Política de Privacidad — Bolsillos" />
+    <meta
+      property="og:description"
+      content="Política de privacidad de Bolsillos. Tus datos financieros se quedan en tu dispositivo, salvo que tú los compartas."
+    />
+    <meta property="og:url" content="https://www.bolsillos.app/privacy.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://www.bolsillos.app/images/compartir-es.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
 
-    /* ===== RESET & BASE ===== */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Quicksand', sans-serif;
-      font-weight: 400;
-      color: var(--texto);
-      background: var(--papel);
-      line-height: 1.7;
-    }
-    a { color: var(--azul); text-decoration: underline; }
-    img { display: block; max-width: 100%; }
+    <!-- Letras y estilos -->
+    <link rel="preload" href="letras/fredoka-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="letras/bolsillos-texto.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/bolsillos.css" />
+    <link rel="stylesheet" href="css/lectura.css" />
+  </head>
+  <body class="lectura">
+    <a class="salta" href="#contenido">Saltar al contenido</a>
+    <i id="lupa" aria-hidden="true">0</i>
+    <script src="js/comun.js"></script>
 
-    /* ===== NAV ===== */
-    .nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(255,255,255,0.95);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(0,0,0,0.06);
-    }
-    .nav-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0 24px;
-      height: 60px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .nav-logo {
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 500;
-      font-size: 18px;
-      color: var(--verde-oscuro);
-      white-space: nowrap;
-      text-decoration: none;
-    }
-    .nav-links {
-      display: flex;
-      gap: 28px;
-      list-style: none;
-    }
-    .nav-links a {
-      font-weight: 500;
-      font-size: 14px;
-      color: var(--texto);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--azul); }
-    .nav-cta-btn {
-      display: inline-block;
-      background: var(--azul);
-      color: var(--blanco);
-      font-family: 'Quicksand', sans-serif;
-      font-weight: 700;
-      font-size: 14px;
-      padding: 10px 20px;
-      border-radius: 10px;
-      box-shadow: 0 2px 0 var(--azul-hover);
-      transition: background 0.2s, transform 0.1s;
-      white-space: nowrap;
-      text-decoration: none;
-    }
-    .nav-cta-btn:hover { background: var(--azul-hover); }
-    .nav-cta-btn:active { transform: translateY(1px); box-shadow: none; }
-
-    /* Hamburger */
-    .hamburger {
-      display: none;
-      flex-direction: column;
-      justify-content: center;
-      gap: 5px;
-      width: 32px;
-      height: 32px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 4px;
-    }
-    .hamburger span {
-      display: block;
-      height: 2px;
-      background: var(--texto);
-      border-radius: 2px;
-      transition: opacity 0.2s;
-    }
-
-    /* Mobile overlay menu */
-    .mobile-menu {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 99;
-      background: rgba(255,255,255,0.98);
-      backdrop-filter: blur(16px);
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 32px;
-    }
-    .mobile-menu.open { display: flex; }
-    .mobile-menu a {
-      font-weight: 600;
-      font-size: 22px;
-      color: var(--texto);
-      text-decoration: none;
-    }
-    .mobile-menu a:hover { color: var(--azul); }
-    .mobile-menu .mobile-close {
-      position: absolute;
-      top: 20px;
-      right: 24px;
-      background: none;
-      border: none;
-      font-size: 28px;
-      cursor: pointer;
-      color: var(--texto-hint);
-    }
-
-    /* ===== PROSE ===== */
-    .prose {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 64px 24px;
-    }
-    .prose h1 {
-      font-family: 'Quicksand', sans-serif;
-      font-weight: 700;
-      font-size: 32px;
-      color: var(--azul-oscuro);
-      margin-bottom: 8px;
-    }
-    .prose h2 {
-      font-family: 'Quicksand', sans-serif;
-      font-weight: 700;
-      font-size: 20px;
-      color: var(--azul-oscuro);
-      margin-top: 32px;
-      margin-bottom: 12px;
-    }
-    .prose p {
-      font-size: 16px;
-      line-height: 1.7;
-      margin-bottom: 16px;
-    }
-    .prose ul, .prose ol {
-      padding-left: 20px;
-      margin: 12px 0;
-    }
-    .prose li {
-      margin-bottom: 8px;
-      font-size: 16px;
-    }
-    .prose a {
-      color: var(--azul);
-      text-decoration: underline;
-    }
-
-    /* ===== FOOTER ===== */
-    .footer {
-      background: var(--papel);
-      padding: 48px 24px;
-      border-top: 1px solid #E8E3DB;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-    }
-    .footer-logo {
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 500;
-      font-size: 20px;
-      color: var(--verde-oscuro);
-      margin-bottom: 32px;
-      display: block;
-      text-decoration: none;
-    }
-    .footer-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 32px;
-      margin-bottom: 40px;
-    }
-    .footer-col h4 {
-      font-family: 'Quicksand', sans-serif;
-      font-weight: 700;
-      font-size: 13px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: var(--texto-hint);
-      margin-bottom: 12px;
-    }
-    .footer-col ul { list-style: none; }
-    .footer-col ul li { margin-bottom: 8px; }
-    .footer-col ul li a {
-      font-size: 14px;
-      color: var(--texto);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    .footer-col ul li a:hover { color: var(--azul); }
-    .footer-copy {
-      font-size: 13px;
-      color: var(--texto-hint);
-      border-top: 1px solid #E8E3DB;
-      padding-top: 24px;
-    }
-
-    /* ===== RESPONSIVE ===== */
-    @media (max-width: 640px) {
-      .nav-links { display: none; }
-      .hamburger { display: flex; }
-      .nav-cta-btn.desktop-only { display: none; }
-      .footer-grid { grid-template-columns: 1fr; text-align: center; }
-      .footer-logo { text-align: center; }
-      .prose { padding: 40px 20px; }
-      .prose h1 { font-size: 26px; }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- ===== NAV ===== -->
-  <nav class="nav">
-    <div class="nav-inner">
-      <a href="index.html" class="nav-logo">~ bolsillos ~</a>
-      <ul class="nav-links">
-        <li><a href="index.html#caracteristicas">Caracter&iacute;sticas</a></li>
-        <li><a href="index.html#precios">Precios</a></li>
-        <li><a href="support.html">Soporte</a></li>
-        <li><a href="en/privacy.html" class="lang-switch">EN</a></li>
-      </ul>
-      <a href="index.html" class="nav-cta-btn desktop-only">Descargar</a>
-      <button class="hamburger" id="hamburgerBtn" aria-label="Abrir men&uacute;">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- Mobile menu overlay -->
-  <div class="mobile-menu" id="mobileMenu">
-    <button class="mobile-close" id="mobileClose">&times;</button>
-    <a href="index.html#caracteristicas">Caracter&iacute;sticas</a>
-    <a href="index.html#precios">Precios</a>
-    <a href="support.html">Soporte</a>
-    <a href="en/privacy.html" class="lang-switch">EN</a>
-    <a href="index.html" class="nav-cta-btn">Descargar</a>
-  </div>
-
-  <!-- ===== CONTENIDO ===== -->
-  <main>
-    <div class="prose">
-      <h1>Pol&iacute;tica de Privacidad</h1>
-      <p>&Uacute;ltima actualizaci&oacute;n: 25 de diciembre de 2026</p>
-
-      <h2>1. Informaci&oacute;n que recopilamos</h2>
-      <p>Bolsillos NO recopila informaci&oacute;n personal identificable. Tus datos financieros &mdash; cuentas, transacciones, bolsillos, metas, recibos, notas &mdash; se almacenan exclusivamente en tu dispositivo y nunca salen de &eacute;l.</p>
-      <p>S&iacute; enviamos a nuestros servidores eventos an&oacute;nimos de uso de la app con el &uacute;nico fin de entender qu&eacute; funciona, qu&eacute; no, y d&oacute;nde la gente abandona los flujos. Estos eventos no contienen datos financieros ni informaci&oacute;n que te identifique &mdash; ver secci&oacute;n 4 para el detalle completo, incluyendo c&oacute;mo desactivarlos.</p>
-
-      <h2>2. Almacenamiento de datos</h2>
-      <p>Tus datos se guardan localmente en tu dispositivo. En iOS, est&aacute;n protegidos con iOS Data Protection (encriptaci&oacute;n AES-256 amarrada al passcode del dispositivo, gestionada por el sistema operativo). En Android, usamos encriptaci&oacute;n a nivel de base de datos provista por SQLite3 Multiple Ciphers (sqlite3mc) con AES-256. En Mac, quedan en la carpeta privada de la app; para cifrarlos en el disco, activa FileVault en Ajustes del Sistema. En todos los casos, ni siquiera nosotros podemos acceder a tu informaci&oacute;n financiera.</p>
-
-      <h2>3. Servicios de terceros</h2>
-      <p>Bolsillos usa dos servicios externos, con propósitos limitados y sin transmitir tus datos financieros:</p>
-      <ul>
-        <li><strong>RevenueCat</strong> &mdash; Procesa pagos de suscripci&oacute;n in-app. Recibe &uacute;nicamente un identificador an&oacute;nimo de compra de Apple necesario para gestionar tu suscripci&oacute;n. No recibe tus transacciones ni datos financieros.</li>
-        <li><strong>Supabase</strong> &mdash; Lleva la cuenta de cupos limitados (programa Fundador, cohort Pionero), del programa de referidos, y de los eventos an&oacute;nimos de uso (ver secci&oacute;n 4). Recibe &uacute;nicamente: el SKU comprado, c&oacute;digos de referido, y eventos an&oacute;nimos compuestos por un device_hash SHA-256 + nombre de evento de una lista blanca + payload sin PII. No recibe tus transacciones, montos, payees ni nombres de bolsillos. Los datos viven en servidores propios de Bolsillos en Supabase, protegidos con Row Level Security.</li>
-      </ul>
-      <p>Puedes consultar las pol&iacute;ticas de privacidad de RevenueCat y Supabase en sus respectivos sitios.</p>
-
-      <h2>4. Analytics an&oacute;nima y sin tracking</h2>
-      <p>Para mejorar la app necesitamos saber qu&eacute; partes se usan, qu&eacute; partes no, y d&oacute;nde la gente abandona los flujos. Para eso enviamos eventos an&oacute;nimos a nuestros servidores. Esta es exactamente la informaci&oacute;n que recolectamos:</p>
-      <p><strong>An&oacute;nima.</strong> En el primer launch generamos un UUID v4 aleatorio en tu dispositivo y lo hasheamos con SHA-256. Ese hash de 64 caracteres es el &uacute;nico identificador que llega a nuestros servidores. No se puede revertir a tu Apple ID, email, IDFA, IDFV ni ning&uacute;n otro identificador asociado a tu identidad.</p>
-      <p><strong>Sin PII.</strong> Los eventos vienen de una lista blanca cerrada de 39 nombres definidos en el c&oacute;digo de la app (por ejemplo: &ldquo;onboarding_completed&rdquo;, &ldquo;first_envelope_created&rdquo;, &ldquo;paywall_viewed&rdquo;, &ldquo;voice_input_used&rdquo;). El payload solo contiene enums, n&uacute;meros o booleanos. NUNCA enviamos: montos, nombres de payees, categor&iacute;as personalizadas, notas, texto de recibos, IPs, ni nada que pueda identificarte o revelar tu situaci&oacute;n financiera.</p>
-      <p><strong>Sin tracking cruzado.</strong> No cruzamos estos eventos con ning&uacute;n servicio externo. No los compartimos con anunciantes ni data brokers. No los usamos para perfilarte ni para personalizar publicidad &mdash; Bolsillos no muestra publicidad. No usamos cookies, ni p&iacute;xeles, ni Google Analytics, ni Firebase Analytics, ni ning&uacute;n SDK de tracking de terceros. Es nuestra propia infraestructura en Supabase.</p>
-      <p><strong>Retenci&oacute;n.</strong> Los eventos se borran autom&aacute;ticamente despu&eacute;s de 1 a&ntilde;o mediante un job programado en la base de datos.</p>
-      <p><strong>C&oacute;mo desactivar.</strong> Puedes desactivar la analytics an&oacute;nima en cualquier momento desde <strong>Ajustes &rarr; Privacidad y datos &rarr; Analytics de uso</strong>. Cuando lo desactivas, dejamos de enviar eventos inmediatamente. Los eventos enviados previamente (an&oacute;nimos, no asociables a ti) permanecen en nuestra base hasta el cleanup de retenci&oacute;n.</p>
-      <p>Si tienes preguntas sobre qu&eacute; eventos espec&iacute;ficos enviamos o quieres que te enviemos la lista completa, esc&iacute;benos a <a href="mailto:soporte@bolsillos.app">soporte@bolsillos.app</a>.</p>
-
-      <h2>5. Backups</h2>
-      <p>Si activas los backups en iCloud (en iPhone y iPad), tus datos se almacenan en tu cuenta personal de iCloud Drive, protegidos por la seguridad de Apple. Nosotros no tenemos acceso a estos archivos. Los backups locales se guardan en tu dispositivo.</p>
-
-      <h2>6. Voz y reconocimiento on-device</h2>
-      <p>Bolsillos Pro incluye dos funciones que pueden parecer "IA" pero corren completamente en tu dispositivo:</p>
-      <p><strong>Transcripci&oacute;n de voz (voice input).</strong> En iOS, usamos Apple Speech Framework con la opci&oacute;n <code>requiresOnDeviceRecognition</code> activada &mdash; el audio nunca sale de tu iPhone.</p>
-      <p>En Mac, usamos el reconocimiento de voz de Apple sin exigir que ocurra en el dispositivo: macOS puede enviar el audio a los servidores de Apple para transcribirlo. Si prefieres evitarlo, registra tus movimientos a mano.</p>
-      <p>En Android, el comportamiento depende del modelo de tu dispositivo. Dispositivos modernos con reconocimiento de voz on-device (Pixel 6 y superiores, Galaxy S22 y superiores, y otros equivalentes) procesan el audio localmente. En dispositivos sin esa capacidad, el sistema operativo Android puede enviar el audio temporalmente a Google Speech Services para transcripci&oacute;n &mdash; este comportamiento lo gestiona Android, no Bolsillos. Si esto te incomoda y no est&aacute;s seguro de la capacidad de tu dispositivo, no uses voice input: cualquier transacci&oacute;n se puede registrar manualmente. Bolsillos no almacena ni env&iacute;a a sus servidores el audio ni la transcripci&oacute;n.</p>
-      <p><strong>Lectura de recibos (OCR).</strong> Tanto en iOS como en Android usamos Google ML Kit Text Recognition en modo on-device &mdash; el modelo de reconocimiento de texto Latin viene embedded en el bundle de la app y nunca contacta servidores externos. La imagen del recibo se procesa localmente.</p>
-      <p>En todos los casos, el reconocimiento solo transcribe audio o texto. <strong>La categor&iacute;a de cada transacci&oacute;n la eliges t&uacute;, siempre.</strong> No usamos LLMs (modelos de lenguaje tipo GPT, Claude, Gemini) para sugerir, categorizar o predecir nada. No mandamos tus transacciones ni patrones de gasto a ning&uacute;n servicio de IA.</p>
-
-      <h2 id="data-deletion">7. C&oacute;mo borrar tus datos</h2>
-      <p>Como todos tus datos viven solo en tu dispositivo, puedes borrarlos en cualquier momento de dos formas:</p>
-      <ol>
-        <li><strong>Desde la app:</strong> Ajustes &rarr; Privacidad y datos &rarr; &ldquo;Borrar todos mis datos&rdquo;. Esta opci&oacute;n pide confirmaci&oacute;n de dos pasos y luego elimina permanentemente todas tus cuentas, bolsillos, transacciones, transferencias, recibos, metas, backups locales y configuraci&oacute;n.</li>
-        <li><strong>Desinstalando la app:</strong> al eliminar Bolsillos App de tu dispositivo, todos los datos locales se eliminan permanentemente. No quedan copias en ning&uacute;n servidor porque nunca subimos nada.</li>
-      </ol>
-      <p>Si activaste backups en iCloud (en iPhone y iPad), esos archivos viven en tu cuenta personal de iCloud Drive, encriptados con una llave derivada de tu contrase&ntilde;a personal v&iacute;a PBKDF2-HMAC-SHA256 (80.000 iteraciones). Puedes eliminarlos desde Ajustes &rarr; iCloud &rarr; Administrar almacenamiento &rarr; Bolsillos en tu dispositivo.</p>
-      <p>Si tuviste una suscripci&oacute;n Bolsillos Pro gestionada por Apple a trav&eacute;s de RevenueCat, RevenueCat conserva un identificador an&oacute;nimo asociado a tu Apple ID por temas de cumplimiento de pagos. Puedes solicitarnos por correo a <a href="mailto:soporte@bolsillos.app">soporte@bolsillos.app</a> que iniciemos el proceso de eliminaci&oacute;n de ese identificador.</p>
-
-      <h2>8. Datos de menores</h2>
-      <p>Bolsillos no est&aacute; dirigida a menores de 13 a&ntilde;os y no recopilamos informaci&oacute;n de menores de forma consciente.</p>
-
-      <h2>9. Cambios a esta pol&iacute;tica</h2>
-      <p>Si realizamos cambios significativos, actualizaremos la fecha de &ldquo;&uacute;ltima actualizaci&oacute;n&rdquo; en esta p&aacute;gina.</p>
-
-      <h2>10. Contacto</h2>
-      <p>Si tienes preguntas sobre esta pol&iacute;tica, esc&iacute;benos a <a href="mailto:soporte@bolsillos.app">soporte@bolsillos.app</a>.</p>
-    </div>
-  </main>
-
-  <!-- ===== FOOTER ===== -->
-  <footer class="footer">
-    <div class="footer-inner">
-      <a href="index.html" class="footer-logo">~ bolsillos ~</a>
-      <div class="footer-grid">
-        <div class="footer-col">
-          <h4>Producto</h4>
-          <ul>
-            <li><a href="index.html#caracteristicas">Caracter&iacute;sticas</a></li>
-            <li><a href="index.html#precios">Precios</a></li>
-            <li><a href="index.html">Descargar iOS</a></li>
-            <li><a href="index.html#android">Android (pronto)</a></li>
-          </ul>
+    <header class="tela oscuro">
+      <div class="w">
+        <a class="parche" href="./" aria-label="Bolsillos.app, inicio">Bolsillos.app</a>
+        <i class="pasador"></i>
+        <nav aria-label="Secciones">
+          <a href="./#caracteristicas">La app</a><a href="ia.html">IA</a><a href="./#precios">Precios</a><a href="./#faq">Preguntas</a>
+        </nav>
+        <i class="pasador"></i>
+        <div class="idioma" role="group" aria-label="Idioma">
+          <a href="privacy.html" hreflang="es" lang="es" aria-label="Español" aria-current="true">ES</a
+          ><a href="en/privacy.html" hreflang="en" lang="en" aria-label="English">EN</a>
         </div>
-        <div class="footer-col">
-          <h4>Legal</h4>
-          <ul>
-            <li><a href="privacy.html">Privacidad</a></li>
-            <li><a href="terms.html">T&eacute;rminos de Servicio</a></li>
-            <li><a href="support.html">Soporte</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Contacto</h4>
-          <ul>
-            <li><a href="mailto:soporte@bolsillos.app">soporte@bolsillos.app</a></li>
-            <li><a href="https://instagram.com/bolsillos.app" target="_blank" rel="noopener">@bolsillos.app</a></li>
-          </ul>
-        </div>
+        <a class="bajar" href="https://apps.apple.com/app/id6760193935" target="_blank" rel="noopener">Descargar</a>
       </div>
-      <p class="footer-copy">&copy; 2026 Bolsillos &middot; Hecho con &#x1F49A; en Colombia</p>
-    </div>
-  </footer>
+    </header>
 
-  <script>
-    (function() {
-      var btn = document.getElementById('hamburgerBtn');
-      var menu = document.getElementById('mobileMenu');
-      var closeBtn = document.getElementById('mobileClose');
-      if (!btn || !menu || !closeBtn) return;
-      btn.addEventListener('click', function() { menu.classList.add('open'); });
-      closeBtn.addEventListener('click', function() { menu.classList.remove('open'); });
-      menu.querySelectorAll('a').forEach(function(link) {
-        link.addEventListener('click', function() { menu.classList.remove('open'); });
-      });
-    })();
-  </script>
+    <main id="contenido">
+      <section class="portada tela oscuro flecos">
+        <div class="w">
+          <div>
+            <h1>Política de Privacidad</h1>
+            <p>Última actualización: 26 de diciembre de 2026</p>
+          </div>
+        </div>
+      </section>
 
-</body>
+      <div class="tramos w">
+        <section class="tramo">
+          <h2>1. Información que recopilamos</h2>
+          <div class="texto">
+            <p>
+              Para usar Bolsillos no te pedimos correo, teléfono ni documento, y el nombre que escribes al empezar no nos llega. Tus datos
+              financieros (cuentas, movimientos, bolsillos, metas, recibos y notas) se guardan en tu dispositivo, y Bolsillos no los envía a
+              sus servidores. Solo salen si tú los compartes o los respaldas, por ejemplo, al guardar un respaldo en tu iCloud, exportar un
+              archivo o usar «Conectar con IA» (ver <a href="#ia">Conectar con IA</a>).
+            </p>
+            <p>
+              Hay dos casos que dependen de Apple y no de Bolsillos. Si tu iPhone o iPad hace su propio respaldo en iCloud, ese respaldo
+              puede incluir los datos de la app. Y cuando registras por voz, el audio puede pasar por los servidores de Apple (ver sección
+              6).
+            </p>
+            <p>
+              Sí enviamos a nuestros servidores eventos anónimos de uso de la app con el único fin de entender qué funciona, qué no, y dónde
+              la gente abandona los flujos. Esos eventos no llevan montos ni nombres: en la sección 4 está el detalle completo y cómo
+              apagarlos. También guardamos un registro de las compras Fundador y Pionero y de los referidos, con un identificador anónimo
+              (ver sección 3).
+            </p>
+            <p>
+              En el inicio de bolsillos.app contamos las visitas con Plausible, que no usa cookies ni te identifica. Ahí también está el
+              formulario de la lista de espera de Android, que es de Sender.net: al abrir el inicio, se conecta con Sender para contar la
+              visita y carga su letra desde Google. Si dejas tu correo, lo guardamos en Sender solo para avisarte. Puedes
+              pedirnos que borremos tu correo en
+              <a href="mailto:soporte@bolsillos.app">soporte@bolsillos.app</a>.
+            </p>
+            <p>
+              El inicio también le pregunta a Supabase cuántos cupos quedan de las ofertas de lanzamiento, sin enviarle datos tuyos. Como en
+              cualquier conexión a internet, esos servicios y GitHub, donde está alojada la página, reciben tu dirección IP.
+            </p>
+          </div>
+        </section>
+        <section class="tramo">
+          <h2>2. Almacenamiento de datos</h2>
+          <div class="texto">
+            <p>
+              Tus datos se guardan localmente en tu dispositivo. En iOS, están protegidos con iOS Data Protection (encriptación AES-256
+              amarrada al passcode del dispositivo, gestionada por el sistema operativo). En Android, usamos encriptación a nivel de base de
+              datos provista por SQLite3 Multiple Ciphers (sqlite3mc) con AES-256. En Mac, quedan en la carpeta privada de la app; para
+              cifrarlos en el disco, activa FileVault en Configuración del Sistema. En todos los casos, ni siquiera nosotros podemos acceder
+              a tu información financiera.
+            </p>
+          </div>
+        </section>
+        <section class="tramo">
+          <h2>3. Servicios de terceros</h2>
+          <div class="texto">
+            <p>Bolsillos usa estos servicios externos, con propósitos limitados y sin transmitirles tus datos financieros:</p>
+            <ul>
+              <li>
+                <strong>RevenueCat</strong> — Revisa qué plan tienes y registra tus compras de Bolsillos; el cobro lo hace Apple. Se conecta
+                al abrir la app, también con el plan gratis. Recibe un identificador anónimo, tus compras de Bolsillos, un identificador que
+                Apple le da a tu iPhone o iPad para nuestras apps, el modelo de tu dispositivo, la versión del sistema, los idiomas que
+                usas, el país de tu App Store y, como en cualquier conexión a internet, tu dirección IP. No recibe tus movimientos ni datos
+                financieros.
+              </li>
+              <li>
+                <strong>Supabase</strong> — Ahí están los servidores de Bolsillos. Lleva los cupos de las ofertas Fundador y Pionero, el
+                programa de referidos y los eventos anónimos de uso (ver sección 4). Si compras una de esas ofertas o usas los referidos,
+                guarda el plan, la fecha de la compra y la de cancelación o reembolso, los códigos y los meses de regalo, con el
+                identificador anónimo de RevenueCat. Como en cualquier conexión a internet, recibe tu dirección IP, que puede quedar un
+                tiempo en sus registros. No recibe tus movimientos, montos, comercios ni nombres de bolsillos.
+              </li>
+              <li>
+                <strong>Frankfurter</strong> — Da las tasas de cambio cuando tienes cuentas en otras monedas. Recibe únicamente los códigos
+                de las monedas (por ejemplo, USD y COP) y, como en cualquier conexión a internet, tu dirección IP. No recibe montos ni
+                movimientos.
+              </li>
+              <li>
+                <strong>Google ML Kit</strong> — Lee el texto de los recibos en tu iPhone, iPad o Android. La foto y el texto no salen del
+                dispositivo, pero Google puede recibir datos técnicos de uso y rendimiento (ver sección 6).
+              </li>
+            </ul>
+            <p>Puedes consultar las políticas de privacidad de RevenueCat, Supabase, Frankfurter y Google en sus respectivos sitios.</p>
+          </div>
+        </section>
+        <section class="tramo">
+          <h2>4. Analytics anónima y sin tracking</h2>
+          <div class="texto">
+            <p>
+              Para mejorar la app necesitamos saber qué partes se usan, qué partes no, y dónde la gente abandona los flujos. Para eso
+              enviamos eventos anónimos a nuestros servidores. Esta es exactamente la información que recolectamos:
+            </p>
+            <p>
+              <strong>Anónima.</strong> En el primer launch generamos un UUID v4 aleatorio en tu dispositivo y lo hasheamos con SHA-256. Ese
+              hash de 64 caracteres es el único identificador que acompaña los eventos, junto con la versión de la app, la plataforma, el
+              idioma, la fecha y la hora. No se puede revertir a tu Apple ID, email, IDFA, IDFV ni ningún otro identificador asociado a tu
+              identidad.
+            </p>
+            <p>
+              <strong>Sin montos ni nombres.</strong> Los eventos vienen de una lista cerrada de 39 nombres definidos en el código de la app
+              (por ejemplo: “onboarding_completed”, “first_envelope_created”, “paywall_viewed”, “voice_input_used”). Además de eso, un
+              evento solo puede llevar números, un sí o no, u opciones de una lista: por ejemplo, en qué paso de la bienvenida vas o cuál de
+              los tres patrones de dinero escogiste ahí. NUNCA enviamos montos, nombres de comercios, categorías personalizadas, notas ni
+              texto de recibos. Algunos eventos sí dicen qué pasó, por ejemplo, que agregaste tu primer préstamo o que Listo para asignar
+              quedó en rojo, pero sin cifras ni nombres. Como en cualquier conexión a internet, el servidor recibe tu dirección IP, pero no
+              la guardamos con los eventos.
+            </p>
+            <p>
+              <strong>Sin tracking cruzado.</strong> No cruzamos estos eventos con ningún servicio externo. No los compartimos con
+              anunciantes ni data brokers. No los usamos para perfilarte ni para personalizar publicidad — Bolsillos no muestra publicidad.
+              En la app no usamos cookies, ni píxeles, ni Google Analytics, ni Firebase Analytics, ni ningún SDK de tracking de terceros. Es
+              nuestra propia infraestructura en Supabase.
+            </p>
+            <p>
+              <strong>Retención.</strong> Los eventos se borran automáticamente después de 1 año mediante un job programado en la base de
+              datos.
+            </p>
+            <p>
+              <strong>Cómo apagarla.</strong> Viene encendida. La puedes apagar en las pantallas de bienvenida o en cualquier momento desde
+              <strong>Configuración → Privacidad y datos → Analytics de uso</strong>. Cuando la apagas, dejamos de enviar eventos de
+              inmediato. Los que ya se enviaron (anónimos, no asociables a ti) quedan en nuestra base hasta que se cumple el año.
+            </p>
+            <p>
+              Si tienes preguntas sobre qué eventos específicos enviamos o quieres que te enviemos la lista completa, escríbenos a
+              <a href="mailto:soporte@bolsillos.app">soporte@bolsillos.app</a>.
+            </p>
+          </div>
+        </section>
+        <section class="tramo">
+          <h2>5. Respaldos</h2>
+          <div class="texto">
+            <p>
+              Si activas los respaldos en iCloud (en iPhone y iPad), tus datos se almacenan en tu cuenta personal de iCloud Drive,
+              protegidos por la seguridad de Apple. Nosotros no tenemos acceso a estos archivos. Los respaldos locales se guardan en tu
+              dispositivo.
+            </p>
+          </div>
+        </section>
+        <section class="tramo">
+          <h2>6.&nbsp;Voz, recibos, IA y Siri</h2>
+          <div class="texto">
+            <p>Esto es lo que pasa con el audio, las fotos y los datos que decides compartir:</p>
+            <p>
+              <strong>Registro por voz.</strong> En iPhone y iPad le pedimos a Apple que convierta tu voz en texto dentro del dispositivo.
+              Si tu equipo no puede hacerlo en tu idioma, el audio puede pasar por los servidores de Apple.
+            </p>
+            <p>
+              En Mac, usamos el reconocimiento de voz de Apple sin exigir que ocurra en el dispositivo: macOS puede enviar el audio a los
+              servidores de Apple para transcribirlo. Si prefieres evitarlo, en cualquiera de los dos casos puedes registrar tus movimientos
+              a mano.
+            </p>
+            <p>
+              En Android, el comportamiento depende del modelo de tu dispositivo. Dispositivos modernos con reconocimiento de voz on-device
+              (Pixel 6 y superiores, Galaxy S22 y superiores, y otros equivalentes) procesan el audio localmente. En dispositivos sin esa
+              capacidad, el sistema operativo Android puede enviar el audio temporalmente a Google Speech Services para transcripción — este
+              comportamiento lo gestiona Android, no Bolsillos. Si esto te incomoda y no estás seguro de la capacidad de tu dispositivo, no
+              uses el registro por voz: cualquier movimiento se puede registrar manualmente. Bolsillos no almacena ni envía a sus servidores
+              el audio ni la transcripción.
+            </p>
+            <p>
+              <strong>Lectura de recibos (OCR).</strong> Tanto en iOS como en Android usamos Google ML Kit Text Recognition en modo
+              on-device — el modelo de reconocimiento de texto Latin viene embedded en el bundle de la app. La imagen y el texto del recibo
+              se procesan en tu dispositivo y no salen de él. El componente de Google puede enviarle a Google datos técnicos de uso y
+              rendimiento, sin el contenido del recibo.
+            </p>
+            <p>
+              En todos los casos, el reconocimiento solo transcribe audio o texto.
+              <strong>La app puede sugerir el bolsillo; tú lo revisas antes de guardar.</strong> Ni la voz ni los recibos usan modelos de
+              lenguaje como GPT, Claude o Gemini.
+            </p>
+            <h3 id="ia">Conectar con IA (opcional)</h3>
+            <p>
+              Desde la versión 2.0 puedes usar tus datos de Bolsillos con un asistente de inteligencia artificial. Bolsillos no envía nada a
+              una IA por su cuenta: solo pasa si tú lo decides.
+            </p>
+            <ul>
+              <li>
+                <strong>En iPhone y iPad</strong>, Bolsillos prepara un resumen de tus bolsillos, metas y totales, y tú lo compartes con la
+                app que elijas. Tus movimientos, con fecha, comercio y cuenta, solo van si enciendes esa opción.
+              </li>
+              <li>
+                <strong>En Mac</strong>, la conexión viene apagada. Si la enciendes e instalas la extensión, la app de Claude puede leer un
+                resumen: tus bolsillos y metas, los totales de cada mes, los indicadores de Reportes y los nombres de tus cuentas. Tus
+                movimientos (fecha, comercio, cuenta, monto y estado) y tu patrimonio son permisos aparte, también apagados. Lo mismo
+                registrar compras y proponer cambios: si lo permites, Claude también ve las compras que tienes por revisar y los cambios que
+                propuso. Mientras esté encendida, la extensión puede leer el último resumen aunque Bolsillos esté cerrada o bloqueada.
+              </li>
+            </ul>
+            <p>
+              Lo que compartas o la IA consulte llega a su proveedor (por ejemplo, Anthropic, la empresa de Claude) y queda bajo la política
+              de privacidad de ese proveedor. Bolsillos no recibe tus conversaciones ni una copia de esos datos. Al apagar la conexión en
+              Mac se borra el resumen, pero no lo que ya quedó en tus chats ni los reportes en PDF guardados en Descargas: eso lo borras tú.
+            </p>
+            <h3 id="siri">Siri y Spotlight</h3>
+            <p>
+              En iPhone y iPad con iOS 18.2 o posterior, Bolsillos le entrega al buscador del dispositivo el nombre y el disponible de tus
+              bolsillos, para que los encuentres y le preguntes a Siri por ellos, por sus metas y por lo que llevas gastado. Eso no incluye
+              tus cuentas, tus movimientos ni tus notas. Si enciendes «Datos para Siri», que viene apagado, Siri también puede leer tus
+              cuentas con su saldo y tus 5 movimientos más recientes de los últimos 30 días, con monto, fecha y bolsillo, sin comercios ni
+              notas. Al apagarlo, esos datos se borran. Si le preguntas a Siri por lo que ves en pantalla, Apple puede procesar esa pantalla
+              en sus servidores privados.
+            </p>
+          </div>
+        </section>
+        <section class="tramo" id="data-deletion">
+          <h2>7. Cómo borrar tus datos</h2>
+          <div class="texto">
+            <p>Como tus datos viven en tu dispositivo, puedes borrarlos en cualquier momento de dos formas:</p>
+            <ol>
+              <li>
+                <strong>Desde la app:</strong> Configuración → Privacidad y datos → “Borrar todos mis datos”. Esta opción pide confirmación
+                de dos pasos y luego elimina permanentemente todas tus cuentas, bolsillos, movimientos, transferencias, recibos, metas con
+                sus fotos, respaldos y configuración de ese dispositivo. Si usas Bolsillos en otro, repítelo allá. Desde un iPhone o iPad
+                con iCloud encendido, borra también todo lo que haya en la carpeta Bolsillos de tu iCloud, incluidos los respaldos de tus
+                otros dispositivos. Si quieres conservar una copia, usa antes Configuración → Datos y respaldo → “Exportar respaldo” y
+                guárdala fuera de esa carpeta. Borrar tus datos no cancela tu suscripción: eso se hace en
+                <a href="https://apps.apple.com/account/subscriptions" target="_blank" rel="noopener">tus suscripciones de Apple</a>.
+              </li>
+              <li>
+                <strong>Desinstalando la app:</strong> al eliminar Bolsillos de tu iPhone o iPad se borran tus datos de ese dispositivo,
+                aunque en el llavero del sistema pueden quedar claves de la app, como la de tu PIN. En Mac, mover la app a la papelera no
+                borra sus datos. En los dos casos, usa antes la opción de arriba. En nuestros servidores no hay datos financieros tuyos. Sí
+                quedan, con códigos anónimos, los registros de compras Fundador o Pionero y de referidos, y los eventos de uso hasta por un
+                año. Lo que hayas compartido con otra app, como una IA, lo borras en esa app.
+              </li>
+            </ol>
+            <p>
+              Si activaste respaldos en iCloud (en iPhone y iPad), esos archivos viven en tu cuenta personal de iCloud Drive, encriptados
+              con una llave derivada de tu contraseña personal vía PBKDF2-HMAC-SHA256 (600.000 iteraciones; 80.000 en los respaldos
+              antiguos). Puedes eliminarlos desde Configuración → tu nombre → iCloud → Administrar almacenamiento → Bolsillos en tu
+              dispositivo.
+            </p>
+            <p>
+              RevenueCat guarda los datos de la sección 3 con un identificador anónimo, aunque nunca hayas pagado. Para pedirnos que
+              iniciemos el proceso de eliminación de esos datos, abre Configuración → Privacidad y datos en la app, copia «Tu
+              código anónimo» y envíanoslo a <a href="mailto:soporte@bolsillos.app">soporte@bolsillos.app</a>. Sin ese código
+              no podemos saber cuáles son tuyos. Cópialo antes de borrar la app. Si usas Bolsillos en más de un dispositivo,
+              mándanos el código de cada uno.
+            </p>
+          </div>
+        </section>
+        <section class="tramo">
+          <h2>8. Datos de menores</h2>
+          <div class="texto">
+            <p>Bolsillos no está dirigida a menores de 13 años y no recopilamos información de menores de forma consciente.</p>
+          </div>
+        </section>
+        <section class="tramo">
+          <h2>9. Cambios a esta política</h2>
+          <div class="texto">
+            <p>Si realizamos cambios significativos, actualizaremos la fecha de “última actualización” en esta página.</p>
+          </div>
+        </section>
+        <section class="tramo">
+          <h2>10. Contacto</h2>
+          <div class="texto">
+            <p>Si tienes preguntas sobre esta política, escríbenos a <a href="mailto:soporte@bolsillos.app">soporte@bolsillos.app</a>.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="tela oscuro">
+      <div class="pespunte"></div>
+      <div class="w">
+        <nav aria-label="Más páginas">
+          <a class="corto" href="./#caracteristicas">La app</a><a class="corto" href="./#precios">Precios</a
+          ><a class="corto" href="./#faq">Preguntas</a><a href="ia.html">Bolsillos y la IA</a><a href="claude.html">Conectar con Claude</a
+          ><a href="./#android">Android</a><a href="about.html">Sobre Bolsillos</a><a href="support.html">Soporte</a
+          ><a href="privacy.html">Privacidad</a><a href="terms.html">Términos</a
+          ><a href="https://instagram.com/bolsillos.app" target="_blank" rel="noopener">@bolsillos.app</a
+          ><a href="mailto:soporte@bolsillos.app">soporte@bolsillos.app</a>
+        </nav>
+        <p class="legal">
+          © 2026 Bolsillos. Hecho en Colombia. Apple, el logo de Apple, iPhone, iPad y Mac son marcas de Apple Inc. App Store es una marca
+          de servicio de Apple Inc.
+        </p>
+      </div>
+    </footer>
+  </body>
 </html>
