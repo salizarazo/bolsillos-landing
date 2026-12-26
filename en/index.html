@@ -4,6 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#1d4170" />
+    <link rel="icon" type="image/png" sizes="96x96" href="../images/icono-96.png" />
+    <link rel="apple-touch-icon" href="../images/icono-180.png" />
     <title>Bolsillos — Organize your money | Personal finance app from Colombia</title>
     <meta
       name="description"
@@ -25,7 +27,7 @@
         "inLanguage": ["es", "en"],
         "url": "https://www.bolsillos.app/en/",
         "downloadUrl": "https://apps.apple.com/app/id6760193935",
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "COP" }
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
       }
     </script>
 
@@ -38,7 +40,7 @@
       property="og:description"
       content="The personal finance app for freelancers and independent workers. Organize your money into envelopes, log expenses with your voice. No spreadsheets."
     />
-    <meta property="og:url" content="https://bolsillos.app/en/" />
+    <meta property="og:url" content="https://www.bolsillos.app/en/" />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://www.bolsillos.app/images/compartir-en.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -79,13 +81,9 @@
       sender('8dcfe82a080065')
     </script>
 
-    <!-- Fuentes y estilos -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&amp;family=Quicksand:wght@500;600;700&amp;display=swap"
-      rel="stylesheet"
-    />
+    <!-- Letras y estilos -->
+    <link rel="preload" href="../letras/fredoka-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../letras/bolsillos-texto.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../css/bolsillos.css" />
     <link rel="stylesheet" href="../css/inicio.css" />
     <!-- El movimiento se enciende solo si js/inicio.js llega a correr. Si no, la página se ve quieta y completa -->
@@ -299,7 +297,10 @@
           <div class="w">
             <h2>Your balance doesn’t tell you what you can spend</h2>
             <p class="intro">First you set aside what’s already spoken for. What’s left is truly yours.</p>
-            <div class="cifra">
+            <p class="oculto">
+              You got paid $2,400. You set aside rent, groceries and a little for the trip, and you have $300 left to enjoy. No guilt.
+            </p>
+            <div class="cifra" aria-hidden="true">
               <div class="frase" id="frase">
                 <span>You got paid</span><span>You set aside rent. That leaves</span><span>You set aside groceries. That leaves</span
                 ><span>You save a little for the trip. That leaves</span><span class="ya">This is yours to enjoy. No guilt.</span>
@@ -749,7 +750,7 @@
                   <p class="vale">$0</p>
                   <p class="det">What you need to organize your month.</p>
                   <ul>
-                    <li>2 accounts (cards and cash count too)</li>
+                    <li>2 accounts (cards, debts and cash count too)</li>
                     <li>5 envelope groups</li>
                     <li>100 transactions a month</li>
                     <li>Goals and reports, with the monthly PDF (in Spanish for now)</li>
@@ -788,9 +789,9 @@
             </div>
           </div>
           <!-- Ofertas de lanzamiento: js/inicio.js muestra solo las que todavía tienen cupo -->
-          <div class="ofertas" id="ofertas" hidden>
+          <div class="ofertas" id="cohort-offers" hidden>
             <h3>Launch offers</h3>
-            <p>For the first to believe in Bolsillos. Limited spots.</p>
+            <p>For the first to believe in Bolsillos. Limited spots. You buy them in the app, and they don’t include a free month.</p>
             <div class="cupos">
               <div class="cupo cosida" data-cohort="founder" hidden>
                 <h4>Founder</h4>
@@ -863,7 +864,7 @@
               </summary>
               <p>
                 Yes. You get one month free with the monthly or yearly plan. After that you’re charged automatically; if you don’t want to
-                continue, cancel at least 24 hours before it ends and you pay nothing.
+                continue, cancel at least 24 hours before it ends and you pay nothing. In the app you’ll also see it called Premium.
               </p>
             </details>
             <details>
@@ -882,8 +883,8 @@
               </summary>
               <p>
                 Before that happens, go to Settings, then Data &amp; backup. Turn on automatic backup, set a password and choose iCloud
-                Drive, so the copy doesn’t stay only on your phone. With the password you can get everything back on another iPhone. It’s
-                free. You can also export a copy and keep it wherever you want.
+                Drive, so the copy doesn’t stay only on your phone. The app makes one a day, when you leave it, and with the password you
+                can restore the latest one on another iPhone. It’s free. You can also export a copy and keep it wherever you want.
               </p>
             </details>
           </div>
@@ -892,6 +893,12 @@
             <h3>On Android?</h3>
             <p>Leave your email and we’ll let you know the moment it’s out.</p>
             <div class="sender-form-field" data-sender-form-id="en5AW4"></div>
+            <p class="sinforma" id="sinforma">
+              Don’t see the form? Write to us at <a href="mailto:hello@bolsillos.app">hello@bolsillos.app</a> and we’ll add you.
+            </p>
+            <p class="chica">
+              Your email is kept in Sender, the service we use to write to you. See the <a href="privacy.html">privacy policy</a>.
+            </p>
           </div>
         </div>
       </section>
@@ -939,14 +946,15 @@
       <div class="pespunte"></div>
       <div class="w">
         <nav aria-label="More pages">
-          <a href="ai.html">Bolsillos and AI</a><a href="claude.html">Connect to Claude</a><a href="#android">Android</a
+          <a class="corto" href="#features">The app</a><a class="corto" href="#pricing">Pricing</a><a class="corto" href="#faq">FAQ</a
+          ><a href="ai.html">Bolsillos and AI</a><a href="claude.html">Connect to Claude</a><a href="#android">Android</a
           ><a href="about.html">About Bolsillos</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a
           ><a href="terms.html">Terms</a><a href="https://instagram.com/bolsillos.app" target="_blank" rel="noopener">@bolsillos.app</a
           ><a href="mailto:hello@bolsillos.app">hello@bolsillos.app</a>
         </nav>
         <p class="legal">
-          © 2026 Bolsillos. Made in Colombia. Apple, the Apple logo and App Store are trademarks of Apple Inc. App Store is a service mark
-          of Apple Inc.
+          © 2026 Bolsillos. Made in Colombia. Apple, the Apple logo, iPhone, iPad and Mac are trademarks of Apple Inc. App Store is a
+          service mark of Apple Inc.
         </p>
       </div>
     </footer>
@@ -956,9 +964,10 @@
       <button type="button" aria-label="Close">
         <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M6 6l16 16M22 6L6 22" /></svg>
       </button>
-      <p>Your friend invited you to Bolsillos:</p>
-      <p class="codigo" id="codigo"></p>
-      <p class="chica">Download the app → Settings → Enter this code</p>
+      <p class="grande">A friend recommended Bolsillos to you</p>
+      <p>
+        It’s free to start. <a href="https://apps.apple.com/app/id6760193935" target="_blank" rel="noopener">Get it on the App Store</a>
+      </p>
     </div>
   </body>
 </html>

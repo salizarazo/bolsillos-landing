@@ -6,7 +6,7 @@
   /* Llave pública: protegida por RLS, solo lee la vista cohort_status */
   const LLAVE =
     'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5pa2V4cnppcGNvdGxxc2lvbW9iIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM3ODg1NDAsImV4cCI6MjA4OTM2NDU0MH0.wUodUEEii1Oj1PBTHG_AhUpNq-L3uex2Ob7PZPpN350';
-  const ofertas = document.getElementById('ofertas');
+  const ofertas = document.getElementById('cohort-offers');
   fetch(CUPOS, { headers: { apikey: LLAVE, Authorization: 'Bearer ' + LLAVE, Accept: 'application/json' } })
     .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
     .then((filas) => {
@@ -23,16 +23,25 @@
       /* sin respuesta, las ofertas quedan ocultas */
     });
 
-  /* Invitación de un amigo: ?ref=BOLSI-XXXX */
+  /* Invitación de un amigo: ?ref=BOLSI-XXXX. El código no se muestra porque la app de Apple no tiene dónde escribirlo */
   const ref = new URLSearchParams(location.search).get('ref') || '';
   if (/^BOLSI-[A-Z0-9]{4,}$/i.test(ref)) {
     const invita = document.getElementById('invita');
-    document.getElementById('codigo').textContent = ref.toUpperCase();
     invita.hidden = false;
     invita.querySelector('button').onclick = () => {
       invita.hidden = true;
     };
   }
+
+  /* El formulario de Android lo pone Sender. Si no llega (por ejemplo, lo frena un bloqueador), queda la línea para escribirnos */
+  const forma = document.querySelector('.sender-form-field'),
+    sinforma = document.getElementById('sinforma');
+  sinforma.hidden = true;
+  addEventListener('load', () =>
+    setTimeout(() => {
+      sinforma.hidden = forma.childElementCount > 0;
+    }, 5000),
+  );
 }
 
 {

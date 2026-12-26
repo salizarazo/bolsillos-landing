@@ -1130,7 +1130,7 @@ h1 {
 }
 .plan .vale small {
   font:
-    600 20px/1 Quicksand,
+    600 20px/1 "Bolsillos Texto",
     sans-serif;
   letter-spacing: 0;
   color: var(--suave);
@@ -1233,6 +1233,15 @@ h1 {
 .avisame p {
   margin: 8px 0 18px;
 }
+.avisame .sender-form-field ~ p {
+  margin-top: 0;
+}
+.avisame a {
+  font-weight: 700;
+}
+.sinforma[hidden] {
+  display: none;
+}
 
 /* Ofertas de lanzamiento: etiquetas tejidas debajo de los planes */
 .ofertas {
@@ -1278,7 +1287,7 @@ h1 {
 }
 .cupo .vale small {
   font:
-    600 18px/1 Quicksand,
+    600 18px/1 "Bolsillos Texto",
     sans-serif;
   letter-spacing: 0;
   color: var(--suave);
@@ -1306,12 +1315,17 @@ h1 {
   margin-inline: auto;
   line-height: 1.4;
 }
-.invita .codigo {
-  margin-block: 4px;
+.invita .grande {
+  margin-bottom: 4px;
   font:
-    600 27px/1.2 Fredoka,
+    600 22px/1.2 Fredoka,
     sans-serif;
-  letter-spacing: 0.02em;
+  text-wrap: balance;
+}
+.invita a {
+  padding: 12px 4px;
+  margin: -12px -4px;
+  font-weight: 700;
 }
 .invita button {
   position: absolute;
@@ -1331,6 +1345,13 @@ h1 {
   stroke: currentColor;
   stroke-width: 3;
   stroke-linecap: round;
+}
+
+/* En inglés hay una frase debajo del título: la aguja arranca más abajo para no taparla */
+@media (min-width: 901px) and (min-height: 561px) {
+  .vivo:lang(en) .cuerpo-mes {
+    margin-top: 30px;
+  }
 }
 
 /* Final */
@@ -2710,6 +2731,13 @@ h1 {
 @media (max-width: 340px) {
   .respuesta {
     min-height: 234px;
+  }
+  .papelito {
+    padding-top: 25px;
+  }
+  .papelito .icono {
+    width: 29px;
+    height: 29px;
   }
   .respuesta strong {
     font-size: 22px;

@@ -4,16 +4,32 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#1d4170" />
+    <link rel="icon" type="image/png" sizes="96x96" href="images/icono-96.png" />
+    <link rel="apple-touch-icon" href="images/icono-180.png" />
     <title>Sobre Bolsillos — La historia detrás de la app</title>
     <meta name="description" content="La historia detrás de Bolsillos, la app de finanzas personales hecha en Colombia para colombianos." />
 
-    <!-- Fuentes y estilos -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Quicksand:wght@500;600;700&display=swap"
-      rel="stylesheet"
+    <link rel="canonical" href="https://www.bolsillos.app/about.html" />
+    <link rel="alternate" hreflang="es" href="https://www.bolsillos.app/about.html" />
+    <link rel="alternate" hreflang="en" href="https://www.bolsillos.app/en/about.html" />
+    <link rel="alternate" hreflang="x-default" href="https://www.bolsillos.app/about.html" />
+
+    <!-- Lo que sale al compartir el enlace -->
+    <meta property="og:title" content="Sobre Bolsillos — La historia detrás de la app" />
+    <meta
+      property="og:description"
+      content="La historia detrás de Bolsillos, la app de finanzas personales hecha en Colombia para colombianos."
     />
+    <meta property="og:url" content="https://www.bolsillos.app/about.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://www.bolsillos.app/images/compartir-es.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Letras y estilos -->
+    <link rel="preload" href="letras/fredoka-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="letras/bolsillos-texto.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="css/bolsillos.css" />
     <link rel="stylesheet" href="css/lectura.css" />
   </head>
@@ -50,9 +66,9 @@
           <h2>La historia</h2>
           <div class="texto">
             <p>
-              Bolsillos nació de una frustración real: las apps de finanzas personales no están hechas para Colombia. YNAB cobra $15 dólares
-              al mes y no entiende la quincena. Nequi te deja ver tu saldo pero no te ayuda a organizarlo. Y Excel… bueno, Excel funciona
-              hasta que no funciona.
+              Bolsillos nació de una frustración real: las apps de finanzas personales no están hechas para Colombia. YNAB cuesta unos 15
+              dólares al mes y está en inglés. Los bolsillos de Nequi separan solo el dinero que tienes en Nequi. Y Excel… bueno, Excel
+              funciona hasta que no funciona.
             </p>
             <p>
               Como freelancer colombiano, necesitaba algo que entendiera mis ingresos variables, que me ayudara a separar el dinero de PILA
@@ -97,17 +113,8 @@
               /><img src="images/jean/b2.webp" alt="" width="720" height="792" loading="lazy" />
             </div>
             <p>
-              Este es Bolo — un chigüiro zen que te acompaña mientras organizas tu dinero. Te celebra cuando ahorras, te recuerda cuando se
-              te olvida registrar un gasto, y odia Excel casi tanto como tú.
-            </p>
-          </div>
-        </section>
-        <section class="tramo">
-          <h2>Comunidad fundadora</h2>
-          <div class="texto">
-            <p>
-              Bolsillos fue moldeada por 50 personas que confiaron en una app sin terminar y dieron su feedback honesto. Cada feature, cada
-              ajuste visual, cada frase en la app tiene la huella de estos fundadores. Sin ellos, Bolsillos sería otra app genérica.
+              Este es Bolo — un chigüiro zen que te acompaña mientras organizas tu dinero. Te celebra cuando ahorras, te recuerda los pagos
+              que le pides y odia Excel casi tanto como tú.
             </p>
           </div>
         </section>
@@ -127,14 +134,16 @@
       <div class="pespunte"></div>
       <div class="w">
         <nav aria-label="Más páginas">
-          <a href="ia.html">Bolsillos y la IA</a><a href="claude.html">Conectar con Claude</a><a href="./#android">Android</a
-          ><a href="about.html">Sobre Bolsillos</a><a href="support.html">Soporte</a><a href="privacy.html">Privacidad</a
-          ><a href="terms.html">Términos</a><a href="https://instagram.com/bolsillos.app" target="_blank" rel="noopener">@bolsillos.app</a
+          <a class="corto" href="./#caracteristicas">La app</a><a class="corto" href="./#precios">Precios</a
+          ><a class="corto" href="./#faq">Preguntas</a><a href="ia.html">Bolsillos y la IA</a><a href="claude.html">Conectar con Claude</a
+          ><a href="./#android">Android</a><a href="about.html">Sobre Bolsillos</a><a href="support.html">Soporte</a
+          ><a href="privacy.html">Privacidad</a><a href="terms.html">Términos</a
+          ><a href="https://instagram.com/bolsillos.app" target="_blank" rel="noopener">@bolsillos.app</a
           ><a href="mailto:soporte@bolsillos.app">soporte@bolsillos.app</a>
         </nav>
         <p class="legal">
-          © 2026 Bolsillos. Hecho en Colombia. Apple, el logo de Apple y App Store son marcas de Apple Inc. App Store es una marca de
-          servicio de Apple Inc.
+          © 2026 Bolsillos. Hecho en Colombia. Apple, el logo de Apple, iPhone, iPad y Mac son marcas de Apple Inc. App Store es una marca
+          de servicio de Apple Inc.
         </p>
       </div>
     </footer>

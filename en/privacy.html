@@ -4,16 +4,29 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#1d4170" />
+    <link rel="icon" type="image/png" sizes="96x96" href="../images/icono-96.png" />
+    <link rel="apple-touch-icon" href="../images/icono-180.png" />
     <title>Privacy Policy — Bolsillos</title>
     <meta name="description" content="Bolsillos privacy policy. Your financial data stays on your device unless you share it." />
 
-    <!-- Fuentes y estilos -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Quicksand:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="canonical" href="https://www.bolsillos.app/en/privacy.html" />
+    <link rel="alternate" hreflang="es" href="https://www.bolsillos.app/privacy.html" />
+    <link rel="alternate" hreflang="en" href="https://www.bolsillos.app/en/privacy.html" />
+    <link rel="alternate" hreflang="x-default" href="https://www.bolsillos.app/privacy.html" />
+
+    <!-- Lo que sale al compartir el enlace -->
+    <meta property="og:title" content="Privacy Policy — Bolsillos" />
+    <meta property="og:description" content="Bolsillos privacy policy. Your financial data stays on your device unless you share it." />
+    <meta property="og:url" content="https://www.bolsillos.app/en/privacy.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://www.bolsillos.app/images/compartir-en.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Letras y estilos -->
+    <link rel="preload" href="../letras/fredoka-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../letras/bolsillos-texto.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../css/bolsillos.css" />
     <link rel="stylesheet" href="../css/lectura.css" />
   </head>
@@ -43,7 +56,7 @@
         <div class="w">
           <div>
             <h1>Privacy Policy</h1>
-            <p>Last updated: December 25, 2026</p>
+            <p>Last updated: December 26, 2026</p>
           </div>
         </div>
       </section>
@@ -53,9 +66,10 @@
           <h2>1. Information we collect</h2>
           <div class="texto">
             <p>
-              The Bolsillos app does NOT collect personally identifiable information. Your financial data — accounts, transactions, pockets,
-              goals, receipts, notes — is stored on your device. Bolsillos doesn't send it to its servers. It only leaves if you share it,
-              for example by backing up to your iCloud, exporting a file or using “Connect with AI” (see <a href="#ia">Connect with AI</a>).
+              The Bolsillos app does NOT collect personally identifiable information. Your financial data — accounts, transactions,
+              envelopes, goals, receipts, notes — is stored on your device. Bolsillos doesn't send it to its servers. It only leaves if you
+              share it, for example by backing up to your iCloud, exporting a file or using “Connect with AI” (see
+              <a href="#ia">Connect with AI</a>).
             </p>
             <p>
               We do send anonymous app usage events to our servers for the sole purpose of understanding which features work, which don't,
@@ -66,6 +80,10 @@
               On this website we count visits with Plausible, which doesn't use cookies or identify you. We also use Sender.net for the
               Android waitlist form. If you leave your email, we keep it there only to let you know. You can ask us to delete it at
               <a href="mailto:support@bolsillos.app">support@bolsillos.app</a>.
+            </p>
+            <p>
+              The home page also asks Supabase how many launch offer spots are left, without sending it any data about you. As with any
+              internet connection, those services and GitHub, which hosts this website, receive your IP address.
             </p>
           </div>
         </section>
@@ -83,26 +101,32 @@
         <section class="tramo">
           <h2>3. Third-party services</h2>
           <div class="texto">
-            <p>Bolsillos uses three external services with limited purposes and without transmitting your financial data:</p>
+            <p>Bolsillos uses these external services, with limited purposes and without sending them your financial data:</p>
             <ul>
               <li>
-                <strong>RevenueCat</strong> — Processes in-app subscription payments. Only receives an anonymous Apple purchase identifier
-                necessary to manage your subscription. Does not receive your transactions or financial data.
+                <strong>RevenueCat</strong> — Processes subscription payments. Receives an anonymous identifier, your Bolsillos purchases,
+                an identifier Apple gives your iPhone or iPad for our apps, your device model, the system version, the languages you use,
+                your App Store country and, as with any internet connection, your IP address. Does not receive your transactions or
+                financial data.
               </li>
               <li>
                 <strong>Supabase</strong> — Tracks limited-cohort programs (Founder, Pioneer cohorts), the referral program, and anonymous
                 usage events (see section 4). Only receives: the purchased SKU, referral codes, the anonymous RevenueCat identifier used to
                 assign spots and referrals, and anonymous events composed of a SHA-256 device_hash + an event name from a closed whitelist +
-                a payload with no PII. Does not receive your transactions, amounts, payees, or pocket names. Data lives on Bolsillos-owned
-                servers in Supabase, protected by Row Level Security.
+                a payload with no PII, along with the technical data in section 4. Does not receive your transactions, amounts, payees, or
+                envelope names. Data lives in the Bolsillos account on Supabase, protected by Row Level Security.
               </li>
               <li>
                 <strong>Frankfurter</strong> — Provides exchange rates when you have accounts in other currencies. Only receives the
                 currency codes (for example, USD and COP) and, as with any internet connection, your IP address. Does not receive amounts or
                 transactions.
               </li>
+              <li>
+                <strong>Google ML Kit</strong> — Reads the text on receipts on your iPhone, iPad or Android device. The photo and the text
+                never leave the device, but Google may receive technical usage and performance data (see section 6).
+              </li>
             </ul>
-            <p>You can review the privacy policies of RevenueCat, Supabase and Frankfurter on their respective websites.</p>
+            <p>You can review the privacy policies of RevenueCat, Supabase, Frankfurter and Google on their respective websites.</p>
           </div>
         </section>
         <section class="tramo">
@@ -114,14 +138,16 @@
             </p>
             <p>
               <strong>Anonymous.</strong> On first launch we generate a random UUID v4 on your device and hash it with SHA-256. That
-              64-character hash is the only identifier that goes with the events, along with the app version, platform and language. It
-              cannot be reversed to your Apple ID, email, IDFA, IDFV, or any other identifier tied to your identity.
+              64-character hash is the only identifier that goes with the events, along with the app version, platform, language, date and
+              time. It cannot be reversed to your Apple ID, email, IDFA, IDFV, or any other identifier tied to your identity.
             </p>
             <p>
               <strong>No PII.</strong> Events come from a closed whitelist of 39 names defined in the app's source code (e.g.
               “onboarding_completed”, “first_envelope_created”, “paywall_viewed”, “voice_input_used”). The payload contains only enums,
-              numbers, or booleans. We NEVER send: amounts, payee names, custom categories, notes, receipt text, IPs, or anything that could
-              identify you or reveal your financial situation.
+              numbers, or booleans: for example, which welcome step you are on, or which of the three money patterns you picked there. We
+              NEVER send: amounts, payee names, custom categories, notes, receipt text, or anything that could identify you or reveal your
+              financial situation. As with any internet connection, the server receives your IP address, but we do not store it with the
+              events.
             </p>
             <p>
               <strong>No cross-app tracking.</strong> We do not cross-reference these events with any external service. We do not share them
@@ -151,7 +177,7 @@
           </div>
         </section>
         <section class="tramo">
-          <h2>6. Voice and on-device recognition</h2>
+          <h2>6.&nbsp;Voice and on-device recognition</h2>
           <div class="texto">
             <p>Bolsillos Pro includes two features that may look like "AI". This is what happens with the audio and photos:</p>
             <p>
@@ -207,8 +233,11 @@
             <h3 id="siri">Siri and Spotlight</h3>
             <p>
               On iPhone and iPad with iOS 18.2 or later, Bolsillos gives the device's search the name and available amount of your
-              envelopes, so you can find them and ask Siri about them. It doesn't include your transactions or notes. If you ask Siri about
-              what is on your screen, Apple may process that screen on its private servers.
+              envelopes, so you can find them and ask Siri about them, their goals and what you've spent. That doesn't include your
+              accounts, transactions or notes. If you turn on “Data for Siri”, which is off by default, Siri can also read your accounts
+              with their balances and your 5 latest transactions from the past 30 days, with amount, date and envelope, without merchants or
+              notes. Turning it off deletes that data. If you ask Siri about what is on your screen, Apple may process that screen on its
+              private servers.
             </p>
           </div>
         </section>
@@ -219,7 +248,7 @@
             <ol>
               <li>
                 <strong>From the app:</strong> Settings → Privacy &amp; data → “Delete all my data”. This option requires two-step
-                confirmation and then permanently removes all your accounts, pockets, transactions, transfers, receipts, goals, local
+                confirmation and then permanently removes all your accounts, envelopes, transactions, transfers, receipts, goals, local
                 backups, iCloud backups, and configuration. If you want to keep a copy, export it first.
               </li>
               <li>
@@ -232,13 +261,13 @@
             <p>
               If you enabled iCloud backups (on iPhone and iPad), those files live in your personal iCloud Drive account, encrypted with a
               key derived from your personal password via PBKDF2-HMAC-SHA256 (600,000 iterations; 80,000 in older backups). You can delete
-              them from Settings → iCloud → Manage storage → Bolsillos on your device.
+              them from Settings → your name → iCloud → Manage storage → Bolsillos on your device.
             </p>
             <p>
               If you had a Bolsillos Pro subscription managed by Apple through RevenueCat, RevenueCat retains an anonymous identifier
-              associated with your Apple ID for payment compliance reasons. You can email us at
+              associated with your Apple ID and the data described in section 3, for payment compliance reasons. You can email us at
               <a href="mailto:support@bolsillos.app">support@bolsillos.app</a> to request that we initiate the deletion process for that
-              identifier.
+              data.
             </p>
           </div>
         </section>
@@ -265,14 +294,15 @@
       <div class="pespunte"></div>
       <div class="w">
         <nav aria-label="More pages">
-          <a href="ai.html">Bolsillos and AI</a><a href="claude.html">Connect to Claude</a><a href="./#android">Android</a
+          <a class="corto" href="./#features">The app</a><a class="corto" href="./#pricing">Pricing</a><a class="corto" href="./#faq">FAQ</a
+          ><a href="ai.html">Bolsillos and AI</a><a href="claude.html">Connect to Claude</a><a href="./#android">Android</a
           ><a href="about.html">About Bolsillos</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a
           ><a href="terms.html">Terms</a><a href="https://instagram.com/bolsillos.app" target="_blank" rel="noopener">@bolsillos.app</a
           ><a href="mailto:hello@bolsillos.app">hello@bolsillos.app</a>
         </nav>
         <p class="legal">
-          © 2026 Bolsillos. Made in Colombia. Apple, the Apple logo and App Store are trademarks of Apple Inc. App Store is a service mark
-          of Apple Inc.
+          © 2026 Bolsillos. Made in Colombia. Apple, the Apple logo, iPhone, iPad and Mac are trademarks of Apple Inc. App Store is a
+          service mark of Apple Inc.
         </p>
       </div>
     </footer>

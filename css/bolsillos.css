@@ -1,5 +1,18 @@
 /* Bolsillos.app: lo que comparten todas las páginas.
    La página es un jean: mezclilla, costuras y etiquetas. Las escenas del inicio están en inicio.css y las demás páginas en lectura.css. */
+@font-face {
+  font-family: Fredoka;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../letras/fredoka-600.woff2) format("woff2");
+}
+/* Es Quicksand; su licencia pide otro nombre cuando se recorta (letras/LICENCIA.txt) */
+@font-face {
+  font-family: "Bolsillos Texto";
+  font-weight: 500 700;
+  font-display: swap;
+  src: url(../letras/bolsillos-texto.woff2) format("woff2");
+}
 :root {
   color-scheme: light;
   --z: 1;
@@ -30,7 +43,7 @@ body {
   background: #fff;
   color: var(--tinta);
   font:
-    500 18px/1.6 Quicksand,
+    500 18px/1.6 "Bolsillos Texto",
     system-ui,
     sans-serif;
   overflow-x: clip;
@@ -38,7 +51,7 @@ body {
 h1,
 h2,
 h3 {
-  font-family: Fredoka, Quicksand, sans-serif;
+  font-family: Fredoka, "Bolsillos Texto", sans-serif;
   font-weight: 600;
   line-height: 1.05;
   margin: 0;
@@ -70,7 +83,7 @@ img {
 }
 button {
   font:
-    700 17px/1.2 Quicksand,
+    700 17px/1.2 "Bolsillos Texto",
     sans-serif;
   color: inherit;
   cursor: pointer;
@@ -136,6 +149,15 @@ button {
   height: 64px;
   background: url(../images/jean/flecos.webp) left top/1024px 64px repeat-x;
   pointer-events: none;
+}
+/* Solo para lectores de pantalla */
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 /* Etiqueta tejida, cosida por los lados */
 .cosida {
@@ -325,6 +347,15 @@ footer a {
   place-items: center;
   min-width: 44px;
   min-height: 44px;
+}
+/* Las secciones salen en el pie solo donde el encabezado no las muestra */
+footer .corto {
+  display: none;
+}
+@media (max-width: 980px) {
+  footer .corto {
+    display: grid;
+  }
 }
 footer .legal {
   max-width: none;
