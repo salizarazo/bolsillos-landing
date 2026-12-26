@@ -459,3 +459,24 @@ footer .legal {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* Aviso de lo que aún no está en la App Store: se quita al salir la 2.0 */
+.portada p.llega,
+.ia p.llega,
+.llega {
+  display: inline-block;
+  margin: 18px 0 0;
+  padding: 7px 14px;
+  border: 2px dashed #f0b98c;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #fff;
+}
+.ia p.llega {
+  display: block;
+  width: fit-content;
+  justify-self: start;
+  margin: 16px 0 22px;
+}
