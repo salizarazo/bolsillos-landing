@@ -66,15 +66,19 @@
           <h2>1. Information we collect</h2>
           <div class="texto">
             <p>
-              The Bolsillos app does NOT collect personally identifiable information. Your financial data — accounts, transactions,
-              envelopes, goals, receipts, notes — is stored on your device. Bolsillos doesn't send it to its servers. It only leaves if you
-              share it, for example by backing up to your iCloud, exporting a file or using “Connect with AI” (see
-              <a href="#ia">Connect with AI</a>).
+              You don't need to give us an email, phone number or ID to use Bolsillos, and the name you type when you start never reaches
+              us. Your financial data (accounts, transactions, envelopes, goals, receipts and notes) is stored on your device, and Bolsillos
+              doesn't send it to its servers. It only leaves if you share it or back it up, for example, by saving a backup to your iCloud,
+              exporting a file or using “Connect with AI” (see <a href="#ia">Connect with AI</a>).
+            </p>
+            <p>
+              Two cases depend on Apple, not on Bolsillos. If your iPhone or iPad makes its own iCloud backup, that backup may include the
+              app's data. And when you log by voice, the audio may go through Apple's servers (see section 6).
             </p>
             <p>
               We do send anonymous app usage events to our servers for the sole purpose of understanding which features work, which don't,
-              and where users abandon flows. These events contain no financial data and no information that identifies you — see section 4
-              for the full detail, including how to disable them.
+              and where users abandon flows. Those events carry no amounts or names: section 4 has the full detail and how to turn them off.
+              We also keep a record of Founder and Pioneer purchases and of referrals, under an anonymous identifier (see section 3).
             </p>
             <p>
               On this website we count visits with Plausible, which doesn't use cookies or identify you. We also use Sender.net for the
@@ -104,17 +108,18 @@
             <p>Bolsillos uses these external services, with limited purposes and without sending them your financial data:</p>
             <ul>
               <li>
-                <strong>RevenueCat</strong> — Processes subscription payments. Receives an anonymous identifier, your Bolsillos purchases,
-                an identifier Apple gives your iPhone or iPad for our apps, your device model, the system version, the languages you use,
-                your App Store country and, as with any internet connection, your IP address. Does not receive your transactions or
-                financial data.
+                <strong>RevenueCat</strong> — Checks which plan you have and records your Bolsillos purchases; Apple handles the charge. It
+                connects when you open the app, even on the free plan. It receives an anonymous identifier, your Bolsillos purchases, an
+                identifier Apple gives your iPhone or iPad for our apps, your device model, the system version, the languages you use, your
+                App Store country and, as with any internet connection, your IP address. It does not receive your transactions or financial
+                data.
               </li>
               <li>
-                <strong>Supabase</strong> — Tracks limited-cohort programs (Founder, Pioneer cohorts), the referral program, and anonymous
-                usage events (see section 4). Only receives: the purchased SKU, referral codes, the anonymous RevenueCat identifier used to
-                assign spots and referrals, and anonymous events composed of a SHA-256 device_hash + an event name from a closed whitelist +
-                a payload with no PII, along with the technical data in section 4. Does not receive your transactions, amounts, payees, or
-                envelope names. Data lives in the Bolsillos account on Supabase, protected by Row Level Security.
+                <strong>Supabase</strong> — It hosts Bolsillos' servers. It keeps the spots left in the Founder and Pioneer offers, the
+                referral program and the anonymous usage events (see section 4). If you buy one of those offers or use referrals, it stores
+                the plan, the purchase date and the cancellation or refund date, the codes and the free months, under the anonymous
+                RevenueCat identifier. As with any internet connection, it receives your IP address, which may stay in its logs for a while.
+                It does not receive your transactions, amounts, payees, or envelope names.
               </li>
               <li>
                 <strong>Frankfurter</strong> — Provides exchange rates when you have accounts in other currencies. Only receives the
@@ -142,12 +147,12 @@
               time. It cannot be reversed to your Apple ID, email, IDFA, IDFV, or any other identifier tied to your identity.
             </p>
             <p>
-              <strong>No PII.</strong> Events come from a closed whitelist of 39 names defined in the app's source code (e.g.
-              “onboarding_completed”, “first_envelope_created”, “paywall_viewed”, “voice_input_used”). The payload contains only enums,
-              numbers, or booleans: for example, which welcome step you are on, or which of the three money patterns you picked there. We
-              NEVER send: amounts, payee names, custom categories, notes, receipt text, or anything that could identify you or reveal your
-              financial situation. As with any internet connection, the server receives your IP address, but we do not store it with the
-              events.
+              <strong>No amounts or names.</strong> Events come from a closed list of 39 names defined in the app's source code (e.g.
+              “onboarding_completed”, “first_envelope_created”, “paywall_viewed”, “voice_input_used”). Beyond that, an event can only carry
+              numbers, a yes or no, or options from a list: for example, which welcome step you are on, or which of the three money patterns
+              you picked there. We NEVER send amounts, payee names, custom categories, notes or receipt text. Some events do say what
+              happened, for example, that you added your first loan or that Ready to Assign went into the red, but without figures or names.
+              As with any internet connection, the server receives your IP address, but we do not store it with the events.
             </p>
             <p>
               <strong>No cross-app tracking.</strong> We do not cross-reference these events with any external service. We do not share them
@@ -157,9 +162,9 @@
             </p>
             <p><strong>Retention.</strong> Events are automatically deleted after 1 year via a scheduled job in the database.</p>
             <p>
-              <strong>How to disable.</strong> You can disable anonymous analytics at any time from
-              <strong>Settings → Privacy &amp; data → Usage analytics</strong>. When you turn it off we stop sending events immediately.
-              Previously sent events (anonymous, not associable with you) remain in our database until the retention cleanup.
+              <strong>How to turn it off.</strong> It's on by default. You can turn it off on the welcome screens or at any time from
+              <strong>Settings → Privacy &amp; data → Usage analytics</strong>. When you turn it off, we stop sending events immediately.
+              Events already sent (anonymous, not associable with you) remain in our database until the year is up.
             </p>
             <p>
               If you have questions about which specific events we send or want us to email you the full list, write to
@@ -177,16 +182,16 @@
           </div>
         </section>
         <section class="tramo">
-          <h2>6.&nbsp;Voice and on-device recognition</h2>
+          <h2>6.&nbsp;Voice, receipts, AI and Siri</h2>
           <div class="texto">
-            <p>Bolsillos Pro includes two features that may look like "AI". This is what happens with the audio and photos:</p>
+            <p>This is what happens with the audio, the photos and the data you choose to share:</p>
             <p>
-              <strong>Voice input.</strong> On iOS, we use Apple Speech Framework with <code>requiresOnDeviceRecognition</code> enabled —
-              audio never leaves your iPhone.
+              <strong>Voice input.</strong> On iPhone and iPad, we ask Apple to turn your voice into text on the device. If your device
+              can't do that in your language, the audio may go through Apple's servers.
             </p>
             <p>
               On Mac, we use Apple's speech recognition without requiring it to run on the device: macOS may send audio to Apple's servers
-              to transcribe it. If you'd rather avoid this, enter your transactions manually.
+              to transcribe it. If you'd rather avoid this, in either case you can enter your transactions manually.
             </p>
             <p>
               On Android, behavior depends on your device model. Modern devices with on-device speech recognition (Pixel 6 and newer, Galaxy
@@ -248,14 +253,17 @@
             <ol>
               <li>
                 <strong>From the app:</strong> Settings → Privacy &amp; data → “Delete all my data”. This option requires two-step
-                confirmation and then permanently removes all your accounts, envelopes, transactions, transfers, receipts, goals, local
-                backups, iCloud backups, and configuration. If you want to keep a copy, export it first.
+                confirmation and then permanently removes all your accounts, envelopes, transactions, transfers, receipts, goals, backups
+                and settings. It deletes what's on that device: if you use Bolsillos on another one, repeat it there. iCloud backups are
+                only deleted from your iPhone or iPad, with iCloud turned on. For now, it doesn't delete the photos you added to your goals
+                or the temporary copy of what you exported. If you want to keep a copy, export it first.
               </li>
               <li>
-                <strong>By uninstalling the app:</strong> when you remove Bolsillos App from your device, all local data is permanently
-                deleted. On Mac, moving the app to the Trash does not delete its data: use the option above first. No copies remain on our
-                servers because we don't upload your financial data. Anything you shared with another app, such as an AI, you delete in that
-                app.
+                <strong>By uninstalling the app:</strong> when you remove Bolsillos from your iPhone or iPad, your data on that device is
+                deleted, although some of the app's keys, such as the one for your PIN, may stay in the system keychain. On Mac, moving the
+                app to the Trash does not delete its data. In both cases, use the option above first. There is no financial data of yours on
+                our servers. What does remain, under anonymous codes, are the records of Founder or Pioneer purchases and of referrals, and
+                usage events for up to a year. Anything you shared with another app, such as an AI, you delete in that app.
               </li>
             </ol>
             <p>
@@ -264,8 +272,7 @@
               them from Settings → your name → iCloud → Manage storage → Bolsillos on your device.
             </p>
             <p>
-              If you had a Bolsillos Pro subscription managed by Apple through RevenueCat, RevenueCat retains an anonymous identifier
-              associated with your Apple ID and the data described in section 3, for payment compliance reasons. You can email us at
+              RevenueCat stores the data in section 3 under an anonymous identifier, even if you have never paid. You can email us at
               <a href="mailto:support@bolsillos.app">support@bolsillos.app</a> to request that we initiate the deletion process for that
               data.
             </p>
@@ -298,7 +305,7 @@
           ><a href="ai.html">Bolsillos and AI</a><a href="claude.html">Connect to Claude</a><a href="./#android">Android</a
           ><a href="about.html">About Bolsillos</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a
           ><a href="terms.html">Terms</a><a href="https://instagram.com/bolsillos.app" target="_blank" rel="noopener">@bolsillos.app</a
-          ><a href="mailto:hello@bolsillos.app">hello@bolsillos.app</a>
+          ><a href="mailto:support@bolsillos.app">support@bolsillos.app</a>
         </nav>
         <p class="legal">
           © 2026 Bolsillos. Made in Colombia. Apple, the Apple logo, iPhone, iPad and Mac are trademarks of Apple Inc. App Store is a

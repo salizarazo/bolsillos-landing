@@ -72,15 +72,21 @@
           <h2>1. Información que recopilamos</h2>
           <div class="texto">
             <p>
-              La app Bolsillos NO recopila información personal identificable. Tus datos financieros — cuentas, movimientos, bolsillos,
-              metas, recibos, notas — se almacenan en tu dispositivo. Bolsillos no los envía a sus servidores. Solo salen si tú los
-              compartes, por ejemplo al hacer un backup en tu iCloud, exportar un archivo o usar «Conectar con IA» (ver
-              <a href="#ia">Conectar con IA</a>).
+              Para usar Bolsillos no te pedimos correo, teléfono ni documento, y el nombre que escribes al empezar no nos llega. Tus datos
+              financieros (cuentas, movimientos, bolsillos, metas, recibos y notas) se guardan en tu dispositivo, y Bolsillos no los envía a
+              sus servidores. Solo salen si tú los compartes o los respaldas, por ejemplo, al guardar un respaldo en tu iCloud, exportar un
+              archivo o usar «Conectar con IA» (ver <a href="#ia">Conectar con IA</a>).
+            </p>
+            <p>
+              Hay dos casos que dependen de Apple y no de Bolsillos. Si tu iPhone o iPad hace su propio respaldo en iCloud, ese respaldo
+              puede incluir los datos de la app. Y cuando registras por voz, el audio puede pasar por los servidores de Apple (ver sección
+              6).
             </p>
             <p>
               Sí enviamos a nuestros servidores eventos anónimos de uso de la app con el único fin de entender qué funciona, qué no, y dónde
-              la gente abandona los flujos. Estos eventos no contienen datos financieros ni información que te identifique — ver sección 4
-              para el detalle completo, incluyendo cómo desactivarlos.
+              la gente abandona los flujos. Esos eventos no llevan montos ni nombres: en la sección 4 está el detalle completo y cómo
+              apagarlos. También guardamos un registro de las compras Fundador y Pionero y de los referidos, con un identificador anónimo
+              (ver sección 3).
             </p>
             <p>
               En esta página web contamos las visitas con Plausible, que no usa cookies ni te identifica. También usamos Sender.net para el
@@ -111,18 +117,18 @@
             <p>Bolsillos usa estos servicios externos, con propósitos limitados y sin transmitirles tus datos financieros:</p>
             <ul>
               <li>
-                <strong>RevenueCat</strong> — Procesa los pagos de suscripción. Recibe un identificador anónimo, tus compras de Bolsillos,
-                un identificador que Apple le da a tu iPhone o iPad para nuestras apps, el modelo de tu dispositivo, la versión del sistema,
-                los idiomas que usas, el país de tu App Store y, como en cualquier conexión a internet, tu dirección IP. No recibe tus
-                movimientos ni datos financieros.
+                <strong>RevenueCat</strong> — Revisa qué plan tienes y registra tus compras de Bolsillos; el cobro lo hace Apple. Se conecta
+                al abrir la app, también con el plan gratis. Recibe un identificador anónimo, tus compras de Bolsillos, un identificador que
+                Apple le da a tu iPhone o iPad para nuestras apps, el modelo de tu dispositivo, la versión del sistema, los idiomas que
+                usas, el país de tu App Store y, como en cualquier conexión a internet, tu dirección IP. No recibe tus movimientos ni datos
+                financieros.
               </li>
               <li>
-                <strong>Supabase</strong> — Lleva la cuenta de cupos limitados (programa Fundador, cohort Pionero), del programa de
-                referidos, y de los eventos anónimos de uso (ver sección 4). Recibe únicamente: el SKU comprado, códigos de referido, el
-                identificador anónimo de RevenueCat con el que se asignan los cupos y los referidos, y eventos anónimos compuestos por un
-                device_hash SHA-256 + nombre de evento de una lista blanca + payload sin PII, junto con los datos técnicos de la sección 4.
-                No recibe tus movimientos, montos, payees ni nombres de bolsillos. Los datos viven en la cuenta de Bolsillos en Supabase,
-                protegidos con Row Level Security.
+                <strong>Supabase</strong> — Ahí están los servidores de Bolsillos. Lleva los cupos de las ofertas Fundador y Pionero, el
+                programa de referidos y los eventos anónimos de uso (ver sección 4). Si compras una de esas ofertas o usas los referidos,
+                guarda el plan, la fecha de la compra y la de cancelación o reembolso, los códigos y los meses de regalo, con el
+                identificador anónimo de RevenueCat. Como en cualquier conexión a internet, recibe tu dirección IP, que puede quedar un
+                tiempo en sus registros. No recibe tus movimientos, montos, comercios ni nombres de bolsillos.
               </li>
               <li>
                 <strong>Frankfurter</strong> — Da las tasas de cambio cuando tienes cuentas en otras monedas. Recibe únicamente los códigos
@@ -151,12 +157,13 @@
               identidad.
             </p>
             <p>
-              <strong>Sin PII.</strong> Los eventos vienen de una lista blanca cerrada de 39 nombres definidos en el código de la app (por
-              ejemplo: “onboarding_completed”, “first_envelope_created”, “paywall_viewed”, “voice_input_used”). El payload solo contiene
-              enums, números o booleanos: por ejemplo, en qué paso de la bienvenida vas o cuál de los tres patrones de dinero escogiste ahí.
-              NUNCA enviamos: montos, nombres de payees, categorías personalizadas, notas, texto de recibos, ni nada que pueda identificarte
-              o revelar tu situación financiera. Como en cualquier conexión a internet, el servidor recibe tu dirección IP, pero no la
-              guardamos con los eventos.
+              <strong>Sin montos ni nombres.</strong> Los eventos vienen de una lista cerrada de 39 nombres definidos en el código de la app
+              (por ejemplo: “onboarding_completed”, “first_envelope_created”, “paywall_viewed”, “voice_input_used”). Además de eso, un
+              evento solo puede llevar números, un sí o no, u opciones de una lista: por ejemplo, en qué paso de la bienvenida vas o cuál de
+              los tres patrones de dinero escogiste ahí. NUNCA enviamos montos, nombres de comercios, categorías personalizadas, notas ni
+              texto de recibos. Algunos eventos sí dicen qué pasó, por ejemplo, que agregaste tu primer préstamo o que Listo para asignar
+              quedó en rojo, pero sin cifras ni nombres. Como en cualquier conexión a internet, el servidor recibe tu dirección IP, pero no
+              la guardamos con los eventos.
             </p>
             <p>
               <strong>Sin tracking cruzado.</strong> No cruzamos estos eventos con ningún servicio externo. No los compartimos con
@@ -169,10 +176,9 @@
               datos.
             </p>
             <p>
-              <strong>Cómo desactivar.</strong> Puedes desactivar la analytics anónima en cualquier momento desde
-              <strong>Configuración → Privacidad y datos → Analytics de uso</strong>. Cuando lo desactivas, dejamos de enviar eventos
-              inmediatamente. Los eventos enviados previamente (anónimos, no asociables a ti) permanecen en nuestra base hasta el cleanup de
-              retención.
+              <strong>Cómo apagarla.</strong> Viene encendida. La puedes apagar en las pantallas de bienvenida o en cualquier momento desde
+              <strong>Configuración → Privacidad y datos → Analytics de uso</strong>. Cuando la apagas, dejamos de enviar eventos de
+              inmediato. Los que ya se enviaron (anónimos, no asociables a ti) quedan en nuestra base hasta que se cumple el año.
             </p>
             <p>
               Si tienes preguntas sobre qué eventos específicos enviamos o quieres que te enviemos la lista completa, escríbenos a
@@ -181,33 +187,35 @@
           </div>
         </section>
         <section class="tramo">
-          <h2>5. Backups</h2>
+          <h2>5. Respaldos</h2>
           <div class="texto">
             <p>
-              Si activas los backups en iCloud (en iPhone y iPad), tus datos se almacenan en tu cuenta personal de iCloud Drive, protegidos
-              por la seguridad de Apple. Nosotros no tenemos acceso a estos archivos. Los backups locales se guardan en tu dispositivo.
+              Si activas los respaldos en iCloud (en iPhone y iPad), tus datos se almacenan en tu cuenta personal de iCloud Drive,
+              protegidos por la seguridad de Apple. Nosotros no tenemos acceso a estos archivos. Los respaldos locales se guardan en tu
+              dispositivo.
             </p>
           </div>
         </section>
         <section class="tramo">
-          <h2>6.&nbsp;Voz y reconocimiento on-device</h2>
+          <h2>6.&nbsp;Voz, recibos, IA y Siri</h2>
           <div class="texto">
-            <p>Bolsillos Pro incluye dos funciones que pueden parecer "IA". Esto es lo que pasa con el audio y las fotos:</p>
+            <p>Esto es lo que pasa con el audio, las fotos y los datos que decides compartir:</p>
             <p>
-              <strong>Transcripción de voz (voice input).</strong> En iOS, usamos Apple Speech Framework con la opción
-              <code>requiresOnDeviceRecognition</code> activada — el audio nunca sale de tu iPhone.
+              <strong>Registro por voz.</strong> En iPhone y iPad le pedimos a Apple que convierta tu voz en texto dentro del dispositivo.
+              Si tu equipo no puede hacerlo en tu idioma, el audio puede pasar por los servidores de Apple.
             </p>
             <p>
               En Mac, usamos el reconocimiento de voz de Apple sin exigir que ocurra en el dispositivo: macOS puede enviar el audio a los
-              servidores de Apple para transcribirlo. Si prefieres evitarlo, registra tus movimientos a mano.
+              servidores de Apple para transcribirlo. Si prefieres evitarlo, en cualquiera de los dos casos puedes registrar tus movimientos
+              a mano.
             </p>
             <p>
               En Android, el comportamiento depende del modelo de tu dispositivo. Dispositivos modernos con reconocimiento de voz on-device
               (Pixel 6 y superiores, Galaxy S22 y superiores, y otros equivalentes) procesan el audio localmente. En dispositivos sin esa
               capacidad, el sistema operativo Android puede enviar el audio temporalmente a Google Speech Services para transcripción — este
               comportamiento lo gestiona Android, no Bolsillos. Si esto te incomoda y no estás seguro de la capacidad de tu dispositivo, no
-              uses voice input: cualquier movimiento se puede registrar manualmente. Bolsillos no almacena ni envía a sus servidores el
-              audio ni la transcripción.
+              uses el registro por voz: cualquier movimiento se puede registrar manualmente. Bolsillos no almacena ni envía a sus servidores
+              el audio ni la transcripción.
             </p>
             <p>
               <strong>Lectura de recibos (OCR).</strong> Tanto en iOS como en Android usamos Google ML Kit Text Recognition en modo
@@ -262,24 +270,27 @@
               <li>
                 <strong>Desde la app:</strong> Configuración → Privacidad y datos → “Borrar todos mis datos”. Esta opción pide confirmación
                 de dos pasos y luego elimina permanentemente todas tus cuentas, bolsillos, movimientos, transferencias, recibos, metas,
-                backups locales, backups en iCloud y configuración. Si quieres conservar una copia, expórtala antes.
+                respaldos y configuración. Borra lo de ese dispositivo: si usas Bolsillos en otro, repítelo allá. Los respaldos de iCloud
+                solo se borran desde el iPhone o el iPad, con iCloud encendido. Por ahora no borra las fotos que les pusiste a tus metas ni
+                la copia temporal de lo que exportaste. Si quieres conservar una copia, expórtala antes.
               </li>
               <li>
-                <strong>Desinstalando la app:</strong> al eliminar Bolsillos App de tu dispositivo, todos los datos locales se eliminan
-                permanentemente. En Mac, mover la app a la papelera no borra sus datos: usa antes la opción de arriba. No quedan copias en
-                nuestros servidores porque no subimos tus datos financieros. Lo que hayas compartido con otra app, como una IA, lo borras en
-                esa app.
+                <strong>Desinstalando la app:</strong> al eliminar Bolsillos de tu iPhone o iPad se borran tus datos de ese dispositivo,
+                aunque en el llavero del sistema pueden quedar claves de la app, como la de tu PIN. En Mac, mover la app a la papelera no
+                borra sus datos. En los dos casos, usa antes la opción de arriba. En nuestros servidores no hay datos financieros tuyos. Sí
+                quedan, con códigos anónimos, los registros de compras Fundador o Pionero y de referidos, y los eventos de uso hasta por un
+                año. Lo que hayas compartido con otra app, como una IA, lo borras en esa app.
               </li>
             </ol>
             <p>
-              Si activaste backups en iCloud (en iPhone y iPad), esos archivos viven en tu cuenta personal de iCloud Drive, encriptados con
-              una llave derivada de tu contraseña personal vía PBKDF2-HMAC-SHA256 (600.000 iteraciones; 80.000 en los backups antiguos).
-              Puedes eliminarlos desde Configuración → tu nombre → iCloud → Administrar almacenamiento → Bolsillos en tu dispositivo.
+              Si activaste respaldos en iCloud (en iPhone y iPad), esos archivos viven en tu cuenta personal de iCloud Drive, encriptados
+              con una llave derivada de tu contraseña personal vía PBKDF2-HMAC-SHA256 (600.000 iteraciones; 80.000 en los respaldos
+              antiguos). Puedes eliminarlos desde Configuración → tu nombre → iCloud → Administrar almacenamiento → Bolsillos en tu
+              dispositivo.
             </p>
             <p>
-              Si tuviste una suscripción Bolsillos Pro gestionada por Apple a través de RevenueCat, RevenueCat conserva un identificador
-              anónimo asociado a tu Apple ID y los datos que describe la sección 3, por temas de cumplimiento de pagos. Puedes solicitarnos
-              por correo a <a href="mailto:soporte@bolsillos.app">soporte@bolsillos.app</a> que iniciemos el proceso de eliminación de esos
+              RevenueCat guarda los datos de la sección 3 con un identificador anónimo, aunque nunca hayas pagado. Puedes solicitarnos por
+              correo a <a href="mailto:soporte@bolsillos.app">soporte@bolsillos.app</a> que iniciemos el proceso de eliminación de esos
               datos.
             </p>
           </div>
