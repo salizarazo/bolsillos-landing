@@ -77,7 +77,7 @@
               exportar un archivo o usar «Conectar con IA».
             </p>
             <p>
-              En un solo caso guardamos una parte en un servidor de Bolsillos: cuando compartes tu resumen para conectar a Claude en tu iPhone o iPad. Ahí queda cifrado, y se borra cuando dejas de compartirlo. El detalle está en
+              En un solo caso guardamos una parte en un servidor de Bolsillos: cuando compartes tu resumen para conectar un asistente (Claude o ChatGPT) en tu iPhone o iPad. Ahí queda cifrado, y se borra cuando dejas de compartirlo. El detalle está en
               <a href="#ia">Conectar con IA</a>.
             </p>
             <p>
@@ -118,7 +118,7 @@
         <section class="tramo">
           <h2>3. Servicios de terceros</h2>
           <div class="texto">
-            <p>Bolsillos usa estos servicios externos, con propósitos limitados. Solo Cloudflare guarda datos financieros tuyos, cifrados, y únicamente si compartes tu resumen para conectar a Claude en tu iPhone o iPad:</p>
+            <p>Bolsillos usa estos servicios externos, con propósitos limitados. Solo Cloudflare guarda datos financieros tuyos, cifrados, y únicamente si compartes tu resumen para conectar a Claude o ChatGPT en tu iPhone o iPad:</p>
             <ul>
               <li>
                 <strong>RevenueCat</strong> — Revisa qué plan tienes y registra tus compras de Bolsillos; el cobro lo hace Apple. Se conecta
@@ -135,8 +135,8 @@
                 tiempo en sus registros. No recibe tus movimientos, montos, comercios ni nombres de bolsillos.
               </li>
               <li>
-                <strong>Cloudflare</strong> — Ahí está el servidor que conecta a Claude con Bolsillos en iPhone y iPad. Solo se usa si
-                enciendes esa conexión: guarda cifrados tu resumen y lo que le pidas registrar a Claude y, como en cualquier conexión a internet, recibe tu dirección IP (ver
+                <strong>Cloudflare</strong> — Ahí está el servidor que conecta a Claude y ChatGPT con Bolsillos en iPhone y iPad. Solo se usa si
+                enciendes esa conexión: guarda cifrados tu resumen y lo que le pidas registrar a tu asistente y, como en cualquier conexión a internet, recibe tu dirección IP (ver
                 <a href="#ia">Conectar con IA</a>).
               </li>
               <li>
@@ -248,8 +248,8 @@
                 lo envías a la app que elijas. No pasa por nuestros servidores. Tus movimientos, con fecha, tipo, comercio, cuenta (y la de destino si es una transferencia), bolsillo y monto, solo van si enciendes esa opción.
               </li>
               <li>
-                <strong>Conectar a Claude, en iPhone y iPad.</strong> Viene apagado. Si tocas «Compartir y seguir», un resumen se guarda en un
-                servidor de Bolsillos, para que Claude lo consulte aunque la app esté cerrada. Más abajo está el detalle.
+                <strong>Conectar a Claude o ChatGPT, en iPhone y iPad.</strong> Viene apagado. Si tocas «Compartir y seguir», un resumen se guarda en un
+                servidor de Bolsillos, para que el asistente que conectes lo consulte aunque la app esté cerrada. Más abajo está el detalle.
               </li>
               <li>
                 <strong>En Mac</strong>, la conexión viene apagada y no usa ese servidor. Si la enciendes e instalas la extensión o el complemento, la app que conectes (Claude o Antigravity, de Google) puede leer un
@@ -260,31 +260,31 @@
               </li>
             </ul>
             <p>
-              Lo que compartas o la IA consulte llega a su proveedor (por ejemplo, Anthropic, la empresa de Claude) y queda bajo la política
-              de privacidad de ese proveedor. Bolsillos no recibe tus conversaciones. Al apagar la conexión en Mac se borra el resumen, pero no lo que ya quedó en tus chats ni los reportes en PDF guardados en Descargas: eso lo borras tú.
+              Lo que compartas o la IA consulte llega a su proveedor (Anthropic si usas Claude, OpenAI si usas ChatGPT, Google si usas Antigravity) y queda bajo la política
+              de privacidad de ese proveedor. Según la configuración de tu cuenta allá, puede usar tus chats para mejorar sus modelos. Bolsillos no recibe tus conversaciones. Al apagar la conexión en Mac se borra el resumen, pero no lo que ya quedó en tus chats ni los reportes en PDF guardados en Descargas: eso lo borras tú.
             </p>
-            <h3 id="claude-iphone">Qué guarda el servidor si compartes tu resumen con Claude en iPhone o iPad</h3>
+            <h3 id="claude-iphone">Qué guarda el servidor si compartes tu resumen con Claude o ChatGPT en iPhone o iPad</h3>
             <ul>
               <li>
                 <strong>Tu resumen:</strong> lo disponible, lo asignado y lo gastado en cada bolsillo, los totales y el gasto por bolsillo de todos los meses que tengas en Bolsillos, tus metas, los indicadores de Reportes y los nombres de tus cuentas. Los movimientos de este mes y el anterior solo van si enciendes «Incluir movimientos»: cada uno lleva fecha, tipo, comercio, cuenta (y la de destino si es una transferencia), bolsillo, monto, estado, un número interno y si tiene una nota, pero no el texto de la nota.
               </li>
               <li>
-                <strong>Lo que le pidas registrar a Claude,</strong> si tienes Pro y lo permites: las compras y los cambios esperan ahí,
+                <strong>Lo que le pidas registrar a tu asistente,</strong> si tienes Pro y lo permites: las compras y los cambios esperan ahí,
                 cifrados, hasta que la app los recoge, máximo 30 días. Tu resumen también lleva las compras que registró o que tienes por revisar, y los cambios que propuso y cómo quedaron.
               </li>
               <li>
-                <strong>Un identificador al azar,</strong> que la app crea al compartir el resumen, y los permisos de la conexión con Claude. No te pedimos nombre, correo ni cuenta, y
+                <strong>Un identificador al azar,</strong> que la app crea al compartir el resumen, y los permisos de la conexión con cada asistente. No te pedimos nombre, correo ni cuenta, y
                 no lo unimos con tus otros datos. Para frenar abusos guardamos también un código sacado de tu dirección IP, que se borra a
                 más tardar al día siguiente.
               </li>
             </ul>
             <p>
-              El resumen, las compras y los cambios se guardan cifrados. Para responderle a Claude, el servidor los abre: en ese momento sí puede leerlos. No guardamos un registro de lo que Claude consulta, no usamos estos datos para nada más y
+              El resumen, las compras y los cambios se guardan cifrados. Para responderle a tu asistente, el servidor los abre: en ese momento sí puede leerlos. No guardamos un registro de lo que consulta, no usamos estos datos para nada más y
               no los vendemos.
             </p>
             <p>
-              El resumen, las compras, los cambios, el identificador y los permisos se borran del servidor cuando apagas «Compartir mi resumen» en Configuración → Conectar con IA → Asistentes de IA (si Claude no está conectado, el botón dice «Dejar de compartir») o cuando usas «Borrar todos mis datos». Hazlo con internet; si no tienes, la app termina de borrarlo la próxima vez que la abras conectada. «Desconectar a Claude» le quita el acceso, pero no borra el resumen. Si no abres Bolsillos con internet durante 30 días, el resumen se borra solo. Las compras y los cambios que Claude haya dejado esperando se borran 30 días después de enviados. El identificador y los permisos, que no llevan cifras tuyas, pueden durar hasta 6 meses. Cloudflare puede conservar una copia de recuperación, también cifrada,
-              hasta 7 días más. Lo que ya hablaste con Claude sigue en tus chats y lo borras allá.
+              El resumen, las compras, los cambios, el identificador y los permisos se borran del servidor cuando apagas «Compartir mi resumen» en Configuración → Conectar con IA → Asistentes de IA (si no hay ningún asistente conectado, el botón dice «Dejar de compartir») o cuando usas «Borrar todos mis datos». Hazlo con internet; si no tienes, la app termina de borrarlo la próxima vez que la abras conectada. «Desconectar» le quita el acceso a ese asistente, pero no borra el resumen. Si no abres Bolsillos con internet durante 30 días, el resumen se borra solo. Las compras y los cambios que un asistente haya dejado esperando se borran 30 días después de enviados. El identificador y los permisos, que no llevan cifras tuyas, pueden durar hasta 6 meses. Cloudflare puede conservar una copia de recuperación, también cifrada,
+              hasta 7 días más. Lo que ya hablaste con un asistente sigue en tus chats y lo borras allá.
             </p>
             <h3 id="siri">Siri y Spotlight</h3>
             <p>
@@ -314,7 +314,7 @@
               <li>
                 <strong>Desinstalando la app:</strong> al eliminar Bolsillos de tu iPhone o iPad se borran tus datos de ese dispositivo,
                 aunque en el llavero del sistema pueden quedar claves de la app, como la de tu PIN. En Mac, mover la app a la papelera no
-                borra sus datos. En los dos casos, usa antes la opción de arriba. Si compartiste tu resumen para conectar a Claude en tu iPhone o iPad, apaga «Compartir mi resumen» o toca «Dejar de compartir» antes de desinstalar, para borrarlo del servidor. Si no lo haces, el resumen se borra solo a los 30 días; las compras y los cambios que Claude haya dejado esperando, 30 días después de enviados, y el identificador y los permisos, en máximo 6 meses. En nuestros servidores quedan, con códigos anónimos, los registros de compras Fundador o Pionero y de referidos, y los eventos de uso hasta por un
+                borra sus datos. En los dos casos, usa antes la opción de arriba. Si compartiste tu resumen para conectar a Claude o ChatGPT en tu iPhone o iPad, apaga «Compartir mi resumen» o toca «Dejar de compartir» antes de desinstalar, para borrarlo del servidor. Si no lo haces, el resumen se borra solo a los 30 días; las compras y los cambios que un asistente haya dejado esperando, 30 días después de enviados, y el identificador y los permisos, en máximo 6 meses. En nuestros servidores quedan, con códigos anónimos, los registros de compras Fundador o Pionero y de referidos, y los eventos de uso hasta por un
                 año. Lo que hayas compartido con otra app, como una IA, lo borras en esa app.
               </li>
             </ol>

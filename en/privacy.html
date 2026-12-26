@@ -71,7 +71,7 @@
               file or using “Connect with AI”.
             </p>
             <p>
-              In one case only, we store part of it on a Bolsillos server: when you share your summary to connect Claude on your iPhone or iPad. It is kept there encrypted, and deleted when you stop sharing it. The details are in
+              In one case only, we store part of it on a Bolsillos server: when you share your summary to connect an assistant (Claude or ChatGPT) on your iPhone or iPad. It is kept there encrypted, and deleted when you stop sharing it. The details are in
               <a href="#ia">Connect with AI</a>.
             </p>
             <p>
@@ -110,7 +110,7 @@
         <section class="tramo">
           <h2>3. Third-party services</h2>
           <div class="texto">
-            <p>Bolsillos uses these external services, with limited purposes. Only Cloudflare stores financial data of yours, encrypted, and only if you share your summary to connect Claude on your iPhone or iPad:</p>
+            <p>Bolsillos uses these external services, with limited purposes. Only Cloudflare stores financial data of yours, encrypted, and only if you share your summary to connect Claude or ChatGPT on your iPhone or iPad:</p>
             <ul>
               <li>
                 <strong>RevenueCat</strong> — Checks which plan you have and records your Bolsillos purchases; Apple handles the charge. It
@@ -127,8 +127,8 @@
                 It does not receive your transactions, amounts, payees, or envelope names.
               </li>
               <li>
-                <strong>Cloudflare</strong> — It hosts the server that connects Claude to Bolsillos on iPhone and iPad. It is only used if you
-                turn on that connection: it keeps your summary and what you ask Claude to record, both encrypted, and, as with any internet connection, receives your IP address (see
+                <strong>Cloudflare</strong> — It hosts the server that connects Claude and ChatGPT to Bolsillos on iPhone and iPad. It is only used if you
+                turn on that connection: it keeps your summary and what you ask your assistant to record, both encrypted, and, as with any internet connection, receives your IP address (see
                 <a href="#ia">Connect with AI</a>).
               </li>
               <li>
@@ -231,8 +231,8 @@
                 send it to the app you choose. It doesn't go through our servers. Your transactions, with date, type, merchant, account (and the destination one for transfers), envelope and amount, are only included if you turn on that option.
               </li>
               <li>
-                <strong>Connecting Claude, on iPhone and iPad.</strong> It is off by default. If you tap “Share and continue”, a summary is
-                stored on a Bolsillos server so Claude can look it up even when the app is closed. The details are below.
+                <strong>Connecting Claude or ChatGPT, on iPhone and iPad.</strong> It is off by default. If you tap “Share and continue”, a summary is
+                stored on a Bolsillos server so the assistant you connect can look it up even when the app is closed. The details are below.
               </li>
               <li>
                 <strong>On Mac</strong>, the connection is off by default and doesn't use that server. If you turn it on and install the extension or plugin, the app you connect (Claude or Google’s Antigravity) can
@@ -244,33 +244,33 @@
               </li>
             </ul>
             <p>
-              Whatever you share or the AI looks up reaches its provider (for example, Anthropic, the company behind Claude) and falls under
-              that provider's privacy policy. Bolsillos doesn't receive your conversations. Turning off the
+              Whatever you share or the AI looks up reaches its provider (Anthropic if you use Claude, OpenAI if you use ChatGPT, Google if you use Antigravity) and falls under
+              that provider's privacy policy. Depending on your account settings there, it may use your chats to improve its models. Bolsillos doesn't receive your conversations. Turning off the
               connection on Mac deletes the summary, but not what is already in your chats or the PDF reports saved in Downloads: you delete
               those yourself.
             </p>
-            <h3 id="claude-iphone">What the server stores if you share your summary with Claude on iPhone or iPad</h3>
+            <h3 id="claude-iphone">What the server stores if you share your summary with Claude or ChatGPT on iPhone or iPad</h3>
             <ul>
               <li>
                 <strong>Your summary:</strong> what is available, assigned and spent in each envelope, the totals and the spending per envelope for every month you have in Bolsillos, your goals, the indicators in Reports and your account names. This month's and last month's transactions are only included if you turn on “Include transactions”: each one carries its date, type, merchant, account (and the destination one for transfers), envelope, amount, status, an internal number and whether it has a note, but not the text of the note.
               </li>
               <li>
-                <strong>What you ask Claude to record,</strong> if you have Pro and allow it: purchases and changes wait there, encrypted,
+                <strong>What you ask your assistant to record,</strong> if you have Pro and allow it: purchases and changes wait there, encrypted,
                 until the app picks them up, for 30 days at most. Your summary also includes the purchases it recorded or that are waiting for your review, and the changes it suggested and how they ended up.
               </li>
               <li>
-                <strong>A random identifier</strong> that the app creates when you share the summary, and the permissions for the connection with Claude. We don't ask for your name, email
+                <strong>A random identifier</strong> that the app creates when you share the summary, and the permissions for the connection with each assistant. We don't ask for your name, email
                 or an account, and we don't join it with your other data. To stop abuse we also store a code derived from your IP address,
                 which is deleted by the next day at the latest.
               </li>
             </ul>
             <p>
-              The summary, purchases and changes are stored encrypted. To answer Claude, the server opens them: at that moment it can read them. We don't keep a log of what Claude looks up, we don't use this data for anything else and we don't sell
+              The summary, purchases and changes are stored encrypted. To answer your assistant, the server opens them: at that moment it can read them. We don't keep a log of what it looks up, we don't use this data for anything else and we don't sell
               it.
             </p>
             <p>
-              The summary, purchases, changes, identifier and permissions are deleted from the server when you turn off “Share my summary” in Settings → Connect with AI → AI assistants (if Claude isn't connected, the button says “Stop sharing”) or when you use “Delete all my data”. Do it while online; if you can't, the app finishes deleting it the next time you open it with a connection. “Disconnect Claude” removes its access but doesn't delete the summary. If you don't open Bolsillos online for 30 days, the summary is deleted on its own. Purchases and changes Claude left waiting are deleted 30 days after they were sent. The identifier and the permissions, which carry none of your figures, may last up to 6 months. Cloudflare may keep a recovery copy, also encrypted, for up to 7 more
-              days. What you already discussed with Claude stays in your chats, and you delete it there.
+              The summary, purchases, changes, identifier and permissions are deleted from the server when you turn off “Share my summary” in Settings → Connect with AI → AI assistants (if no assistant is connected, the button says “Stop sharing”) or when you use “Delete all my data”. Do it while online; if you can't, the app finishes deleting it the next time you open it with a connection. “Disconnect” removes that assistant’s access but doesn't delete the summary. If you don't open Bolsillos online for 30 days, the summary is deleted on its own. Purchases and changes an assistant left waiting are deleted 30 days after they were sent. The identifier and the permissions, which carry none of your figures, may last up to 6 months. Cloudflare may keep a recovery copy, also encrypted, for up to 7 more
+              days. What you already discussed with an assistant stays in your chats, and you delete it there.
             </p>
             <h3 id="siri">Siri and Spotlight</h3>
             <p>
@@ -300,7 +300,7 @@
               <li>
                 <strong>By uninstalling the app:</strong> when you remove Bolsillos from your iPhone or iPad, your data on that device is
                 deleted, although some of the app's keys, such as the one for your PIN, may stay in the system keychain. On Mac, moving the
-                app to the Trash does not delete its data. In both cases, use the option above first. If you shared your summary to connect Claude on your iPhone or iPad, turn off “Share my summary” or tap “Stop sharing” before uninstalling to delete it from the server. Otherwise the summary is deleted on its own after 30 days; purchases and changes Claude left waiting, 30 days after they were sent; and the identifier and permissions, within 6 months. What remains on our servers, under anonymous codes, are the records of Founder or Pioneer purchases and of referrals, and
+                app to the Trash does not delete its data. In both cases, use the option above first. If you shared your summary to connect Claude or ChatGPT on your iPhone or iPad, turn off “Share my summary” or tap “Stop sharing” before uninstalling to delete it from the server. Otherwise the summary is deleted on its own after 30 days; purchases and changes an assistant left waiting, 30 days after they were sent; and the identifier and permissions, within 6 months. What remains on our servers, under anonymous codes, are the records of Founder or Pioneer purchases and of referrals, and
                 usage events for up to a year. Anything you shared with another app, such as an AI, you delete in that app.
               </li>
             </ol>
