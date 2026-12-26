@@ -78,7 +78,8 @@
         a.src = d;
         m.parentNode.insertBefore(a, m)
       })(window, document, 'script', 'https://cdn.sender.net/accounts_resources/universal.js', 'sender');
-      sender('8dcfe82a080065')
+      // No cookies, and no record of who came from an email
+      sender('8dcfe82a080065', { disableAttribution: true })
     </script>
 
     <!-- Letras y estilos -->
@@ -436,7 +437,7 @@
                         <img
                           loading="lazy"
                           src="../images/jean/en-reportes.webp"
-                          alt="Reports: you went over in Restaurants by 225 dollars, no stress, you can cover it from another pocket"
+                          alt="Reports: you went over in Restaurants by 225 dollars, no stress, you can cover it from another envelope"
                           width="620"
                           height="1344"
                         /><svg class="aro" aria-hidden="true" style="--x: 3.8%; --y: 23.7%; --an: 92.4%; --al: 13%">
@@ -482,7 +483,7 @@
                           alt="Goal for the New laptop envelope: save 4,500 dollars by February 15, 2027, 72 dollars a month"
                           width="620"
                           height="1344"
-                        /><svg class="aro" aria-hidden="true" style="--x: 11.5%; --y: 68.45%; --an: 77%; --al: 7.1%">
+                        /><svg class="aro" aria-hidden="true" style="--x: 6.6%; --y: 68.45%; --an: 86.8%; --al: 7.1%">
                           <rect class="s" />
                           <rect class="h" />
                         </svg>
@@ -796,7 +797,10 @@
               <div class="cupo cosida" data-cohort="founder" hidden>
                 <h4>Founder</h4>
                 <p class="vale">$199.99 <small>one-time</small></p>
-                <p>Bolsillos Pro forever + private channel with the creator.</p>
+                <p>
+                  Bolsillos Pro forever and a private channel with me, the creator. After you buy, write to me at
+                  <a href="mailto:support@bolsillos.app">support@bolsillos.app</a>.
+                </p>
                 <p class="quedan"><strong data-remaining>—</strong> of <span data-cap>50</span> spots left</p>
               </div>
               <div class="cupo cosida" data-cohort="pioneer-2026" hidden>
@@ -867,8 +871,7 @@
                 Yes. You get one month free with the monthly or yearly plan. After that you’re charged automatically. If you don’t want to
                 continue, cancel in
                 <a href="https://apps.apple.com/account/subscriptions" target="_blank" rel="noopener">your Apple subscriptions</a> at least
-                24 hours before it ends and you pay nothing. Deleting the app doesn’t cancel the subscription. In the app you’ll also see it
-                called Premium.
+                24 hours before it ends and you pay nothing. Deleting the app doesn’t cancel the subscription.
               </p>
             </details>
             <details>
