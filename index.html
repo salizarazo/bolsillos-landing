@@ -1148,7 +1148,7 @@
         <a href="https://apps.apple.com/app/id6760193935" class="btn-appstore-badge btn-appstore-card" target="_blank" rel="noopener" aria-label="Descargar Bolsillos en el App Store">
           <img src="appstore/download-on-app-store-es.svg" alt="Desc&aacute;rgalo en el App Store" width="156" height="52">
         </a>
-        <p class="trial-text" id="pro-trial">3 meses gratis con plan anual</p>
+        <p class="trial-text" id="pro-trial">Un mes gratis</p>
       </div>
 
     </div>
@@ -1239,7 +1239,7 @@
           <span class="faq-toggle"></span>
         </div>
         <div class="faq-answer">
-          S&iacute;. Con el plan mensual tienes 15 d&iacute;as gratis. Con el plan anual, 3 meses gratis. Sin tarjeta de cr&eacute;dito requerida para iniciar.
+          S&iacute;. Tienes un mes gratis con el plan mensual o el anual. Despu&eacute;s se cobra solo. Si no quieres seguir, cancela en <a href="https://apps.apple.com/account/subscriptions" target="_blank" rel="noopener">tus suscripciones de Apple</a> al menos 24 horas antes de que termine y no pagas nada.
         </div>
       </div>
 
@@ -1397,14 +1397,14 @@
         btnMensual.classList.add('active');
         btnAnual.classList.remove('active');
         proPrice.innerHTML = '$19.900/mes';
-        proTrial.textContent = '15 d\u00edas gratis';
+        proTrial.textContent = 'Un mes gratis';
       });
 
       btnAnual.addEventListener('click', function() {
         btnAnual.classList.add('active');
         btnMensual.classList.remove('active');
         proPrice.innerHTML = '$199.900/a\u00f1o<span>$16.658/mes</span>';
-        proTrial.textContent = '3 meses gratis con plan anual';
+        proTrial.textContent = 'Un mes gratis';
       });
     })();
 
