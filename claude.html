@@ -68,6 +68,7 @@
               y te responde con tus cifras.
             </p>
             <p class="llega">Llega con la versión 2.0</p>
+            <p class="elige">¿Dónde tienes Bolsillos? <a href="#iphone">iPhone o iPad</a> <a href="#mac">Mac</a></p>
           </div>
           <img
             class="insignia menor"
@@ -80,8 +81,59 @@
       </section>
 
       <div class="tramos w">
+        <section class="tramo" id="iphone">
+          <h2>Bolsillos en tu iPhone o iPad</h2>
+          <div class="texto">
+            <p>Lo conectas una vez, desde ese aparato o desde cualquier computador. No instalas nada y preguntar es gratis.</p>
+            <p>Necesitas una cuenta de Claude. Sirve la gratis, pero solo te deja agregar un conector propio: si ya tienes otro, tendrías que quitarlo.</p>
+            <ol class="pasos">
+              <li><strong>¿Ya ves tu código en Bolsillos? Sigue en el paso 2.</strong> Si no, abre Configuración &gt; Conectar con IA &gt; Asistentes de IA, toca «Compartir y seguir», si aparece, y elige Claude. ¿Vas a usar un computador? En el iPhone o iPad toca «Seguir en el computador»: envíate el enlace o cierra ese menú, y verás tu código.</li>
+              <li>Abre Claude. En el iPhone o iPad, toca en la app «Copiar código y abrir Claude» o, si ya ves tu código, «Abrir Claude otra vez», más abajo. Si no lo ves, o en un computador, usa este botón. Si te pide iniciar sesión, entra y ábrelo otra vez.
+                <p class="accion"><a class="boton" href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=Bolsillos&amp;connectorUrl=https%3A%2F%2Fia.bolsillos.app%2Fmcp" target="_blank" rel="noopener">Abrir Claude con Bolsillos ya escrito</a></p>
+              </li>
+              <li>Claude avisa que un enlace llenó esto. Fue Bolsillos: revisa que diga Bolsillos y <code>https://ia.bolsillos.app/mcp</code>.
+                <div class="dibujo" aria-hidden="true">
+                  <div><b>Agregar conector personalizado</b></div>
+                  <div class="aviso"><span class="raya" style="--w: 190px"></span><span class="raya" style="--w: 130px"></span></div>
+                  <div class="toca mira">Nombre<span class="campo otro">Bolsillos</span>URL del servidor<span class="campo">https://ia.bolsillos.app/mcp</span></div>
+                </div>
+              </li>
+              <li>Dice que no está verificado. Es normal: lo agregas tú. Baja y toca «Agregar» y, si sale, «Continuar» o «Conectar».
+                <div class="dibujo" aria-hidden="true">
+                  <div class="aviso"><span class="raya" style="--w: 210px"></span><span class="raya" style="--w: 170px"></span><span class="raya" style="--w: 100px"></span></div>
+                  <div class="toca redondo"><span class="pildora ancha">Agregar</span></div>
+                </div>
+              </li>
+              <li>Se abre una página de Bolsillos. Baja, escribe o pega ahí el código, no en el chat, y toca «Conectar». Sirve una vez y vence en 10 minutos. Si se te pasa, en la app toca «¿Algo no salió bien?» y «Crear otro código»; si no lo ves, repite el paso 1.
+                <div class="dibujo" aria-hidden="true">
+                  <div><b>Conectar Bolsillos con Claude</b></div>
+                  <span class="raya" style="--w: 230px"></span>
+                  <span class="raya" style="--w: 160px"></span>
+                  <div class="toca">Código de Bolsillos<span class="campo">ABCD-EFGH-JKMN-PQRS</span></div>
+                  <div class="toca redondo"><span class="pildora ancha">Conectar</span></div>
+                </div>
+              </li>
+              <li>¡Listo! En un chat nuevo, pregunta: «¿Cómo voy este mes con mi dinero?». Si te pide permiso para usar Bolsillos, acéptalo. Si no ve tus datos, toca + en ese chat, luego Conectores, y enciende Bolsillos.
+                <div class="dibujo" aria-hidden="true">
+                  <span class="raya" style="--w: 210px"></span>
+                  <span class="raya" style="--w: 150px"></span>
+                  <div class="chat">¿Cómo voy este mes con mi dinero?</div>
+                </div>
+              </li>
+            </ol>
+            <h3>¿Ya tenías Bolsillos en Claude?</h3>
+            <p>Si Claude dice que ya tienes un conector con esta URL, no crees otro. Abre Personalizar &gt; Conectores &gt; Bolsillos y toca reconectar. Cuando te pida el código, sácalo de la app: toca «Conectar otra vez», si aparece, luego «Seguir en el computador», y cierra el menú que se abre. Si no funciona, en esa misma lista toca Bolsillos, luego los tres puntos, quítalo y sigue desde el paso 2.</p>
+            <h3>Después de conectar</h3>
+            <p>
+              En Bolsillos, en «Asistentes de IA», puedes encender «Incluir movimientos» y, con Bolsillos Pro, «Dejar que registre compras y proponga cambios». Las compras claras entran cuando abres Bolsillos y las puedes deshacer; las dudosas y los cambios esperan tu aprobación.</p>
+            <p>
+              ¿Prefieres no conectarlo, o usas otra IA? En Configuración &gt; Conectar con IA &gt; Compartir un resumen, toca Compartir y
+              elige la app. La IA solo ve ese resumen y no puede registrar ni cambiar nada.
+            </p>
+          </div>
+        </section>
         <section class="tramo" id="mac">
-          <h2>En tu Mac</h2>
+          <h2>Bolsillos en tu Mac</h2>
           <div class="texto">
             <p><a href="descargas/bolsillos-claude.mcpb" class="boton" download="">Descargar la extensión</a></p>
             <p>
@@ -103,54 +155,6 @@
               necesita Chrome, Edge o Brave. Con Bolsillos Pro, Claude puede crear el reporte del año, registrar tus compras y proponer
               cambios. Las compras claras se registran solas, marcadas «sin confirmar», y las puedes deshacer; las dudosas y los cambios
               esperan tu aprobación en Bolsillos.
-            </p>
-          </div>
-        </section>
-        <section class="tramo" id="iphone">
-          <h2>En tu iPhone o iPad</h2>
-          <div class="texto">
-            <p>Aquí no se instala ninguna extensión. Lo conectas una vez y preguntar también es gratis.</p>
-            <p>Necesitas una cuenta de Claude. Sirve la gratis, pero solo te deja agregar un conector propio: si ya tienes otro, tendrías que quitarlo.</p>
-            <ol class="pasos">
-              <li>En Bolsillos, entra a Configuración &gt; Conectar con IA &gt; Asistentes de IA, toca «Compartir y seguir» y elige Claude. Ahí están estos mismos pasos, para que practiques antes de ir.</li>
-              <li>Toca «Copiar código y abrir Claude». Si vas a usar un computador, toca «Seguir en el computador»: puedes enviarte el enlace y la app te muestra el código. Sigue aquí.</li>
-              <li>Claude se abre con todo escrito y avisa que un enlace llenó el formulario. Si te pide iniciar sesión, entra primero. Revisa que el nombre sea Bolsillos y la dirección, <code>https://ia.bolsillos.app/mcp</code>. En el computador, ábrelo con este botón.
-                <p class="accion"><a class="boton" href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=Bolsillos&amp;connectorUrl=https%3A%2F%2Fia.bolsillos.app%2Fmcp" target="_blank" rel="noopener">Abrir Claude con Bolsillos ya escrito</a></p>
-                <div class="dibujo" aria-hidden="true">
-                  <div><b>Agregar conector personalizado</b></div>
-                  <div class="aviso"><span class="raya" style="--w: 190px"></span><span class="raya" style="--w: 130px"></span></div>
-                  <div class="toca mira">URL del servidor<span class="campo">https://ia.bolsillos.app/mcp</span></div>
-                </div>
-              </li>
-              <li>También avisa que no verificó el conector. Es normal, porque lo agregas tú. Baja y toca «Agregar». Si sale «Continuar» o «Conectar», tócalo también.
-                <div class="dibujo" aria-hidden="true">
-                  <div class="aviso"><span class="raya" style="--w: 210px"></span><span class="raya" style="--w: 170px"></span><span class="raya" style="--w: 100px"></span></div>
-                  <div class="toca redondo"><span class="pildora ancha">Agregar</span></div>
-                </div>
-              </li>
-              <li>Se abre una página de Bolsillos. Pega o escribe ahí el código que te dio la app, no en el chat, y toca «Conectar». Sirve una sola vez y vence en 10 minutos. Si se te pasa, en la app toca «¿Algo no salió bien?» y «Crear otro código».
-                <div class="dibujo" aria-hidden="true">
-                  <div><b>Conectar Bolsillos con Claude</b></div>
-                  <span class="raya" style="--w: 230px"></span>
-                  <span class="raya" style="--w: 160px"></span>
-                  <div class="toca">Código de Bolsillos<span class="campo">ABCD-EFGH-JKMN-PQRS</span></div>
-                  <div class="toca redondo"><span class="pildora ancha">Conectar</span></div>
-                </div>
-              </li>
-              <li>Abre un chat nuevo en Claude y pregúntale: «¿Cómo voy este mes con mi dinero?». Si te pide permiso para usar Bolsillos, acéptalo. Si no ve tus datos, toca + en ese chat, luego Conectores, y enciende Bolsillos.
-                <div class="dibujo" aria-hidden="true">
-                  <span class="raya" style="--w: 210px"></span>
-                  <span class="raya" style="--w: 150px"></span>
-                  <div class="chat">¿Cómo voy este mes con mi dinero?</div>
-                </div>
-              </li>
-            </ol>
-            <p>¿Dice que ya tienes un conector con esta URL? En Claude, entra a Personalizar &gt; Conectores, toca Bolsillos, luego los tres puntos, quítalo y empieza otra vez.</p>
-            <p>
-              Cuando quede conectado, en esa misma pantalla puedes encender «Incluir movimientos» y, con Bolsillos Pro, «Dejar que registre compras y proponga cambios». Las compras claras entran cuando abres Bolsillos y las puedes deshacer; las dudosas y los cambios esperan tu aprobación.</p>
-            <p>
-              ¿Prefieres no conectarlo, o usas otra IA? En Configuración &gt; Conectar con IA &gt; Compartir un resumen, toca Compartir y
-              elige la app. La IA solo ve ese resumen y no puede registrar ni cambiar nada.
             </p>
           </div>
         </section>
