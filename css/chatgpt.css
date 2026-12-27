@@ -1,4 +1,4 @@
-/* Los pasos para conectar ChatGPT, cada uno con un dibujo de lo que hay que tocar. Se carga después de lectura.css. */
+/* Los pasos para conectar Claude y ChatGPT, cada uno con un dibujo de lo que hay que tocar. Se carga después de lectura.css. */
 .texto .pasos {
   gap: 40px;
 }
@@ -130,6 +130,31 @@
   color: #fff;
   font-size: 14px;
   line-height: 1;
+}
+.dibujo .aviso {
+  padding: 14px 14px 14px 46px;
+  border: 1.5px solid #c9d8e6;
+  border-radius: 12px;
+  background: #fff;
+  position: relative;
+}
+.dibujo .aviso::before {
+  content: "!";
+  position: absolute;
+  left: 14px;
+  top: 12px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--noche);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1;
+}
+.dibujo .aviso > * + * {
+  margin-top: 10px;
 }
 .dibujo .derecha {
   display: flex;
