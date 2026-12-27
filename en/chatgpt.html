@@ -35,6 +35,7 @@
     <link rel="preload" href="../letras/bolsillos-texto.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../css/bolsillos.css" />
     <link rel="stylesheet" href="../css/lectura.css" />
+    <link rel="stylesheet" href="../css/chatgpt.css" />
   </head>
   <body class="lectura">
     <a class="salta" href="#contenido">Skip to content</a>
@@ -79,14 +80,62 @@
         <section class="tramo">
           <h2>The steps</h2>
           <div class="texto">
-            <ol>
-              <li>In Bolsillos, go to Settings → Connect with AI → AI assistants, share your summary and choose ChatGPT. Tap “Continue on a computer” if you will use one, or “Copy address and open ChatGPT” to stay on your iPhone or iPad. Your code appears there.</li>
-              <li>Go to <a href="https://chatgpt.com/plugins#no_universal_links" target="_blank" rel="noopener">ChatGPT plugins</a> in your browser, not in the ChatGPT app, and sign in.</li>
-              <li>Tap “Add” or “+” and choose “Add custom MCP server”.</li>
-              <li>Type Bolsillos as the name. Paste this address as the server URL: <code>https://ia.bolsillos.app/mcp</code></li>
-              <li>Leave “OAuth”, accept the notice and create it.</li>
-              <li>When it asks for a code, type the one you see in Bolsillos. It works once and expires in 10 minutes. If it does, tap “Something went wrong?” and “Create another code”.</li>
-              <li>Start a new chat, type @, choose Bolsillos and ask: “How am I doing with my money this month?”.</li>
+            <ol class="pasos">
+              <li>In Bolsillos, go to Settings → Connect with AI → AI assistants, share your summary and choose ChatGPT. If you are connecting from your iPhone or iPad, stay in the app: these same steps and buttons are there. If you are using a computer, tap “Continue on a computer” to see your code and carry on here.</li>
+              <li>Open ChatGPT plugins with this button. Use your browser, not the ChatGPT app. If you see “Log in”, log in to your account; if you don’t see “Add” or “+” at the top right afterward, tap the button again.
+                <p class="accion"><a class="boton" data-copia="https://ia.bolsillos.app/mcp" href="https://chatgpt.com/plugins#no_universal_links" target="_blank" rel="noopener">Copy address and open ChatGPT</a></p>
+                <p class="avisa" role="status" data-dice="Address copied."></p>
+                <div class="dibujo" aria-hidden="true">
+                  <div class="fila"><span class="raya" style="--w: 70px"></span><span class="toca redondo"><span class="pildora">Log in</span></span></div>
+                  <div><b>Plugins</b></div>
+                  <div class="fila"><span class="raya" style="--w: 190px"></span><span class="mas">+</span></div>
+                  <div class="fila"><span class="raya" style="--w: 150px"></span><span class="mas">+</span></div>
+                </div>
+              </li>
+              <li>At the top right, tap “Add” or “+” and choose “Add custom MCP server”.
+                <div class="dibujo" aria-hidden="true">
+                  <div class="fila"><b>Plugins</b><span class="toca redondo"><span class="pildora">Add</span></span></div>
+                  <div class="menu"><span class="raya" style="--w: 130px"></span><span class="raya" style="--w: 190px"></span><div class="toca">Add custom MCP server</div></div>
+                </div>
+              </li>
+              <li>Type Bolsillos under “Name”. Paste this address under “Server URL”: <code>https://ia.bolsillos.app/mcp</code>. Leave the rest as it is.
+                <p class="accion"><button type="button" class="boton" data-copia="https://ia.bolsillos.app/mcp">Copy address</button></p>
+                <p class="avisa" role="status" data-dice="Address copied."></p>
+                <div class="dibujo" aria-hidden="true">
+                  <div><b>Add custom MCP server</b></div>
+                  <div class="toca">Name<span class="campo">Bolsillos</span></div>
+                  <div class="toca"><span class="fila">Connection<span class="lengueta">Server URL</span></span><span class="campo">https://ia.bolsillos.app/mcp</span></div>
+                </div>
+              </li>
+              <li>Scroll down, check “I understand and want to continue” and tap “Create as a plugin”.
+                <div class="dibujo" aria-hidden="true">
+                  <span class="raya" style="--w: 230px"></span>
+                  <span class="raya" style="--w: 170px"></span>
+                  <div class="toca marca">I understand and want to continue</div>
+                  <div class="derecha"><span class="toca redondo"><span class="pildora">Create as a plugin</span></span></div>
+                </div>
+              </li>
+              <li>Tap “Continue to Bolsillos”.
+                <div class="dibujo" aria-hidden="true">
+                  <div class="centro"><b>Bolsillos</b></div>
+                  <div class="centro"><span class="raya" style="--w: 190px"></span></div>
+                  <div class="centro"><span class="toca redondo"><span class="pildora">Continue to Bolsillos</span></span></div>
+                </div>
+              </li>
+              <li>Type the code you see in Bolsillos and tap “Connect”. It works once and expires in 10 minutes. If it does, go to the app and tap “Something went wrong?” and “Create another code”.
+                <div class="dibujo" aria-hidden="true">
+                  <div><b>Connect Bolsillos to ChatGPT</b></div>
+                  <div class="toca">Bolsillos code<span class="campo">ABCD-EFGH-JKMN-PQRS</span></div>
+                  <div class="toca redondo"><span class="pildora ancha">Connect</span></div>
+                </div>
+              </li>
+              <li>Start a new chat, type @, choose Bolsillos and ask: “How am I doing with my money this month?”
+                <div class="dibujo" aria-hidden="true">
+                  <span class="raya" style="--w: 210px"></span>
+                  <span class="raya" style="--w: 150px"></span>
+                  <div class="chat"><strong>@Bolsillos</strong> How am I doing with my money this month?</div>
+                </div>
+              </li>
             </ol>
             <p>ChatGPT may not offer this option in every account. If you don't see it, you can connect <a href="claude.html">Claude</a> or share a summary from Bolsillos.</p>
           </div>
@@ -116,5 +165,6 @@
         </p>
       </div>
     </footer>
+    <script src="../js/copiar.js"></script>
   </body>
 </html>

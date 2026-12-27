@@ -1,0 +1,172 @@
+/* Los pasos para conectar ChatGPT, cada uno con un dibujo de lo que hay que tocar. Se carga después de lectura.css. */
+.texto .pasos {
+  gap: 40px;
+}
+.pasos .accion {
+  margin: 16px 0 0;
+}
+.pasos button.boton {
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+.pasos .avisa {
+  margin: 10px 0 0;
+  font-weight: 700;
+  color: #1b6a45;
+}
+.pasos .avisa:empty {
+  display: none;
+}
+.dibujo {
+  margin-top: 18px;
+  max-width: 400px;
+  padding: 20px;
+  border: 2px solid #c9d8e6;
+  border-radius: 18px;
+  background: var(--hielo);
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: 700;
+}
+.dibujo > * + * {
+  margin-top: 18px;
+}
+.dibujo .fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.dibujo b {
+  font-size: 18px;
+}
+.dibujo .raya {
+  display: block;
+  width: var(--w, 150px);
+  max-width: 100%;
+  height: 10px;
+  border-radius: 5px;
+  background: #bccddd;
+}
+.dibujo .mas {
+  color: #6a7f98;
+  font-size: 20px;
+  line-height: 1;
+}
+.dibujo .pildora {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 22px;
+  background: var(--noche);
+  color: #fff;
+}
+.dibujo .ancha {
+  display: block;
+  text-align: center;
+}
+.dibujo .lengueta {
+  padding: 4px 11px;
+  border-radius: 12px;
+  background: #cfdeeb;
+}
+.dibujo .toca {
+  position: relative;
+  border: 3px solid #c98a12;
+  border-radius: 14px;
+  padding: 8px 10px;
+}
+.dibujo .toca.redondo {
+  border-radius: 30px;
+  padding: 4px;
+}
+.dibujo .toca::after {
+  content: "";
+  position: absolute;
+  right: -10px;
+  bottom: -12px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--hilo)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23281803'%3E%3Cpath d='M9 11.24V7.5a2.5 2.5 0 0 1 5 0v3.74a4.5 4.5 0 1 0-5 0zm9.84 4.63-4.54-2.26a1 1 0 0 0-.54-.11H13v-6a1.5 1.5 0 0 0-3 0v10.74l-3.43-.72a1 1 0 0 0-1.03.4l-.75.76 4.94 4.94c.27.27.65.44 1.06.44h6.79a1.5 1.5 0 0 0 1.46-1.26l.75-5.27a1.5 1.5 0 0 0-.95-1.66z'/%3E%3C/svg%3E")
+    center/17px no-repeat;
+}
+.dibujo .menu {
+  margin: 12px 0 0 auto;
+  width: fit-content;
+  padding: 18px 14px 20px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(13, 31, 61, 0.16);
+}
+.dibujo .menu > * + * {
+  margin-top: 18px;
+}
+.dibujo .campo {
+  display: block;
+  margin-top: 6px;
+  padding: 9px 11px;
+  border: 1.5px solid #6a7f98;
+  border-radius: 8px;
+  background: #fff;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.dibujo .marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.dibujo .marca::before {
+  content: "✓";
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  background: var(--noche);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1;
+}
+.dibujo .derecha {
+  display: flex;
+  justify-content: flex-end;
+}
+.dibujo .centro {
+  display: grid;
+  justify-items: center;
+}
+.dibujo .chat {
+  padding: 14px 18px;
+  border: 1.5px solid #6a7f98;
+  border-radius: 24px;
+  background: #fff;
+  font-weight: 500;
+}
+.dibujo .chat strong {
+  color: #8a5600;
+}
+@media (max-width: 360px) {
+  /* La dirección cabe en un renglón. */
+  .dibujo .campo {
+    font-size: 13px;
+  }
+}
+@media (max-width: 560px) {
+  /* El número queda arriba y el dibujo usa todo el ancho. */
+  .pasos .dibujo,
+  .pasos .accion,
+  .pasos .avisa {
+    margin-left: -62px;
+  }
+  .pasos .accion .boton {
+    width: 100%;
+  }
+  .dibujo {
+    max-width: none;
+    padding: 18px;
+  }
+}
