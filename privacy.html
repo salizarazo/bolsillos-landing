@@ -62,7 +62,7 @@
         <div class="w">
           <div>
             <h1>Política de Privacidad</h1>
-            <p>Última actualización: 26 de diciembre de 2026</p>
+            <p>Última actualización: 27 de diciembre de 2026</p>
           </div>
         </div>
       </section>
@@ -73,9 +73,12 @@
           <div class="texto">
             <p>
               Para usar Bolsillos no te pedimos correo, teléfono ni documento, y el nombre que escribes al empezar no nos llega. Tus datos
-              financieros (cuentas, movimientos, bolsillos, metas, recibos y notas) se guardan en tu dispositivo, y Bolsillos no los envía a
-              sus servidores. Solo salen si tú los compartes o los respaldas, por ejemplo, al guardar un respaldo en tu iCloud, exportar un
-              archivo o usar «Conectar con IA» (ver <a href="#ia">Conectar con IA</a>).
+              financieros (cuentas, movimientos, bolsillos, metas, recibos y notas) se guardan en tu dispositivo. Solo salen si tú los compartes o los respaldas, por ejemplo, al guardar un respaldo en tu iCloud,
+              exportar un archivo o usar «Conectar con IA».
+            </p>
+            <p>
+              En un solo caso guardamos una parte en un servidor de Bolsillos: cuando compartes tu resumen para conectar un asistente (Claude o ChatGPT) en tu iPhone o iPad. Ahí queda cifrado, y se borra cuando dejas de compartirlo. El detalle está en
+              <a href="#ia">Conectar con IA</a>.
             </p>
             <p>
               Hay dos casos que dependen de Apple y no de Bolsillos. Si tu iPhone o iPad hace su propio respaldo en iCloud, ese respaldo
@@ -108,15 +111,14 @@
               Tus datos se guardan localmente en tu dispositivo. En iOS, están protegidos con iOS Data Protection (encriptación AES-256
               amarrada al passcode del dispositivo, gestionada por el sistema operativo). En Android, usamos encriptación a nivel de base de
               datos provista por SQLite3 Multiple Ciphers (sqlite3mc) con AES-256. En Mac, quedan en la carpeta privada de la app; para
-              cifrarlos en el disco, activa FileVault en Configuración del Sistema. En todos los casos, ni siquiera nosotros podemos acceder
-              a tu información financiera.
+              cifrarlos en el disco, activa FileVault en Configuración del Sistema. En todos los casos, no podemos entrar a lo que hay en tu dispositivo.
             </p>
           </div>
         </section>
         <section class="tramo">
           <h2>3. Servicios de terceros</h2>
           <div class="texto">
-            <p>Bolsillos usa estos servicios externos, con propósitos limitados y sin transmitirles tus datos financieros:</p>
+            <p>Bolsillos usa estos servicios externos, con propósitos limitados. Solo Cloudflare guarda datos financieros tuyos, cifrados, y únicamente si compartes tu resumen para conectar a Claude o ChatGPT en tu iPhone o iPad:</p>
             <ul>
               <li>
                 <strong>RevenueCat</strong> — Revisa qué plan tienes y registra tus compras de Bolsillos; el cobro lo hace Apple. Se conecta
@@ -126,11 +128,16 @@
                 financieros.
               </li>
               <li>
-                <strong>Supabase</strong> — Ahí están los servidores de Bolsillos. Lleva los cupos de las ofertas Fundador y Pionero, el
+                <strong>Supabase</strong> — Es uno de los servidores de Bolsillos. Lleva los cupos de las ofertas Fundador y Pionero, el
                 programa de referidos y los eventos anónimos de uso (ver sección 4). Si compras una de esas ofertas o usas los referidos,
                 guarda el plan, la fecha de la compra y la de cancelación o reembolso, los códigos y los meses de regalo, con el
                 identificador anónimo de RevenueCat. Como en cualquier conexión a internet, recibe tu dirección IP, que puede quedar un
                 tiempo en sus registros. No recibe tus movimientos, montos, comercios ni nombres de bolsillos.
+              </li>
+              <li>
+                <strong>Cloudflare</strong> — Ahí está el servidor que conecta a Claude y ChatGPT con Bolsillos en iPhone y iPad. Solo se usa si
+                enciendes esa conexión: guarda cifrados tu resumen y lo que le pidas registrar a tu asistente y, como en cualquier conexión a internet, recibe tu dirección IP (ver
+                <a href="#ia">Conectar con IA</a>).
               </li>
               <li>
                 <strong>Frankfurter</strong> — Da las tasas de cambio cuando tienes cuentas en otras monedas. Recibe únicamente los códigos
@@ -142,7 +149,7 @@
                 dispositivo, pero Google puede recibir datos técnicos de uso y rendimiento (ver sección 6).
               </li>
             </ul>
-            <p>Puedes consultar las políticas de privacidad de RevenueCat, Supabase, Frankfurter y Google en sus respectivos sitios.</p>
+            <p>Puedes consultar las políticas de privacidad de RevenueCat, Supabase, Cloudflare, Frankfurter y Google en sus respectivos sitios.</p>
           </div>
         </section>
         <section class="tramo">
@@ -237,21 +244,47 @@
             </p>
             <ul>
               <li>
-                <strong>En iPhone y iPad</strong>, Bolsillos prepara un resumen de tus bolsillos, metas y totales, y tú lo compartes con la
-                app que elijas. Tus movimientos, con fecha, comercio y cuenta, solo van si enciendes esa opción.
+                <strong>Compartir un resumen, en iPhone y iPad.</strong> Bolsillos prepara un archivo con tus bolsillos, metas y totales, y tú
+                lo envías a la app que elijas. No pasa por nuestros servidores. Tus movimientos, con fecha, tipo, comercio, cuenta (y la de destino si es una transferencia), bolsillo y monto, solo van si enciendes esa opción.
               </li>
               <li>
-                <strong>En Mac</strong>, la conexión viene apagada. Si la enciendes e instalas la extensión o el complemento, la app que conectes (Claude o Antigravity, de Google) puede leer un
+                <strong>Conectar a Claude o ChatGPT, en iPhone y iPad.</strong> Viene apagado. Si tocas «Compartir y seguir», un resumen se guarda en un
+                servidor de Bolsillos, para que el asistente que conectes lo consulte aunque la app esté cerrada. Más abajo está el detalle.
+              </li>
+              <li>
+                <strong>En Mac</strong>, la conexión viene apagada y no usa ese servidor. Si la enciendes e instalas la extensión o el complemento, la app que conectes (Claude o Antigravity, de Google) puede leer un
                 resumen: tus bolsillos y metas, los totales de cada mes, los indicadores de Reportes y los nombres de tus cuentas. Tus
-                movimientos (fecha, comercio, cuenta, monto y estado) y tu patrimonio son permisos aparte, también apagados. Lo mismo
+                movimientos (fecha, tipo, comercio, cuentas, bolsillo, monto, estado, un número interno y si tienen nota) y tu patrimonio son permisos aparte, también apagados. Lo mismo
                 registrar compras y proponer cambios: si lo permites, esa IA también ve las compras que tienes por revisar y los cambios que
                 propuso. Mientras esté encendida, la extensión puede leer el último resumen aunque Bolsillos esté cerrada o bloqueada.
               </li>
             </ul>
             <p>
-              Lo que compartas o la IA consulte llega a su proveedor (por ejemplo, Anthropic, la empresa de Claude) y queda bajo la política
-              de privacidad de ese proveedor. Bolsillos no recibe tus conversaciones ni una copia de esos datos. Al apagar la conexión en
-              Mac se borra el resumen, pero no lo que ya quedó en tus chats ni los reportes en PDF guardados en Descargas: eso lo borras tú.
+              Lo que compartas o la IA consulte llega a su proveedor (Anthropic si usas Claude, OpenAI si usas ChatGPT, Google si usas Antigravity) y queda bajo la política
+              de privacidad de ese proveedor. Según la configuración de tu cuenta allá, puede usar tus chats para mejorar sus modelos. Bolsillos no recibe tus conversaciones. Al apagar la conexión en Mac se borra el resumen, pero no lo que ya quedó en tus chats ni los reportes en PDF guardados en Descargas: eso lo borras tú.
+            </p>
+            <h3 id="claude-iphone">Qué guarda el servidor si compartes tu resumen con Claude o ChatGPT en iPhone o iPad</h3>
+            <ul>
+              <li>
+                <strong>Tu resumen:</strong> lo que tienes listo para asignar, tu gasto libre por día, lo disponible, lo asignado y lo gastado en cada bolsillo, los totales y el gasto por bolsillo de todos los meses que tengas en Bolsillos, tus metas, los indicadores de Reportes, los nombres de tus cuentas y si tienes Pro. Los movimientos de este mes y el anterior solo van si enciendes «Incluir movimientos»: cada uno lleva fecha, tipo, comercio, cuenta (y la de destino si es una transferencia), bolsillo, monto, estado, un número interno y si tiene una nota, pero no el texto de la nota.
+              </li>
+              <li>
+                <strong>Lo que le pidas registrar a tu asistente,</strong> si tienes Pro y lo permites: las compras y los cambios esperan ahí,
+                cifrados, hasta que la app los recoge, máximo 30 días. Tu resumen también lleva las compras que registró o que tienes por revisar, y los cambios que propuso y cómo quedaron.
+              </li>
+              <li>
+                <strong>Un identificador al azar,</strong> que la app crea al compartir el resumen, y los permisos de la conexión con cada asistente. No te pedimos nombre, correo ni cuenta, y
+                no lo unimos con tus otros datos. Para frenar abusos guardamos también un código sacado de tu dirección IP, que se borra a
+                más tardar al día siguiente.
+              </li>
+            </ul>
+            <p>
+              El resumen, las compras y los cambios se guardan cifrados. Para responderle a tu asistente, el servidor los abre: en ese momento sí puede leerlos. No guardamos un registro de lo que consulta, no usamos estos datos para nada más y
+              no los vendemos.
+            </p>
+            <p>
+              El resumen, las compras, los cambios, el identificador y los permisos se borran del servidor cuando apagas «Compartir mi resumen» en Configuración → Conectar con IA → Asistentes de IA (si no hay ningún asistente conectado, el botón dice «Dejar de compartir») o cuando usas «Borrar todos mis datos». Hazlo con internet; si no tienes, la app termina de borrarlo la próxima vez que la abras conectada. «Desconectar» le quita el acceso a ese asistente, pero no borra el resumen ni las compras y los cambios que haya dejado esperando. Si no abres Bolsillos con internet durante 30 días, el resumen se borra solo. Las compras y los cambios que un asistente haya dejado esperando se borran 30 días después de enviados. El identificador y los permisos, que no llevan cifras tuyas, pueden durar hasta 6 meses. Cloudflare puede conservar una copia de recuperación, también cifrada,
+              hasta 7 días más. Lo que ya hablaste con un asistente sigue en tus chats y lo borras allá.
             </p>
             <h3 id="siri">Siri y Spotlight</h3>
             <p>
@@ -267,7 +300,7 @@
         <section class="tramo" id="data-deletion">
           <h2>7. Cómo borrar tus datos</h2>
           <div class="texto">
-            <p>Como tus datos viven en tu dispositivo, puedes borrarlos en cualquier momento de dos formas:</p>
+            <p>Puedes borrar tus datos en cualquier momento de dos formas:</p>
             <ol>
               <li>
                 <strong>Desde la app:</strong> Configuración → Privacidad y datos → “Borrar todos mis datos”. Esta opción pide confirmación
@@ -281,8 +314,7 @@
               <li>
                 <strong>Desinstalando la app:</strong> al eliminar Bolsillos de tu iPhone o iPad se borran tus datos de ese dispositivo,
                 aunque en el llavero del sistema pueden quedar claves de la app, como la de tu PIN. En Mac, mover la app a la papelera no
-                borra sus datos. En los dos casos, usa antes la opción de arriba. En nuestros servidores no hay datos financieros tuyos. Sí
-                quedan, con códigos anónimos, los registros de compras Fundador o Pionero y de referidos, y los eventos de uso hasta por un
+                borra sus datos. En los dos casos, usa antes la opción de arriba. Si compartiste tu resumen para conectar a Claude o ChatGPT en tu iPhone o iPad, apaga «Compartir mi resumen» o toca «Dejar de compartir» antes de desinstalar, para borrarlo del servidor. Si no lo haces, el resumen se borra solo a los 30 días; las compras y los cambios que un asistente haya dejado esperando, 30 días después de enviados, y el identificador y los permisos, en máximo 6 meses. En nuestros servidores quedan, con códigos anónimos, los registros de compras Fundador o Pionero y de referidos, y los eventos de uso hasta por un
                 año. Lo que hayas compartido con otra app, como una IA, lo borras en esa app.
               </li>
             </ol>
@@ -315,11 +347,42 @@
         <section class="tramo">
           <h2>9. Cambios a esta política</h2>
           <div class="texto">
-            <p>Si realizamos cambios significativos, actualizaremos la fecha de “última actualización” en esta página.</p>
+            <p>Si realizamos cambios significativos, publicaremos aquí la nueva versión antes de empezar a aplicarla y actualizaremos la fecha de “última actualización”.</p>
+          </div>
+        </section>
+        <section class="tramo" id="derechos">
+          <h2>10. Quién responde por tus datos y qué derechos tienes</h2>
+          <div class="texto">
+            <p>
+              El responsable del tratamiento de tus datos es Sergio Andrés Lizarazo Forero, desarrollador independiente de Bolsillos, con
+              domicilio en Acacías, Meta, Colombia. Yo mismo atiendo tus consultas y reclamos en
+              <a href="mailto:soporte@bolsillos.app">soporte@bolsillos.app</a>. Teléfono: <a href="tel:+573224733206">+57 322 473 3206</a>.
+            </p>
+            <p>Según la Ley 1581 de 2012 de Colombia, puedes hacer esto gratis:</p>
+            <ul>
+              <li>Conocer, actualizar y corregir tus datos.</li>
+              <li>Pedir prueba de la autorización que diste para usarlos.</li>
+              <li>Preguntar qué uso les hemos dado.</li>
+              <li>Pedir que los borremos o retirar tu autorización, salvo que una ley o un contrato obligue a conservarlos.</li>
+              <li>Presentar una queja ante la Superintendencia de Industria y Comercio, después de hacernos la consulta o el reclamo.</li>
+            </ul>
+            <p>
+              Lo que está solo en tu dispositivo lo ves, lo corriges y lo borras tú en la app. Para lo demás, escríbenos y cuéntanos qué
+              necesitas, con «Tu código anónimo» si se trata de datos de la app (en la sección 7 está cómo encontrarlo) o desde el correo
+              que dejaste en la lista de espera. Si tu mensaje está incompleto, te pedimos lo que falte en los 5 días siguientes.
+            </p>
+            <p>
+              Respondemos las consultas en máximo 10 días hábiles y los reclamos, como corregir o borrar datos, en máximo 15. Si necesitamos
+              más tiempo, te contamos por qué y cuándo respondemos: máximo 5 días hábiles más para una consulta y 8 para un reclamo.
+            </p>
+            <p>
+              Los servicios de la sección 3 pueden guardar o procesar datos fuera de Colombia. Conservamos cada dato por el tiempo que indica esta política. El correo de la lista de espera y los datos de RevenueCat, hasta que nos pidas borrarlos. Los registros de compras y de referidos, mientras hagan falta para reconocer tu plan o cumplir la ley. Esta
+              versión rige desde la fecha que aparece arriba.
+            </p>
           </div>
         </section>
         <section class="tramo">
-          <h2>10. Contacto</h2>
+          <h2>11. Contacto</h2>
           <div class="texto">
             <p>Si tienes preguntas sobre esta política, escríbenos a <a href="mailto:soporte@bolsillos.app">soporte@bolsillos.app</a>.</p>
           </div>

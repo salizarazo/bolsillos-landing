@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1d4170" />
+    <link rel="icon" type="image/png" sizes="96x96" href="images/icono-96.png" />
+    <link rel="apple-touch-icon" href="images/icono-180.png" />
+    <title>Conecta Bolsillos con ChatGPT — Bolsillos</title>
+    <meta
+      name="description"
+      content="Conecta Bolsillos con ChatGPT desde tu iPhone o iPad y pregúntale por tu dinero."
+    />
+
+    <link rel="canonical" href="https://www.bolsillos.app/chatgpt.html" />
+    <link rel="alternate" hreflang="es" href="https://www.bolsillos.app/chatgpt.html" />
+    <link rel="alternate" hreflang="en" href="https://www.bolsillos.app/en/chatgpt.html" />
+    <link rel="alternate" hreflang="x-default" href="https://www.bolsillos.app/chatgpt.html" />
+
+    <!-- Lo que sale al compartir el enlace -->
+    <meta property="og:title" content="Conecta Bolsillos con ChatGPT — Bolsillos" />
+    <meta
+      property="og:description"
+      content="Conecta Bolsillos con ChatGPT desde tu iPhone o iPad y pregúntale por tu dinero."
+    />
+    <meta property="og:url" content="https://www.bolsillos.app/chatgpt.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://www.bolsillos.app/images/compartir-es.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Letras y estilos -->
+    <link rel="preload" href="letras/fredoka-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="letras/bolsillos-texto.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/bolsillos.css" />
+    <link rel="stylesheet" href="css/lectura.css" />
+    <link rel="stylesheet" href="css/chatgpt.css" />
+  </head>
+  <body class="lectura">
+    <a class="salta" href="#contenido">Saltar al contenido</a>
+    <i id="lupa" aria-hidden="true">0</i>
+    <script src="js/comun.js"></script>
+
+    <header class="tela oscuro">
+      <div class="w">
+        <a class="parche" href="./" aria-label="Bolsillos.app, inicio">Bolsillos.app</a>
+        <i class="pasador"></i>
+        <nav aria-label="Secciones">
+          <a href="./#caracteristicas">La app</a><a href="ia.html">IA</a><a href="./#precios">Precios</a><a href="./#faq">Preguntas</a>
+        </nav>
+        <i class="pasador"></i>
+        <div class="idioma" role="group" aria-label="Idioma">
+          <a href="chatgpt.html" hreflang="es" lang="es" aria-label="Español" aria-current="true">ES</a
+          ><a href="en/chatgpt.html" hreflang="en" lang="en" aria-label="English">EN</a>
+        </div>
+        <a class="bajar" href="https://apps.apple.com/app/id6760193935" target="_blank" rel="noopener">Descargar</a>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <section class="portada tela oscuro flecos">
+        <div class="w">
+          <div>
+            <h1>Conecta Bolsillos con ChatGPT</h1>
+            <p>ChatGPT es un asistente de inteligencia artificial de la empresa OpenAI. Con Bolsillos 2.0 le puedes preguntar por tu dinero y te responde con tus cifras.</p>
+            <p class="llega">Llega con la versión 2.0</p>
+          </div>
+          <img
+            class="insignia menor"
+            src="images/jean/es-parche.webp"
+            alt="Parche bordado de Bolo disfrazado de robot, con cajas de cartón y papel aluminio. Dice: Bolo no es un robot"
+            width="620"
+            height="620"
+          />
+        </div>
+      </section>
+
+      <div class="tramos w">
+        <section class="tramo">
+          <h2>Los pasos</h2>
+          <div class="texto">
+            <ol class="pasos">
+              <li>En Bolsillos, entra a Configuración → Conectar con IA → Asistentes de IA, comparte tu resumen y elige ChatGPT. Si vas a conectar desde el iPhone o iPad, quédate en la app: ahí están estos mismos pasos y botones. Si usas un computador, toca «Seguir en el computador» para ver tu código y sigue aquí.</li>
+              <li>Abre los complementos de ChatGPT con este botón. Se usa en el navegador, no en la app de ChatGPT. Si sale «Iniciar sesión», entra con tu cuenta; si después no ves «Agregar», toca el botón otra vez.
+                <p class="accion"><a class="boton" data-copia="https://ia.bolsillos.app/mcp" href="https://chatgpt.com/plugins#no_universal_links" target="_blank" rel="noopener">Copiar dirección y abrir ChatGPT</a></p>
+                <p class="avisa" role="status" data-dice="Dirección copiada."></p>
+                <div class="dibujo" aria-hidden="true">
+                  <div class="fila"><span class="raya" style="--w: 70px"></span><span class="toca redondo"><span class="pildora">Iniciar sesión</span></span></div>
+                  <div><b>Complementos</b></div>
+                  <div class="fila"><span class="raya" style="--w: 190px"></span><span class="mas">+</span></div>
+                  <div class="fila"><span class="raya" style="--w: 150px"></span><span class="mas">+</span></div>
+                </div>
+              </li>
+              <li>Arriba a la derecha, toca «Agregar» y elige «Agregar servidor MCP personalizado».
+                <div class="dibujo" aria-hidden="true">
+                  <div class="fila"><b>Complementos</b><span class="toca redondo"><span class="pildora">Agregar</span></span></div>
+                  <div class="menu"><span class="raya" style="--w: 130px"></span><span class="raya" style="--w: 190px"></span><div class="toca">Agregar servidor MCP personalizado</div></div>
+                </div>
+              </li>
+              <li>En «Nombre» escribe Bolsillos. En «URL del servidor» pega esta dirección: <code>https://ia.bolsillos.app/mcp</code>. Lo demás déjalo como está.
+                <p class="accion"><button type="button" class="boton" data-copia="https://ia.bolsillos.app/mcp">Copiar dirección</button></p>
+                <p class="avisa" role="status" data-dice="Dirección copiada."></p>
+                <div class="dibujo" aria-hidden="true">
+                  <div><b>Agregar servidor MCP personalizado</b></div>
+                  <div class="toca">Nombre<span class="campo">Bolsillos</span></div>
+                  <div class="toca"><span class="fila">Conexión<span class="lengueta">URL del servidor</span></span><span class="campo">https://ia.bolsillos.app/mcp</span></div>
+                </div>
+              </li>
+              <li>Baja, marca «Entiendo y quiero continuar» y toca «Crear como complemento».
+                <div class="dibujo" aria-hidden="true">
+                  <span class="raya" style="--w: 230px"></span>
+                  <span class="raya" style="--w: 170px"></span>
+                  <div class="toca marca">Entiendo y quiero continuar</div>
+                  <div class="derecha"><span class="toca redondo"><span class="pildora">Crear como complemento</span></span></div>
+                </div>
+              </li>
+              <li>Toca «Continuar a Bolsillos».
+                <div class="dibujo" aria-hidden="true">
+                  <div class="centro"><b>Bolsillos</b></div>
+                  <div class="centro"><span class="raya" style="--w: 190px"></span></div>
+                  <div class="centro"><span class="toca redondo"><span class="pildora">Continuar a Bolsillos</span></span></div>
+                </div>
+              </li>
+              <li>Escribe el código que ves en Bolsillos y toca «Conectar». Sirve una sola vez y vence en 10 minutos. Si se te pasa, en la app toca «¿Algo no salió bien?» y «Crear otro código».
+                <div class="dibujo" aria-hidden="true">
+                  <div><b>Conectar Bolsillos con ChatGPT</b></div>
+                  <div class="toca">Código de Bolsillos<span class="campo">ABCD-EFGH-JKMN-PQRS</span></div>
+                  <div class="toca redondo"><span class="pildora ancha">Conectar</span></div>
+                </div>
+              </li>
+              <li>Empieza un chat nuevo, escribe @, elige Bolsillos y pregunta: «¿Cómo voy este mes con mi dinero?».
+                <div class="dibujo" aria-hidden="true">
+                  <span class="raya" style="--w: 210px"></span>
+                  <span class="raya" style="--w: 150px"></span>
+                  <div class="chat"><strong>@Bolsillos</strong> ¿Cómo voy este mes con mi dinero?</div>
+                </div>
+              </li>
+            </ol>
+            <p>Puede que ChatGPT no ofrezca esta opción en todas las cuentas. Si no la ves, puedes conectar a <a href="claude.html">Claude</a> o compartir un resumen desde Bolsillos.</p>
+          </div>
+        </section>
+        <section class="tramo">
+          <h2>Tu privacidad</h2>
+          <div class="texto">
+            <p>Es opcional y necesitas una cuenta de ChatGPT. Lo que preguntes y lo que ChatGPT consulte llega a OpenAI. En la <a href="privacy.html#ia">política de privacidad</a> está qué se comparte y cómo se borra.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="tela oscuro">
+      <div class="pespunte"></div>
+      <div class="w">
+        <nav aria-label="Más páginas">
+          <a class="corto" href="./#caracteristicas">La app</a><a class="corto" href="./#precios">Precios</a
+          ><a class="corto" href="./#faq">Preguntas</a><a href="ia.html">Bolsillos y la IA</a><a href="claude.html">Conectar con Claude</a
+          ><a href="./#android">Android</a><a href="about.html">Sobre Bolsillos</a><a href="support.html">Soporte</a
+          ><a href="privacy.html">Privacidad</a><a href="terms.html">Términos</a
+          ><a href="https://instagram.com/bolsillos.app" target="_blank" rel="noopener">@bolsillos.app</a
+          ><a href="mailto:soporte@bolsillos.app">soporte@bolsillos.app</a>
+        </nav>
+        <p class="legal">
+          © 2026 Bolsillos. Hecho en Colombia. Apple, el logo de Apple, iPhone, iPad y Mac son marcas de Apple Inc. App Store es una marca
+          de servicio de Apple Inc.
+        </p>
+      </div>
+    </footer>
+    <script src="js/copiar.js"></script>
+  </body>
+</html>
