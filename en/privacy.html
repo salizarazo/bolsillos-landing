@@ -79,6 +79,11 @@
               app's data. And when you log by voice, the audio may go through Apple's servers (see section 6).
             </p>
             <p>
+              On iPhone and iPad, if you add a reminder to your calendar, the app passes along the date and the transaction's name, usually
+              the payee, without the amount. You confirm before saving it. If your calendar syncs with iCloud, Google or another service,
+              the event goes there too. It stays in your calendar even if you delete your data in Bolsillos.
+            </p>
+            <p>
               We do send anonymous app usage events to our servers for the sole purpose of understanding which features work, which don't,
               and where users abandon flows. Those events carry no amounts or names: section 4 has the full detail and how to turn them off.
               We also keep a record of Founder and Pioneer purchases and of referrals, under an anonymous identifier (see section 3).
@@ -161,7 +166,8 @@
               “onboarding_completed”, “first_envelope_created”, “paywall_viewed”, “voice_input_used”). Beyond that, an event can only carry
               numbers, a yes or no, or options from a list: for example, which welcome step you are on, or which of the three money patterns
               you picked there. We NEVER send amounts, payee names, custom categories, notes or receipt text. Some events do say what
-              happened, for example, that you added your first loan or that Ready to Assign went into the red, but without figures or names.
+              happened, for example, that you added your first loan or that Ready to Assign reached zero or went into the red, but without any other
+              amounts, and never with names.
               As with any internet connection, the server receives your IP address, but we do not store it with the events.
             </p>
             <p>
