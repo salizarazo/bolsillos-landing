@@ -1,4 +1,20 @@
 /* Los pasos para conectar Claude y ChatGPT, cada uno con un dibujo de lo que hay que tocar. Se carga después de lectura.css. */
+.portada .elige {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+.elige a {
+  padding: 11px 20px;
+  border: 2px solid var(--hilo);
+  border-radius: 14px;
+  color: #fff;
+  text-decoration: none;
+}
+.elige a:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
 .texto .pasos {
   gap: 40px;
 }
@@ -115,6 +131,9 @@
   background: #fff;
   font-weight: 500;
   overflow-wrap: anywhere;
+}
+.dibujo .otro {
+  margin-bottom: 14px;
 }
 .dibujo .marca {
   display: flex;

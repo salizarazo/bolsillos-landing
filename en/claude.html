@@ -68,6 +68,7 @@
               money and it answers with your own numbers.
             </p>
             <p class="llega">Coming in version 2.0</p>
+            <p class="elige">Where do you have Bolsillos? <a href="#iphone">iPhone or iPad</a> <a href="#mac">Mac</a></p>
           </div>
           <img
             class="insignia menor"
@@ -80,8 +81,59 @@
       </section>
 
       <div class="tramos w">
+        <section class="tramo" id="iphone">
+          <h2>Bolsillos on your iPhone or iPad</h2>
+          <div class="texto">
+            <p>You connect it once, from that device or from any computer. There is nothing to install, and asking is free.</p>
+            <p>You need a Claude account. A free one works, but it has room for only one custom connector: if you already have another, you would need to remove it.</p>
+            <ol class="pasos">
+              <li><strong>Can you already see your code in Bolsillos? Go to step 2.</strong> If not, open Settings &gt; Connect with AI &gt; AI assistants, tap “Share and continue”, if shown, and choose Claude. Using a computer? On your iPhone or iPad, tap “Continue on a computer”: send yourself the link or close that menu, and you’ll see your code.</li>
+              <li>Open Claude. On your iPhone or iPad, tap “Copy code and open Claude” in the app or, if you can already see your code, “Open Claude again”, further down. If you don’t see it, or on a computer, use this button. If it asks you to log in, do that and open it again.
+                <p class="accion"><a class="boton" href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=Bolsillos&amp;connectorUrl=https%3A%2F%2Fia.bolsillos.app%2Fmcp" target="_blank" rel="noopener">Open Claude with Bolsillos filled in</a></p>
+              </li>
+              <li>Claude says a link filled this in. It was Bolsillos: check that it says Bolsillos and <code>https://ia.bolsillos.app/mcp</code>.
+                <div class="dibujo" aria-hidden="true">
+                  <div><b>Add custom connector</b></div>
+                  <div class="aviso"><span class="raya" style="--w: 190px"></span><span class="raya" style="--w: 130px"></span></div>
+                  <div class="toca mira">Name<span class="campo otro">Bolsillos</span>Server URL<span class="campo">https://ia.bolsillos.app/mcp</span></div>
+                </div>
+              </li>
+              <li>It says it isn’t verified. That’s normal: you’re the one adding it. Scroll down and tap “Add” and, if shown, “Continue” or “Connect”.
+                <div class="dibujo" aria-hidden="true">
+                  <div class="aviso"><span class="raya" style="--w: 210px"></span><span class="raya" style="--w: 170px"></span><span class="raya" style="--w: 100px"></span></div>
+                  <div class="toca redondo"><span class="pildora ancha">Add</span></div>
+                </div>
+              </li>
+              <li>A Bolsillos page opens. Scroll down, type or paste the code there, not in the chat, and tap “Connect”. It works once and expires in 10 minutes. If it does, in the app tap “Something went wrong?” and “Create another code”; if you don’t see it, repeat step 1.
+                <div class="dibujo" aria-hidden="true">
+                  <div><b>Connect Bolsillos to Claude</b></div>
+                  <span class="raya" style="--w: 230px"></span>
+                  <span class="raya" style="--w: 160px"></span>
+                  <div class="toca">Bolsillos code<span class="campo">ABCD-EFGH-JKMN-PQRS</span></div>
+                  <div class="toca redondo"><span class="pildora ancha">Connect</span></div>
+                </div>
+              </li>
+              <li>Done! In a new chat, ask: “How am I doing with my money this month?”. If it asks for permission to use Bolsillos, allow it. If it can’t see your data, tap + in that chat, then Connectors, and turn on Bolsillos.
+                <div class="dibujo" aria-hidden="true">
+                  <span class="raya" style="--w: 210px"></span>
+                  <span class="raya" style="--w: 150px"></span>
+                  <div class="chat">How am I doing with my money this month?</div>
+                </div>
+              </li>
+            </ol>
+            <h3>Already had Bolsillos in Claude?</h3>
+            <p>If Claude says you already have a connector with this URL, don’t create another. Open Customize &gt; Connectors &gt; Bolsillos and tap reconnect. When it asks for the code, get it from the app: tap “Connect again”, if shown, then “Continue on a computer”, and close the menu that opens. If that doesn’t work, tap Bolsillos in that same list, then the three dots, remove it and continue from step 2.</p>
+            <h3>Once it’s connected</h3>
+            <p>
+              In Bolsillos, under “AI assistants”, you can turn on “Include transactions” and, with Bolsillos Pro, “Let it record purchases and propose changes”. Clear purchases come in when you open Bolsillos and you can undo them; doubtful ones and changes wait for your approval.</p>
+            <p>
+              Rather not connect it, or using another AI? In Settings &gt; Connect with AI &gt; Share a summary, tap Share and choose the app.
+              The AI only sees that summary and can't record or change anything.
+            </p>
+          </div>
+        </section>
         <section class="tramo" id="mac">
-          <h2>On your Mac</h2>
+          <h2>Bolsillos on your Mac</h2>
           <div class="texto">
             <p><a href="../descargas/bolsillos-claude.mcpb" class="boton" download="">Download the extension</a></p>
             <p>
@@ -103,54 +155,6 @@
               and your Mac needs Chrome, Edge or Brave to make the PDF. With Bolsillos Pro, Claude can create the yearly report, record your
               purchases and suggest changes. Clear purchases are recorded automatically, marked as unconfirmed, and you can undo them;
               doubtful ones and changes wait for your approval in Bolsillos.
-            </p>
-          </div>
-        </section>
-        <section class="tramo" id="iphone">
-          <h2>On your iPhone or iPad</h2>
-          <div class="texto">
-            <p>There is no extension to install here. You connect it once, and asking is also free.</p>
-            <p>You need a Claude account. A free one works, but it has room for only one custom connector: if you already have another, you would need to remove it.</p>
-            <ol class="pasos">
-              <li>In Bolsillos, go to Settings &gt; Connect with AI &gt; AI assistants, tap “Share and continue” and choose Claude. These same steps are there, so you can practice before you go.</li>
-              <li>Tap “Copy code and open Claude”. If you are using a computer, tap “Continue on a computer”: you can send yourself the link, and the app shows you the code. Follow along here.</li>
-              <li>Claude opens with everything filled in and says that a link filled in the form. If it asks you to log in, do that first. Check that the name is Bolsillos and the address is <code>https://ia.bolsillos.app/mcp</code>. On a computer, open it with this button.
-                <p class="accion"><a class="boton" href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=Bolsillos&amp;connectorUrl=https%3A%2F%2Fia.bolsillos.app%2Fmcp" target="_blank" rel="noopener">Open Claude with Bolsillos filled in</a></p>
-                <div class="dibujo" aria-hidden="true">
-                  <div><b>Add custom connector</b></div>
-                  <div class="aviso"><span class="raya" style="--w: 190px"></span><span class="raya" style="--w: 130px"></span></div>
-                  <div class="toca mira">Server URL<span class="campo">https://ia.bolsillos.app/mcp</span></div>
-                </div>
-              </li>
-              <li>It also says it hasn’t verified the connector. That’s normal, because you add it yourself. Scroll down and tap “Add”. If you see “Continue” or “Connect”, tap that too.
-                <div class="dibujo" aria-hidden="true">
-                  <div class="aviso"><span class="raya" style="--w: 210px"></span><span class="raya" style="--w: 170px"></span><span class="raya" style="--w: 100px"></span></div>
-                  <div class="toca redondo"><span class="pildora ancha">Add</span></div>
-                </div>
-              </li>
-              <li>A Bolsillos page opens. Paste or type the code the app gave you there, not in the chat, and tap “Connect”. It works once and expires in 10 minutes. If you run out of time, in the app tap “Something went wrong?” and “Create another code”.
-                <div class="dibujo" aria-hidden="true">
-                  <div><b>Connect Bolsillos to Claude</b></div>
-                  <span class="raya" style="--w: 230px"></span>
-                  <span class="raya" style="--w: 160px"></span>
-                  <div class="toca">Bolsillos code<span class="campo">ABCD-EFGH-JKMN-PQRS</span></div>
-                  <div class="toca redondo"><span class="pildora ancha">Connect</span></div>
-                </div>
-              </li>
-              <li>Open a new chat in Claude and ask: “How am I doing with my money this month?”. If it asks for permission to use Bolsillos, allow it. If it can’t see your data, tap + in that chat, then Connectors, and turn on Bolsillos.
-                <div class="dibujo" aria-hidden="true">
-                  <span class="raya" style="--w: 210px"></span>
-                  <span class="raya" style="--w: 150px"></span>
-                  <div class="chat">How am I doing with my money this month?</div>
-                </div>
-              </li>
-            </ol>
-            <p>Does it say you already have a connector with this URL? In Claude, go to Customize &gt; Connectors, tap Bolsillos, then the three dots, remove it and start again.</p>
-            <p>
-              Once it's connected, on that same screen you can turn on “Include transactions” and, with Bolsillos Pro, “Let it record purchases and propose changes”. Clear purchases come in when you open Bolsillos and you can undo them; doubtful ones and changes wait for your approval.</p>
-            <p>
-              Rather not connect it, or using another AI? In Settings &gt; Connect with AI &gt; Share a summary, tap Share and choose the app.
-              The AI only sees that summary and can't record or change anything.
             </p>
           </div>
         </section>
