@@ -67,10 +67,6 @@
   background: var(--crudo);
   color: #fff;
 }
-/* Al llegar por un enlace, el navegador enfoca el panel: sin recuadro. Con el teclado sí sale. */
-.panel:target:focus-visible {
-  outline: 0;
-}
 .panel:not([hidden]) ~ .panel {
   margin-top: 60px;
 }

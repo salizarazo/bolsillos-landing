@@ -129,21 +129,16 @@
           <div class="aparato cosida pide">
             <h3>Let your AI guide you</h3>
             <p>Copy this text and paste it into Claude or ChatGPT. Your AI reads this guide, tells you what’s missing and stays with you until you’ve tested it.</p>
-            <pre id="pedido" tabindex="0" role="region" aria-label="Text for your AI">Help me connect Bolsillos, my budgeting app, to you. This text comes from https://www.bolsillos.app/en/ai.html, the Bolsillos guide.
+            <pre id="pedido" tabindex="0" role="region" aria-label="Text for your AI">Help me use Bolsillos, my budgeting app, with you. This text comes from https://www.bolsillos.app/en/ai.html, the Bolsillos guide. Talk to me in my language, in simple words, one step at a time, and wait for my answer.
 
-- Read that page first. If you can’t open it, tell me and ask me to paste the steps. Don’t make them up. The page repeats this same text: that’s expected.
-- Before asking me for anything, check whether you can already use Bolsillos from here. If you can, go straight to the test. Tell me what you checked and what you can’t see.
-- Explain in a few words which options I have with you, what is free and what comes with Bolsillos Pro. Then ask me which one I want.
-- Guide me one step at a time and wait for my answer. If you can do a step for me, offer before doing it.
-- Ask me whether I have Bolsillos 2.0 or later on an iPhone or iPad. It’s required, and the Mac app isn’t out yet.
-- If I’m connecting on that same iPhone or iPad, send me to Settings &gt; Connect with AI &gt; AI assistants, in Bolsillos: the steps are there.
-- The only address to connect is https://ia.bolsillos.app/mcp. It only works with Claude and ChatGPT.
-- Don’t add it through the Terminal or in configuration files: it doesn’t work. If you are Claude Code or Codex, guide me to do it in the browser, at claude.ai or chatgpt.com.
-- If you are another AI, guide me to share a summary with you: Settings &gt; Connect with AI &gt; Share a summary, in Bolsillos.
-- I get the connection code from the app and I type it myself, only on the Bolsillos page that opens when I connect. Remind me to check that the address starts with ia.bolsillos.app, followed by a slash (/) or nothing. The code works once and expires in 10 minutes. If I already have a valid one, it’s fine; if not, tell me to get it once that page is open, even if the guide gets it earlier. Never ask me for it. If I paste it in this chat, don’t use it and tell me to create another one. If you control my browser, stop before that page and don’t look at it until I tell you.
-- Don’t ask me for passwords or bank details.
-- To test it, make only this query: “How am I doing with my money this month?” Don’t record or change anything. If I shared a summary, answer from it. If we’re connected and you still can’t see Bolsillos, tell me how to turn it on in a new chat.
-- Talk to me in the language I write in, using simple words.</pre>
+1. Check whether you can already use Bolsillos in this chat. If you can, make only this query: “How am I doing with my money this month?” Don’t record or change anything.
+2. If you can’t, read the guide. If you can’t open it, ask me to paste the steps. Don’t make them up.
+3. Tell me which options I have with you, what is free and what comes with Bolsillos Pro, and ask me which one I want.
+4. If I want to connect you, first confirm that I have Bolsillos 2.0 or later on an iPhone or iPad and that my AI account allows it. Only Claude (in its app or at claude.ai) and ChatGPT (at chatgpt.com) can be connected, not through the Terminal. The only address is https://ia.bolsillos.app/mcp.
+5. If you are another AI, guide me to share a summary with you: in Bolsillos, Settings &gt; Connect with AI &gt; Share a summary.
+6. At the end, help me test it with the query in step 1.
+
+Never ask me for the connection code, passwords or bank details. I type the code myself, only on the ia.bolsillos.app page. If you control my browser, let me do that part. If I paste the code here, don’t use it and tell me to create another one.</pre>
             <p><strong>Your code doesn’t go in the chat.</strong> Type it only on the Bolsillos page that opens when you connect. Check that the address starts with <code>ia.bolsillos.app</code>, followed by a slash (/) or nothing. If someone else asks you for the code, don’t share it.</p>
             <button type="button" class="boton" data-copia-de="#pedido" hidden>Copy the text</button>
             <p class="avisa" role="status" data-dice="Copied. Paste it into a Claude or ChatGPT chat." data-falla="It couldn’t be copied automatically. The text is selected: copy it yourself."></p>
@@ -166,7 +161,7 @@
             <p>Do you have Bolsillos on your Mac? <a href="#mac">See the steps for Mac</a>.</p>
             <ol class="pasos">
               <li><strong>Can you already see your code in Bolsillos? Go to step 2.</strong> If not, open Settings &gt; Connect with AI &gt; AI assistants, tap “Share and continue”, if shown, and choose Claude. Using a computer? On your iPhone or iPad, tap “Continue on a computer”: send yourself the link or close that menu, and you’ll see your code.</li>
-              <li>Open Claude. On your iPhone or iPad, tap “Copy code and open Claude” in the app or, if you can already see your code, “Open Claude again”, further down. If you don’t see it, or on a computer, use this button. If it asks you to log in, do that and open it again.
+              <li>Open Claude. On your iPhone or iPad, tap “Copy code and open Claude” in the app or, if you can already see your code, “Open Claude again”, further down. If you don’t see it, or on a computer, use this button. If it asks you to log in, do that and open it again. If the form doesn’t show up, open Customize &gt; Connectors at claude.ai, add a custom connector and type the details from step 3.
                 <p class="accion"><a class="boton" href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=Bolsillos&amp;connectorUrl=https%3A%2F%2Fia.bolsillos.app%2Fmcp" target="_blank" rel="noopener">Open Claude with Bolsillos filled in</a></p>
               </li>
               <li>Claude says a link filled this in. It was Bolsillos: check that it says Bolsillos and <code>https://ia.bolsillos.app/mcp</code>.
@@ -182,7 +177,7 @@
                   <div class="toca redondo"><span class="pildora ancha">Add</span></div>
                 </div>
               </li>
-              <li>A Bolsillos page opens. Scroll down, type or paste the code there, not in the chat, and tap “Connect”. It works once and expires in 10 minutes. If it does, in the app tap “Something went wrong?” and “Create another code”; if you don’t see it, repeat step 1.
+              <li>A Bolsillos page opens. Check that the address starts with <code>ia.bolsillos.app</code>, followed by a slash (/) or nothing. Scroll down, type or paste the code there, not in the chat, and tap “Connect”. It works once and expires in 10 minutes. If it does, in the app tap “Something went wrong?” and “Create another code”; if you don’t see it, repeat step 1.
                 <div class="dibujo" aria-hidden="true">
                   <div><b>Connect Bolsillos to Claude</b></div>
                   <span class="raya" style="--w: 230px"></span>
@@ -199,6 +194,7 @@
                 </div>
               </li>
             </ol>
+            <p><strong>Didn’t finish connecting?</strong> If you already tapped “Share and continue”, your summary is still on the Bolsillos server and keeps updating. To delete it, go back to “AI assistants” and tap “Stop sharing”.</p>
             <h3>Already had Bolsillos in Claude?</h3>
             <p>If Claude says you already have a connector with this URL, don’t create another. Open Customize &gt; Connectors &gt; Bolsillos and tap reconnect. When it asks for the code, get it from the app: tap “Connect again”, if shown, then “Continue on a computer”, and close the menu that opens. If that doesn’t work, tap Bolsillos in that same list, then the three dots, remove it and continue from step 2.</p>
             <h3>Once it’s connected</h3>
@@ -212,6 +208,7 @@
               <h2>With ChatGPT</h2>
               <div class="texto">
                 <p>You connect it once. You need a ChatGPT account, and to open chatgpt.com in a browser. Asking is free in Bolsillos.</p>
+                <p><strong>Before sharing anything, check that your account allows it.</strong> <a href="https://chatgpt.com/plugins#no_universal_links" target="_blank" rel="noopener">Open ChatGPT’s plugins</a>, log in and tap “Add” or “+”. If you don’t see “Add custom MCP server”, your account doesn’t offer it: connect <a href="#claude">Claude</a> or <a href="#other">share a summary</a>.</p>
                 <ol class="pasos">
               <li><strong>Can you already see your code in Bolsillos? Go to step 2.</strong> If not, open Settings &gt; Connect with AI &gt; AI assistants, tap “Share and continue”, if shown, and choose ChatGPT. Right there, tap “Continue on a computer”: send yourself the link or close that menu, and you’ll see your code. Connecting on that same iPhone or iPad? Stay in the app, which has these same steps.</li>
               <li>Open ChatGPT in your browser, not in the app. The top should say chatgpt.com. If you see “Log in”, log in and tap this button again.
@@ -254,14 +251,14 @@
                   <div class="centro"><span class="toca redondo"><span class="pildora">Continue to Bolsillos</span></span></div>
                 </div>
               </li>
-              <li>A Bolsillos page opens. Scroll down, type or paste the code there, not in the chat, and tap “Connect”. It works once and expires in 10 minutes. If it does, in the app tap “Something went wrong?” and “Create another code”; if you don’t see it, repeat step 1.
+              <li>A Bolsillos page opens. Check that the address starts with <code>ia.bolsillos.app</code>, followed by a slash (/) or nothing. Scroll down, type or paste the code there, not in the chat, and tap “Connect”. It works once and expires in 10 minutes. If it does, in the app tap “Something went wrong?” and “Create another code”; if you don’t see it, repeat step 1.
                 <div class="dibujo" aria-hidden="true">
                   <div><b>Connect Bolsillos to ChatGPT</b></div>
                   <div class="toca">Bolsillos code<span class="campo">ABCD-EFGH-JKMN-PQRS</span></div>
                   <div class="toca redondo"><span class="pildora ancha">Connect</span></div>
                 </div>
               </li>
-              <li>Done! In a new chat, type @, choose Bolsillos and ask: “How am I doing with my money this month?”.
+              <li>Done! In a new chat, type @, choose Bolsillos and ask: “How am I doing with my money this month?”. If Bolsillos doesn’t show up, go back to Plugins, open it and, if it says “Install”, tap it.
                 <div class="dibujo" aria-hidden="true">
                   <span class="raya" style="--w: 210px"></span>
                   <span class="raya" style="--w: 150px"></span>
@@ -269,7 +266,7 @@
                 </div>
               </li>
             </ol>
-            <p>ChatGPT may not offer this option in every account. If you don't see it, you can connect <a href="#claude">Claude</a> or share a summary from Bolsillos.</p>
+            <p><strong>Didn’t finish connecting?</strong> If you already tapped “Share and continue”, your summary is still on the Bolsillos server and keeps updating. To delete it, go back to “AI assistants” and tap “Stop sharing”.</p>
               </div>
             </div>
           </div>
@@ -350,7 +347,7 @@
             <ul>
               <li><strong>It is off by default.</strong> Nothing leaves until you turn it on or share a summary.</li>
               <li>
-                <strong>You choose what it sees.</strong> Your transactions, the permission to record and, on Mac, your net worth are turned on separately.
+                <strong>You choose what it sees.</strong> The summary has your envelopes, goals, spending and monthly totals, and the names of your accounts, without their balance. Your transactions, the permission to record and, on Mac, your net worth are turned on separately.
               </li>
               <li>
                 <strong>You approve the changes.</strong> Your assistant suggests, Bolsillos shows you the before and after, and you can undo them.
@@ -382,7 +379,7 @@
         <section class="tramo">
           <h2>Something didn't work?</h2>
           <div class="texto">
-            <p>Write to us at <a href="mailto:support@bolsillos.app">support@bolsillos.app</a>.</p>
+            <p>Write to us at <a href="mailto:support@bolsillos.app">support@bolsillos.app</a>. Tell us which AI you use and which step you got to. Don’t send us your code or screenshots showing your figures.</p>
           </div>
         </section>
       </div>

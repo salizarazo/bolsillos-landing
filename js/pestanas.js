@@ -10,7 +10,8 @@
     p.id = 'pestana-' + paneles[i].id;
     p.setAttribute('aria-controls', paneles[i].id);
     paneles[i].setAttribute('role', 'tabpanel');
-    paneles[i].tabIndex = 0;
+    /* El que no tiene nada que tocar recibe el foco, para que el teclado no se lo salte. */
+    if (!paneles[i].querySelector('a, button')) paneles[i].tabIndex = 0;
     paneles[i].setAttribute('aria-labelledby', p.id);
   });
   const abre = (n) =>
