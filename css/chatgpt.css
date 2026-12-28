@@ -1,4 +1,4 @@
-/* Los pasos para conectar Claude y ChatGPT, cada uno con un dibujo de lo que hay que tocar. Se carga después de lectura.css. */
+/* La guía para conectar una IA: el texto para copiar, las pestañas y los pasos, cada uno con un dibujo de lo que hay que tocar. Se carga después de lectura.css. */
 .portada .elige {
   display: flex;
   flex-wrap: wrap;
@@ -15,23 +15,81 @@
 .elige a:hover {
   background: rgba(255, 255, 255, 0.12);
 }
+/* El texto para copiar y las pestañas de la guía */
+.pide {
+  margin-top: 28px;
+}
+.pide > * + * {
+  margin-top: 16px;
+}
+.pide p {
+  max-width: 62ch;
+}
+.pide pre {
+  max-height: 260px;
+  margin-bottom: 0;
+  padding: 18px 20px;
+  overflow: auto;
+  border: 2px solid #c9d8e6;
+  border-radius: 14px;
+  background: #fff;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.guia {
+  padding-top: clamp(64px, 7vw, 100px);
+}
+.guia > .w > h2 {
+  font-size: clamp(33px, 3.9vw, 54px);
+}
+.pestanas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 26px 0 clamp(36px, 4vw, 52px);
+}
+.pestanas a {
+  padding: 12px 20px;
+  border: 2px solid var(--crudo);
+  border-radius: 14px;
+  color: var(--crudo);
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.pestanas a:hover {
+  background: var(--hielo);
+}
+.pestanas a[aria-selected="true"] {
+  background: var(--crudo);
+  color: #fff;
+}
+.panel:not([hidden]) ~ .panel {
+  margin-top: 60px;
+}
 .texto .pasos {
   gap: 40px;
 }
 .pasos .accion {
   margin: 16px 0 0;
 }
-.pasos button.boton {
+.boton[hidden] {
+  display: none;
+}
+button.boton {
   border: 0;
   cursor: pointer;
   font-family: inherit;
 }
-.pasos .avisa {
+.avisa {
   margin: 10px 0 0;
   font-weight: 700;
   color: #1b6a45;
 }
-.pasos .avisa:empty {
+.avisa:empty {
   display: none;
 }
 .dibujo {

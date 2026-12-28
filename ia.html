@@ -6,10 +6,10 @@
     <meta name="theme-color" content="#1d4170" />
     <link rel="icon" type="image/png" sizes="96x96" href="images/icono-96.png" />
     <link rel="apple-touch-icon" href="images/icono-180.png" />
-    <title>Finanzas personales con IA: Bolsillos con Claude o ChatGPT</title>
+    <title>Conecta Bolsillos con Claude o ChatGPT</title>
     <meta
       name="description"
-      content="Pregunta gratis por tu dinero y, con Pro, registra compras con una IA como Claude o ChatGPT. Qué puede hacer, qué ve y cómo la controlas."
+      content="Conecta Bolsillos con Claude o ChatGPT desde tu iPhone o iPad. Pasos con dibujos, un texto para que tu IA te guíe, qué puede ver y cómo la controlas."
     />
 
     <link rel="canonical" href="https://www.bolsillos.app/ia.html" />
@@ -18,10 +18,10 @@
     <link rel="alternate" hreflang="x-default" href="https://www.bolsillos.app/ia.html" />
 
     <!-- Lo que sale al compartir el enlace -->
-    <meta property="og:title" content="Finanzas personales con IA: Bolsillos con Claude o ChatGPT" />
+    <meta property="og:title" content="Conecta Bolsillos con Claude o ChatGPT" />
     <meta
       property="og:description"
-      content="Pregunta gratis por tu dinero y, con Pro, registra compras con una IA como Claude o ChatGPT. Qué puede hacer, qué ve y cómo la controlas."
+      content="Conecta Bolsillos con Claude o ChatGPT desde tu iPhone o iPad. Pasos con dibujos, un texto para que tu IA te guíe, qué puede ver y cómo la controlas."
     />
     <meta property="og:url" content="https://www.bolsillos.app/ia.html" />
     <meta property="og:type" content="website" />
@@ -35,6 +35,7 @@
     <link rel="preload" href="letras/bolsillos-texto.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="css/bolsillos.css" />
     <link rel="stylesheet" href="css/lectura.css" />
+    <link rel="stylesheet" href="css/chatgpt.css" />
   </head>
   <body class="lectura">
     <a class="salta" href="#contenido">Saltar al contenido</a>
@@ -67,6 +68,7 @@
               Puedes hablar de tu dinero con un asistente de inteligencia artificial, como Claude o ChatGPT. Bolsillos hace las cuentas; la IA te las
               explica. Es opcional: si no la usas, la app funciona igual.
             </p>
+            <p class="elige"><a href="#conectar">Conectar mi IA</a></p>
           </div>
           <img
             class="insignia"
@@ -110,37 +112,236 @@
           que Claude lea tus correos, primero conectas tu correo en Claude. En ChatGPT, pega los recibos en el chat.
         </p>
       </section>
-      <section class="aparatos">
+      <section class="aparatos" id="conectar">
         <div class="w">
-          <h2>En qué dispositivo</h2>
+          <h2>Conecta tu IA</h2>
           <div class="dos">
             <div class="aparato cosida">
-              <svg viewBox="0 0 38 27" aria-hidden="true">
-                <rect x="1.5" y="5.5" width="10" height="19" rx="2.5" />
-                <rect x="18.5" y="2.5" width="17" height="22" rx="2.5" />
-              </svg>
-              <h3>iPhone y iPad</h3>
-              <p>Conectas a Claude o ChatGPT una sola vez, con un código. Desde ahí le preguntas cuando quieras y, con Pro, también registra compras y propone cambios.</p>
-              <p>¿Usas otra IA? Compártele un resumen de tu mes. Esa IA solo ve el resumen: no puede registrar ni cambiar nada en Bolsillos.</p>
-              <p>Ver los pasos: <a href="claude.html#iphone">Claude</a> o <a href="chatgpt.html">ChatGPT</a></p>
+              <h3>Conectar Claude o ChatGPT</h3>
+              <p>Lo haces una vez, con un código, y preguntas cuando quieras. Preguntar es gratis. Con Pro, también registra compras y propone cambios.</p>
+              <p>Necesitas Bolsillos 2.0 o más nueva en tu iPhone o iPad. La app de Mac llega muy pronto.</p>
+            </div><div class="aparato cosida">
+              <h3>Compartir un resumen</h3>
+              <p>Sirve con cualquier IA, es gratis y no conectas nada. Esa IA solo ve ese resumen: no puede registrar ni cambiar nada en Bolsillos.</p>
+              <p><a href="#otras">Ver cómo se comparte</a></p>
             </div>
-            <div class="aparato cosida">
-              <svg viewBox="0 0 35 27" aria-hidden="true">
-                <path d="M6 19.500V6a2.500 2.500 0 0 1 2.500-2.500h17A2.500 2.500 0 0 1 28 6v13.500M1.500 21.500h31l-1.500 3H3z" />
-              </svg>
-              <h3>Mac</h3>
-              <p><strong>Muy pronto.</strong> Bolsillos para Mac todavía no está en la App Store. Esto es lo que vas a poder hacer cuando salga.</p>
-              <p>
-                Conectas Bolsillos con la app de Claude una sola vez, con una extensión. Desde ahí Claude consulta lo que tienes en
-                Bolsillos en ese Mac y crea el reporte del mes en PDF, si tienes Chrome, Edge o Brave. Lo que anotas en el iPhone todavía no
-                aparece ahí.
-              </p>
-              <p>Con Pro, también crea el reporte del año, registra compras y propone cambios.</p>
-              <p><a href="claude.html#mac">Descargar la extensión y ver los pasos</a></p>
+          </div>
+          <div class="aparato cosida pide">
+            <h3>Deja que tu IA te guíe</h3>
+            <p>Copia este texto y pégalo en Claude o ChatGPT. Tu IA lee esta guía, te dice qué falta y te acompaña hasta probar que funciona.</p>
+            <pre id="pedido" tabindex="0" role="region" aria-label="Texto para tu IA">Ayúdame a conectar Bolsillos, mi app de presupuesto, contigo. Este texto viene de https://www.bolsillos.app/ia.html, la guía de Bolsillos.
+
+- Lee primero esa página. Si no puedes abrirla, dímelo y pídeme que te copie los pasos. No te los inventes. La página repite este mismo texto: es normal.
+- Antes de pedirme algo, revisa si ya puedes usar Bolsillos desde aquí. Si puedes, pasa directo a la prueba. Dime qué revisaste y qué no puedes ver.
+- Explícame en pocas palabras qué opciones tengo contigo, qué es gratis y qué viene con Bolsillos Pro. Después pregúntame cuál quiero.
+- Guíame con un solo paso a la vez y espera mi respuesta. Si puedes hacer un paso por mí, ofrécemelo antes de hacerlo.
+- Pregúntame si tengo Bolsillos 2.0 o más nueva en un iPhone o iPad. Es necesaria, y la app de Mac todavía no ha salido.
+- Si voy a conectarlo en ese mismo iPhone o iPad, mándame a Configuración &gt; Conectar con IA &gt; Asistentes de IA, en Bolsillos: ahí están los pasos.
+- La única dirección para conectar es https://ia.bolsillos.app/mcp. Solo funciona con Claude y ChatGPT.
+- No la agregues por la Terminal ni en archivos de configuración: no funciona. Si estás en Claude Code o Codex, guíame para hacerlo en el navegador, en claude.ai o chatgpt.com.
+- Si eres otra IA, guíame para compartirte un resumen: Configuración &gt; Conectar con IA &gt; Compartir un resumen, en Bolsillos.
+- El código de conexión lo saco yo de la app y lo escribo yo, solo en la página de Bolsillos que se abre al conectar. Recuérdame revisar que arriba diga ia.bolsillos.app, sin más letras ni puntos después. El código sirve una vez y vence en 10 minutos. Si ya tengo uno vigente, sirve; si no, dime que lo saque cuando esa página esté abierta. Nunca me lo pidas. Si lo pego en este chat, no lo uses y dime que cree otro.
+- No me pidas contraseñas ni datos de mi banco.
+- Para probar, haz solo esta consulta: «¿Cómo voy este mes con mi dinero?». No registres ni cambies nada. Si aún no ves Bolsillos, dime cómo activarlo en un chat nuevo.
+- Háblame en el idioma en que te escribo, con palabras sencillas.</pre>
+            <p><strong>Tu código no va en el chat.</strong> Escríbelo solo en la página de Bolsillos que se abre al conectar. Revisa que arriba diga <code>ia.bolsillos.app</code>, sin más letras ni puntos después. Si otra persona te pide el código, no se lo des.</p>
+            <button type="button" class="boton" data-copia-de="#pedido" hidden>Copiar el texto</button>
+            <p class="avisa" role="status" data-dice="Copiado. Pégalo en un chat de Claude o ChatGPT." data-falla="No se pudo copiar solo. El texto quedó seleccionado: cópialo a mano."></p>
+          </div>
+        </div>
+      </section>
+      <section class="guia">
+        <div class="w">
+          <h2>O sigue los pasos</h2>
+          <nav class="pestanas" aria-label="Elige tu IA">
+            <a href="#claude">Claude</a><a href="#chatgpt">ChatGPT</a><a href="#otras">Gemini y otras</a><a href="#mac">Mac (muy pronto)</a>
+          </nav>
+          <div class="panel" id="claude">
+            <div class="tramo">
+              <h2>Con Claude</h2>
+              <div class="texto">
+                <p>Lo conectas una vez, desde tu iPhone o iPad, o desde cualquier computador. No instalas nada y preguntar es gratis.</p>
+            <p>Necesitas una cuenta de Claude. Sirve la gratis, pero solo te deja agregar un conector propio: si ya tienes otro, tendrías que quitarlo.</p>
+            <p>¿Es una cuenta del trabajo? Puede que solo el administrador pueda agregarlo.</p>
+            <p>¿Tienes Bolsillos en tu Mac? <a href="#mac">Mira los pasos para Mac</a>.</p>
+            <ol class="pasos">
+              <li><strong>¿Ya ves tu código en Bolsillos? Sigue en el paso 2.</strong> Si no, abre Configuración &gt; Conectar con IA &gt; Asistentes de IA, toca «Compartir y seguir», si aparece, y elige Claude. ¿Vas a usar un computador? En el iPhone o iPad toca «Seguir en el computador»: envíate el enlace o cierra ese menú, y verás tu código.</li>
+              <li>Abre Claude. En el iPhone o iPad, toca en la app «Copiar código y abrir Claude» o, si ya ves tu código, «Abrir Claude otra vez», más abajo. Si no lo ves, o en un computador, usa este botón. Si te pide iniciar sesión, entra y ábrelo otra vez.
+                <p class="accion"><a class="boton" href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=Bolsillos&amp;connectorUrl=https%3A%2F%2Fia.bolsillos.app%2Fmcp" target="_blank" rel="noopener">Abrir Claude con Bolsillos ya escrito</a></p>
+              </li>
+              <li>Claude avisa que un enlace llenó esto. Fue Bolsillos: revisa que diga Bolsillos y <code>https://ia.bolsillos.app/mcp</code>.
+                <div class="dibujo" aria-hidden="true">
+                  <div><b>Agregar conector personalizado</b></div>
+                  <div class="aviso"><span class="raya" style="--w: 190px"></span><span class="raya" style="--w: 130px"></span></div>
+                  <div class="toca mira">Nombre<span class="campo otro">Bolsillos</span>URL del servidor<span class="campo">https://ia.bolsillos.app/mcp</span></div>
+                </div>
+              </li>
+              <li>Dice que no está verificado. Es normal: lo agregas tú. Baja y toca «Agregar» y, si sale, «Continuar» o «Conectar».
+                <div class="dibujo" aria-hidden="true">
+                  <div class="aviso"><span class="raya" style="--w: 210px"></span><span class="raya" style="--w: 170px"></span><span class="raya" style="--w: 100px"></span></div>
+                  <div class="toca redondo"><span class="pildora ancha">Agregar</span></div>
+                </div>
+              </li>
+              <li>Se abre una página de Bolsillos. Baja, escribe o pega ahí el código, no en el chat, y toca «Conectar». Sirve una vez y vence en 10 minutos. Si se te pasa, en la app toca «¿Algo no salió bien?» y «Crear otro código»; si no lo ves, repite el paso 1.
+                <div class="dibujo" aria-hidden="true">
+                  <div><b>Conectar Bolsillos con Claude</b></div>
+                  <span class="raya" style="--w: 230px"></span>
+                  <span class="raya" style="--w: 160px"></span>
+                  <div class="toca">Código de Bolsillos<span class="campo">ABCD-EFGH-JKMN-PQRS</span></div>
+                  <div class="toca redondo"><span class="pildora ancha">Conectar</span></div>
+                </div>
+              </li>
+              <li>¡Listo! En un chat nuevo, pregunta: «¿Cómo voy este mes con mi dinero?». Si te pide permiso para usar Bolsillos, acéptalo. Si no ve tus datos, toca + en ese chat, luego Conectores, y enciende Bolsillos.
+                <div class="dibujo" aria-hidden="true">
+                  <span class="raya" style="--w: 210px"></span>
+                  <span class="raya" style="--w: 150px"></span>
+                  <div class="chat">¿Cómo voy este mes con mi dinero?</div>
+                </div>
+              </li>
+            </ol>
+            <h3>¿Ya tenías Bolsillos en Claude?</h3>
+            <p>Si Claude dice que ya tienes un conector con esta URL, no crees otro. Abre Personalizar &gt; Conectores &gt; Bolsillos y toca reconectar. Cuando te pida el código, sácalo de la app: toca «Conectar otra vez», si aparece, luego «Seguir en el computador», y cierra el menú que se abre. Si no funciona, en esa misma lista toca Bolsillos, luego los tres puntos, quítalo y sigue desde el paso 2.</p>
+            <h3>Después de conectar</h3>
+            <p>
+              En Bolsillos, en «Asistentes de IA», puedes encender «Incluir movimientos» y, con Bolsillos Pro, «Dejar que registre compras y proponga cambios». Las compras claras entran cuando abres Bolsillos y las puedes deshacer; las dudosas y los cambios esperan tu aprobación.</p>
+              </div>
+            </div>
+          </div>
+          <div class="panel" id="chatgpt">
+            <div class="tramo">
+              <h2>Con ChatGPT</h2>
+              <div class="texto">
+                <p>Lo conectas una vez. Necesitas una cuenta de ChatGPT y entrar a chatgpt.com desde un navegador. Preguntar es gratis en Bolsillos.</p>
+                <ol class="pasos">
+              <li><strong>¿Ya ves tu código en Bolsillos? Sigue en el paso 2.</strong> Si no, abre Configuración &gt; Conectar con IA &gt; Asistentes de IA, toca «Compartir y seguir», si aparece, y elige ChatGPT. Ahí mismo toca «Seguir en el computador»: envíate el enlace o cierra ese menú, y verás tu código. ¿Lo vas a conectar en el mismo iPhone o iPad? Quédate en la app, que tiene estos mismos pasos.</li>
+              <li>Abre ChatGPT en el navegador, no en la app. Arriba debe decir chatgpt.com. Si sale «Iniciar sesión», entra y toca este botón otra vez.
+                <p class="accion"><a class="boton" data-copia="https://ia.bolsillos.app/mcp" href="https://chatgpt.com/plugins#no_universal_links" target="_blank" rel="noopener">Copiar dirección y abrir ChatGPT</a></p>
+                <p class="avisa" role="status" data-falla="No se pudo copiar. Escríbela a mano: https://ia.bolsillos.app/mcp" data-dice="Dirección copiada."></p>
+                <div class="dibujo" aria-hidden="true">
+                  <div class="fila"><span class="raya" style="--w: 70px"></span><span class="toca redondo"><span class="pildora">Iniciar sesión</span></span></div>
+                  <div><b>Complementos</b></div>
+                  <div class="fila"><span class="raya" style="--w: 190px"></span><span class="mas">+</span></div>
+                  <div class="fila"><span class="raya" style="--w: 150px"></span><span class="mas">+</span></div>
+                </div>
+              </li>
+              <li>Arriba a la derecha, toca «Agregar» y elige «Agregar servidor MCP personalizado». Así llama ChatGPT a conectar una app.
+                <div class="dibujo" aria-hidden="true">
+                  <div class="fila"><b>Complementos</b><span class="toca redondo"><span class="pildora">Agregar</span></span></div>
+                  <div class="menu"><span class="raya" style="--w: 130px"></span><span class="raya" style="--w: 190px"></span><div class="toca">Agregar servidor MCP personalizado</div></div>
+                </div>
+              </li>
+              <li>En «Nombre» escribe Bolsillos y en «URL del servidor» pega la dirección: <code>https://ia.bolsillos.app/mcp</code>. Lo demás, igual.
+                <p class="accion"><button type="button" class="boton" data-copia="https://ia.bolsillos.app/mcp">Copiar dirección</button></p>
+                <p class="avisa" role="status" data-falla="No se pudo copiar. Escríbela a mano: https://ia.bolsillos.app/mcp" data-dice="Dirección copiada."></p>
+                <div class="dibujo" aria-hidden="true">
+                  <div><b>Agregar servidor MCP personalizado</b></div>
+                  <div class="toca">Nombre<span class="campo">Bolsillos</span></div>
+                  <div class="toca"><span class="fila">Conexión<span class="lengueta">URL del servidor</span></span><span class="campo">https://ia.bolsillos.app/mcp</span></div>
+                </div>
+              </li>
+              <li>ChatGPT avisa porque lo agregas tú. Baja, marca «Entiendo y quiero continuar» y toca «Crear como complemento».
+                <div class="dibujo" aria-hidden="true">
+                  <span class="raya" style="--w: 230px"></span>
+                  <span class="raya" style="--w: 170px"></span>
+                  <div class="toca marca">Entiendo y quiero continuar</div>
+                  <div class="derecha"><span class="toca redondo"><span class="pildora">Crear como complemento</span></span></div>
+                </div>
+              </li>
+              <li>Toca «Continuar a Bolsillos».
+                <div class="dibujo" aria-hidden="true">
+                  <div class="centro"><b>Bolsillos</b></div>
+                  <div class="centro"><span class="raya" style="--w: 190px"></span></div>
+                  <div class="centro"><span class="toca redondo"><span class="pildora">Continuar a Bolsillos</span></span></div>
+                </div>
+              </li>
+              <li>Se abre una página de Bolsillos. Baja, escribe o pega ahí el código, no en el chat, y toca «Conectar». Sirve una vez y vence en 10 minutos. Si se te pasa, en la app toca «¿Algo no salió bien?» y «Crear otro código»; si no lo ves, repite el paso 1.
+                <div class="dibujo" aria-hidden="true">
+                  <div><b>Conectar Bolsillos con ChatGPT</b></div>
+                  <div class="toca">Código de Bolsillos<span class="campo">ABCD-EFGH-JKMN-PQRS</span></div>
+                  <div class="toca redondo"><span class="pildora ancha">Conectar</span></div>
+                </div>
+              </li>
+              <li>¡Listo! En un chat nuevo, escribe @, elige Bolsillos y pregunta: «¿Cómo voy este mes con mi dinero?».
+                <div class="dibujo" aria-hidden="true">
+                  <span class="raya" style="--w: 210px"></span>
+                  <span class="raya" style="--w: 150px"></span>
+                  <div class="chat"><strong>@Bolsillos</strong> ¿Cómo voy este mes con mi dinero?</div>
+                </div>
+              </li>
+            </ol>
+            <p>Puede que ChatGPT no ofrezca esta opción en todas las cuentas. Si no la ves, puedes conectar a <a href="#claude">Claude</a> o compartir un resumen desde Bolsillos.</p>
+              </div>
+            </div>
+          </div>
+          <div class="panel" id="otras">
+            <div class="tramo">
+              <h2>Con Gemini u otra IA</h2>
+              <div class="texto">
+                <p>Puedes compartirle un resumen de tu mes a la IA que uses, desde tu iPhone o iPad.</p>
+                <ol>
+                  <li>En Bolsillos, abre Configuración &gt; Conectar con IA &gt; Compartir un resumen.</li>
+                  <li>Toca Compartir y elige la app, o toca Copiar y pégalo en un chat.</li>
+                  <li>Pregúntale: «¿Cómo voy este mes con mi dinero?».</li>
+                </ol>
+                <p>Lleva este mes, el pasado y los totales de cada mes. Tus movimientos solo van si enciendes «Incluir movimientos en el archivo». Lo que compartas llega a la empresa de esa IA; si es Gemini, a Google.</p>
+                <p>El resumen no se actualiza solo. Cuando quieras cifras nuevas, compártelo otra vez.</p>
+              </div>
+            </div>
+          </div>
+          <div class="panel" id="mac">
+            <div class="tramo">
+              <h2>En tu Mac</h2>
+              <div class="texto">
+                <p><strong>Muy pronto.</strong> Bolsillos para Mac todavía no está en la App Store. Esto es lo que vas a poder hacer cuando salga.</p>
+            <h3>Claude en tu Mac</h3>
+            <p><a href="descargas/bolsillos-claude.mcpb" class="boton" download="">Descargar la extensión</a></p>
+            <p>
+              Necesitas Bolsillos 2.0 en la carpeta Aplicaciones y la
+              <a href="https://claude.com/download" target="_blank" rel="noopener">app de Claude para Mac</a>.
+            </p>
+            <ol>
+              <li>Descarga la extensión con el botón de arriba.</li>
+              <li>Abre el archivo con doble clic. Se abre Claude: toca Instalar.</li>
+              <li>En Bolsillos, entra a Configuración &gt; Conectar con IA, enciéndelo y elige qué compartes.</li>
+              <li>Abre un chat nuevo en Claude y pregúntale: «¿Cómo voy este mes con mi dinero?».</li>
+            </ol>
+            <p>
+              Si el archivo no se abre con Claude, ve en Claude a Configuración &gt; Extensiones &gt; Configuración avanzada e instálalo
+              desde ahí.
+            </p>
+            <p>
+              Preguntar es gratis, y el reporte en PDF de un mes también (enciende antes «Incluir movimientos»). Para hacer el PDF, tu Mac
+              necesita Chrome, Edge o Brave. Con Bolsillos Pro, Claude puede crear el reporte del año, registrar tus compras y proponer
+              cambios. Las compras claras se registran solas, marcadas «sin confirmar», y las puedes deshacer; las dudosas y los cambios
+              esperan tu aprobación en Bolsillos.
+            </p>
+            <p>La extensión no se conecta a internet ni abre la base de datos de Bolsillos. Lee lo que tú permites, guarda los reportes que pidas y, si lo autorizas, le deja a Bolsillos tus compras y los cambios propuestos. Lo que anotas en el iPhone todavía no aparece en el Mac.</p>
+            <h3 id="antigravity">Antigravity en tu Mac</h3>
+            <p>
+              Cuando salga Bolsillos para Mac, ahí podrás conectar Antigravity, la
+              app de Google para trabajar con agentes. Funciona igual que con Claude: consulta tus datos y, si tienes Pro y lo permites,
+              registra compras y propone cambios.
+            </p>
+            <p><a href="descargas/bolsillos-antigravity.zip" class="boton" download="">Descargar para Antigravity</a></p>
+            <p>
+              Cuando salga, necesitarás Bolsillos para Mac en la carpeta Aplicaciones, la app Antigravity, su
+              <a href="https://antigravity.google/docs/getting-started/?tab=cli" target="_blank" rel="noopener">herramienta para Terminal</a>
+              (se llama <code>agy</code> y se instala aparte) y
+              <a href="https://nodejs.org/" target="_blank" rel="noopener">Node</a> 20 o más nuevo.
+            </p>
+            <ol>
+              <li>Descarga el archivo con el botón de arriba. Si en Descargas ves un .zip, ábrelo con doble clic. Ahí debe quedar una carpeta llamada bolsillos.</li>
+              <li>Abre Terminal, escribe <code>agy plugin install ~/Downloads/bolsillos</code> y oprime Enter.</li>
+              <li>En Bolsillos, entra a Configuración &gt; Conectar con IA, enciéndelo y elige qué compartes.</li>
+              <li>Empieza una conversación nueva en Antigravity y pregúntale: «¿Cómo voy este mes con mi dinero?».</li>
+            </ol>
+            <p>Antigravity te pide permiso antes de usar Bolsillos, a menos que cambies ese ajuste. Lo que consulta llega a Google. Lee <a href="https://antigravity.google/terms" target="_blank" rel="noopener">sus términos</a> antes de conectarlo: ahí dice cómo usa Google tus conversaciones y cómo limitarlo.</p>
+              </div>
             </div>
           </div>
         </div>
       </section>
+      <script src="js/pestanas.js"></script>
       <div class="tramos w">
         <section class="tramo">
           <h2>Tú tienes el control</h2>
@@ -166,7 +367,7 @@
           <h2>Tu privacidad</h2>
           <div class="texto">
             <p>
-              Bolsillos no le envía nada a una IA por su cuenta. Lo que compartas o la IA consulte llega a su proveedor (Anthropic si usas Claude, OpenAI si usas ChatGPT) y queda en el historial de tus chats. Revisa su política antes de empezar. En la
+              Bolsillos no le envía nada a una IA por su cuenta. Lo que compartas o la IA consulte llega a su proveedor (Anthropic si usas Claude, OpenAI si usas ChatGPT) y queda en el historial de tus chats. Según la configuración de tu cuenta, puede usar tus chats para mejorar sus modelos. Revisa su política antes de empezar. En la
               <a href="privacy.html#ia">política de privacidad de Bolsillos</a> está qué se comparte.
             </p>
             <p>
@@ -178,36 +379,10 @@
             <p>Una IA se puede equivocar. Antes de tomar una decisión importante, mira la cifra en Bolsillos.</p>
           </div>
         </section>
-        <section class="tramo" id="antigravity">
-          <h2>Con Gemini y Antigravity</h2>
-          <div class="texto">
-            <p>
-              En iPhone y iPad, toca Copiar en Bolsillos y pega el resumen en un chat de Gemini. Cuando salga Bolsillos para Mac, ahí podrás conectar Antigravity, la
-              app de Google para trabajar con agentes. Funciona igual que con Claude: consulta tus datos y, si tienes Pro y lo permites,
-              registra compras y propone cambios.
-            </p>
-            <p><a href="descargas/bolsillos-antigravity.zip" class="boton" download="">Descargar para Antigravity</a></p>
-            <p>
-              Cuando salga, necesitarás Bolsillos para Mac en la carpeta Aplicaciones, la app Antigravity, su
-              <a href="https://antigravity.google/docs/getting-started/?tab=cli" target="_blank" rel="noopener">herramienta para Terminal</a>
-              (se llama <code>agy</code> y se instala aparte) y
-              <a href="https://nodejs.org/" target="_blank" rel="noopener">Node</a> 20 o más nuevo.
-            </p>
-            <ol>
-              <li>Descarga el archivo con el botón de arriba. Si en Descargas ves un .zip, ábrelo con doble clic. Ahí debe quedar una carpeta llamada bolsillos.</li>
-              <li>Abre Terminal, escribe <code>agy plugin install ~/Downloads/bolsillos</code> y oprime Enter.</li>
-              <li>En Bolsillos, entra a Configuración &gt; Conectar con IA, enciéndelo y elige qué compartes.</li>
-              <li>Empieza una conversación nueva en Antigravity y pregúntale: «¿Cómo voy este mes con mi dinero?».</li>
-            </ol>
-            <p>Antigravity te pide permiso antes de usar Bolsillos, a menos que cambies ese ajuste. Lo que consulta llega a Google. Lee <a href="https://antigravity.google/terms" target="_blank" rel="noopener">sus términos</a> antes de conectarlo: ahí dice cómo usa Google tus conversaciones y cómo limitarlo.</p>
-          </div>
-        </section>
         <section class="tramo">
-          <h2>Empieza</h2>
+          <h2>¿Algo no funcionó?</h2>
           <div class="texto">
-            <p>Preguntar es gratis en Bolsillos. Necesitas una cuenta en la IA que uses.</p>
-            <p><a href="claude.html" class="boton">Conectar con Claude</a></p>
-            <p><a href="chatgpt.html" class="boton">Conectar con ChatGPT</a></p>
+            <p>Escríbenos a <a href="mailto:soporte@bolsillos.app">soporte@bolsillos.app</a>.</p>
           </div>
         </section>
       </div>
@@ -218,7 +393,7 @@
       <div class="w">
         <nav aria-label="Más páginas">
           <a class="corto" href="./#caracteristicas">La app</a><a class="corto" href="./#precios">Precios</a
-          ><a class="corto" href="./#faq">Preguntas</a><a href="ia.html">Bolsillos y la IA</a><a href="claude.html">Conectar con Claude</a
+          ><a class="corto" href="./#faq">Preguntas</a><a href="ia.html">Bolsillos y la IA</a><a href="ia.html#conectar">Conectar tu IA</a
           ><a href="./#android">Android</a><a href="about.html">Sobre Bolsillos</a><a href="support.html">Soporte</a
           ><a href="privacy.html">Privacidad</a><a href="terms.html">Términos</a
           ><a href="https://instagram.com/bolsillos.app" target="_blank" rel="noopener">@bolsillos.app</a
@@ -230,5 +405,6 @@
         </p>
       </div>
     </footer>
+    <script src="js/copiar.js"></script>
   </body>
 </html>
