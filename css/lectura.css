@@ -107,6 +107,9 @@
   background: linear-gradient(#ffd877, #dc9414);
   box-shadow: 0 1px 1px rgba(80, 45, 0, 0.45);
 }
+.texto li > p {
+  margin-top: 12px;
+}
 .texto ol {
   counter-reset: paso;
   gap: 20px;

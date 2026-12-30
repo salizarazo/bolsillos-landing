@@ -7,7 +7,7 @@
     <link rel="icon" type="image/png" sizes="96x96" href="../images/icono-96.png" />
     <link rel="apple-touch-icon" href="../images/icono-180.png" />
     <title>Privacy Policy — Bolsillos</title>
-    <meta name="description" content="Bolsillos privacy policy. Your financial data stays on your device unless you share it." />
+    <meta name="description" content="Bolsillos privacy policy. Your financial data is stored on your device and only leaves if you share it, back it up or sync it." />
 
     <link rel="canonical" href="https://www.bolsillos.app/en/privacy.html" />
     <link rel="alternate" hreflang="es" href="https://www.bolsillos.app/privacy.html" />
@@ -16,7 +16,7 @@
 
     <!-- Lo que sale al compartir el enlace -->
     <meta property="og:title" content="Privacy Policy — Bolsillos" />
-    <meta property="og:description" content="Bolsillos privacy policy. Your financial data stays on your device unless you share it." />
+    <meta property="og:description" content="Bolsillos privacy policy. Your financial data is stored on your device and only leaves if you share it, back it up or sync it." />
     <meta property="og:url" content="https://www.bolsillos.app/en/privacy.html" />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://www.bolsillos.app/images/compartir-en.jpg" />
@@ -67,8 +67,7 @@
           <div class="texto">
             <p>
               You don't need to give us an email, phone number or ID to use Bolsillos, and the name you type when you start never reaches
-              us. Your financial data (accounts, transactions, envelopes, goals, receipts and notes) is stored on your device. It only leaves if you share it or back it up, for example, by saving a backup to your iCloud, exporting a
-              file or using “Connect with AI”.
+              us. Your financial data (accounts, transactions, envelopes, goals, receipts and notes) is stored on your device. It only leaves if you share it, back it up or sync it, for example, by saving a backup to your iCloud, turning on Sync, exporting a file or using “Connect with AI”.
             </p>
             <p>
               In one case only, we store part of it on a Bolsillos server: when you share your summary to connect an assistant (Claude or ChatGPT) on your iPhone or iPad. It is kept there encrypted, and deleted when you stop sharing it. The details are in
@@ -115,7 +114,7 @@
         <section class="tramo">
           <h2>3. Third-party services</h2>
           <div class="texto">
-            <p>Bolsillos uses these external services, with limited purposes. Only Cloudflare stores financial data of yours, encrypted, and only if you share your summary to connect Claude or ChatGPT on your iPhone or iPad:</p>
+            <p>Bolsillos uses these external services, with limited purposes. Of these services, only Cloudflare stores financial data of yours, encrypted, and only if you share your summary to connect Claude or ChatGPT on your iPhone or iPad. What you back up or sync to iCloud stays in your own Apple account (see section 5).</p>
             <ul>
               <li>
                 <strong>RevenueCat</strong> — Checks which plan you have and records your Bolsillos purchases; Apple handles the charge. It
@@ -179,7 +178,7 @@
             <p><strong>Retention.</strong> Events are automatically deleted after 1 year via a scheduled job in the database.</p>
             <p>
               <strong>How to turn it off.</strong> It's on by default. You can turn it off on the welcome screens or at any time from
-              <strong>Settings → Privacy &amp; data → Usage analytics</strong>. When you turn it off, we stop sending events immediately.
+              <strong>Settings → Privacy &amp; data → Share anonymous usage</strong>. When you turn it off, we stop sending events immediately.
               Events already sent (anonymous, not associable with you) remain in our database until the year is up.
             </p>
             <p>
@@ -189,11 +188,35 @@
           </div>
         </section>
         <section class="tramo">
-          <h2>5. Backups</h2>
+          <h2>5. Backups and sync</h2>
           <div class="texto">
             <p>
-              If you enable iCloud backups (on iPhone and iPad), your data is stored in your personal iCloud Drive account, protected by
+              If you enable iCloud backups (on iPhone, iPad and, from version 2.1, Mac), your data is stored in your personal iCloud Drive account, protected by
               Apple's security. We have no access to these files. Local backups are stored on your device.
+            </p>
+            <p>
+              <strong>Syncing your devices (optional, with Pro).</strong> Starting with version 2.1 you can have the same envelopes on your iPhone, iPad and Mac. It is off by default. If you turn it on, a private space in your iCloud stores your accounts and loans, your transactions with their payees and notes, your envelopes and what you assign to them, your goals, your scheduled transactions, your tags and your currency.
+            </p>
+            <p>
+              With Pro, changes on one device reach the others. Without Pro, you can bring the copy already in your iCloud to a device for free. If that device already has data, the copy replaces it; we tell you first. After that, changes you make there don’t reach the others until you have Pro. The copy takes up space in your iCloud, and we don’t charge for it. If it fills up, sync is paused.
+            </p>
+            <p>
+              Receipt and goal photos, images you use as icons, your PIN and what an AI assistant left for review do not sync. However, when you connect a device and choose to join or replace data, Bolsillos first saves a backup encrypted with your password, which includes those photos and images. It is kept where your automatic backups are saved, which may be your iCloud Drive, until you delete it. If you bring your data back after forgetting your PIN, that backup may not be made.
+            </p>
+            <p>
+              Bolsillos encrypts that data on your device before sending it. It opens with a device that is already connected, with the key you save when you turn on sync, or with your passkey, if you create one (you use Face ID, Touch ID or your passcode). To sync, we don’t receive your data or the key, and we can’t open the copy. If you lose the key, the passkey and all your devices, we can’t recover the copy.
+            </p>
+            <p>
+              If you share your summary on your iPhone or iPad to connect Claude or ChatGPT, that summary is stored on a Bolsillos server and also includes what arrived from your other devices, according to the permissions you gave. On Mac, the summary your assistant reads includes it too, but it doesn’t go through that server. For example, something you enter on your Mac may reach Claude or ChatGPT from your iPhone (see section 6).
+            </p>
+            <p>
+              Apple stores the copy but can’t read what is encrypted. It can see what type of devices you connected (iPhone, iPad or Mac), when they connected, how many records there are, their size and when they change.
+            </p>
+            <p>
+              If you delete something, such as a transaction or an account, it stops showing on your other devices once they sync. If you had changed it on another device before the deletion arrived, it may reappear. To handle those cases, deleted items are kept, with no time limit, on your devices, in the backups you make while syncing and, encrypted, in the iCloud copy. The copy also stays there if you stop syncing, if your Pro plan ends or if you uninstall the app. To delete it, use “Delete all my data” (see section 7).
+            </p>
+            <p>
+              If you remove a device, it stops getting changes and the app erases the key from it when it next checks your iCloud. The data it already had stays there, and removing it does not change your key. If it was lost or stolen, mark it as lost in Apple’s Find My app and don’t remove it from Find My. Anyone who has your key and can get into your Apple account could still open the copy. If you think someone can get in, change that account’s password.
             </p>
           </div>
         </section>
@@ -299,21 +322,33 @@
                 confirmation and then permanently removes all your accounts, envelopes, transactions, transfers, receipts, goals and their
                 photos, backups and settings on that device. If you use Bolsillos on another one, repeat it there. From an iPhone or iPad
                 with iCloud turned on, it also deletes everything in the Bolsillos folder of your iCloud, including the backups from your
-                other devices. If you want to keep a copy, first use Settings → Data &amp; backup → “Export backup” and save it outside that
-                folder. Deleting your data doesn't cancel your subscription: you do that in
+                other devices. From a Mac, it deletes only the “Mac” folder of Bolsillos there, with the backups from all your Macs. If you want to keep a copy, first use Settings → Data &amp; backup → “Export backup” and save it outside the
+                Bolsillos folder. Deleting your data doesn't cancel your subscription: you do that in
                 <a href="https://apps.apple.com/account/subscriptions" target="_blank" rel="noopener">your Apple subscriptions</a>.
+                <p>
+                  The sync copy in that device’s iCloud account is deleted too, even if you created it from another device. Do this while online. Your other devices keep their data and stop syncing. If iCloud doesn’t confirm the deletion, the app tells you so you can try again. If you erase everything through “Forgot your PIN?”, that copy is not deleted.
+                </p>
+                <p>
+                  If you created a passkey, it stays in your iCloud Keychain, but it no longer opens anything. You can delete it in Apple’s Passwords app.
+                </p>
               </li>
               <li>
                 <strong>By uninstalling the app:</strong> when you remove Bolsillos from your iPhone or iPad, your data on that device is
                 deleted, although some of the app's keys, such as the one for your PIN, may stay in the system keychain. On Mac, moving the
                 app to the Trash does not delete its data. In both cases, use the option above first. If you shared your summary to connect Claude or ChatGPT on your iPhone or iPad, turn off “Share my summary” or tap “Stop sharing” before uninstalling to delete it from the server. Otherwise the summary is deleted on its own after 30 days; purchases and changes an assistant left waiting, 30 days after they were sent; and the identifier and permissions, within 6 months. What remains on our servers, under anonymous codes, are the records of Founder or Pioneer purchases and of referrals, and
                 usage events for up to a year. Anything you shared with another app, such as an AI, you delete in that app.
+                <p>
+                  If you synced, the encrypted copy stays in your iCloud. To remove it, use “Delete all my data” first. If you already uninstalled the app, install it again with the same iCloud account and use that option. You don’t need Pro or your key.
+                </p>
               </li>
             </ol>
             <p>
-              If you enabled iCloud backups (on iPhone and iPad), those files live in your personal iCloud Drive account, encrypted with a
+              If you enabled iCloud backups (on iPhone, iPad or Mac), those files live in your personal iCloud Drive account, encrypted with a
               key derived from your personal password via PBKDF2-HMAC-SHA256 (600,000 iterations; 80,000 in older backups). You can delete
-              them from Settings → your name → iCloud → Manage storage → Bolsillos on your device.
+              them from Settings → your name → iCloud → Manage storage → Bolsillos on your iPhone or iPad. On Mac, open Finder → iCloud Drive → Bolsillos and delete the “Mac” folder.
+            </p>
+            <p>
+              Note: if you sync, deleting Bolsillos from your iCloud storage may also delete the sync copy. To remove only the backups, delete them in the Files app, in the Bolsillos folder of iCloud Drive.
             </p>
             <p>
               RevenueCat stores the data in section 3 under an anonymous identifier, even if you have never paid. To ask us to start the
@@ -323,7 +358,7 @@
               the code from each one.
             </p>
             <p>
-              “Your anonymous code”, and deleting your goal photos and iCloud backups from the app, are available from version 2.0. If you have
+              “Your anonymous code”, and deleting your goal photos and iCloud backups from the app, are available from version 2.0 (on Mac, from version 2.1). If you have
               an earlier version, uninstalling the app removes those photos, and you delete the backups in iCloud, as explained above.
             </p>
           </div>
@@ -355,7 +390,7 @@
               <li>File a complaint with Colombia's Superintendence of Industry and Commerce, after sending us your question or claim.</li>
             </ul>
             <p>
-              You view, correct and delete what is only on your device yourself, in the app. For anything else, write to us and tell us what
+              You view, correct and delete what is on your devices yourself, in the app. You also delete the sync copy in your iCloud from there. For anything else, write to us and tell us what
               you need, with “Your anonymous code” if it is about app data (section 7 explains how to find it) or from the email address you
               left on the waitlist. If your message is incomplete, we will ask for what is missing within the next 5 days.
             </p>
