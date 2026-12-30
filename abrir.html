@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Abrir Bolsillos</title>
+    <!-- A donde llega «Revísalo en Bolsillos» si el chat no pudo abrir la app directo. No borrar. -->
+    <style>
+      :root { color-scheme: light dark; --fondo: #fff; --texto: #22282a; --suave: #5c6467; --verde: #2d7a5b; --sobre: #fff; }
+      @media (prefers-color-scheme: dark) { :root { --fondo: #1c1b1a; --texto: #e8e6e3; --suave: #b3b0ab; --verde: #81d4a8; --sobre: #10241a; } }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100svh; display: grid; place-items: center; padding: 32px 24px; background: var(--fondo); color: var(--texto); font: 18px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", Roboto, sans-serif; text-align: center; }
+      main { width: 100%; max-width: 380px; }
+      img { width: 132px; height: 132px; border-radius: 50%; }
+      h1 { font-size: 28px; line-height: 1.15; margin: 20px 0 8px; }
+      p { margin: 0 0 24px; color: var(--suave); }
+      .abrir { display: block; padding: 17px 20px; border-radius: 16px; background: var(--verde); color: var(--sobre); font-weight: 600; text-decoration: none; }
+      .tienda { display: inline-block; margin-top: 12px; padding: 12px; color: var(--verde); }
+      :focus-visible { outline: 3px solid var(--verde); outline-offset: 3px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img src="images/bolo_avatar.png" alt="" />
+      <h1 id="titulo">Ábrelo en Bolsillos</h1>
+      <p id="texto">Toca el botón para verlo en la app.</p>
+      <a class="abrir" id="abrir" href="bolsillos://home?homeWidget">Abrir Bolsillos</a>
+      <a class="tienda" id="tienda" href="https://apps.apple.com/app/id6760193935">Todavía no tengo la app</a>
+    </main>
+    <script src="js/abrir.js"></script>
+  </body>
+</html>

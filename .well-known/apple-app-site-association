@@ -1,4 +1,16 @@
 {
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "FBYL5MWZRV.com.bolsillos.app"
+        ],
+        "components": [
+          { "/": "/abrir", "comment": "El enlace que deja la IA al final de una respuesta" }
+        ]
+      }
+    ]
+  },
   "webcredentials": {
     "apps": [
       "FBYL5MWZRV.com.bolsillos.app",
