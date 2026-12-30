@@ -103,9 +103,7 @@
           <h2>2. Data storage</h2>
           <div class="texto">
             <p>
-              Your data is saved locally on your device. On iOS, it is protected with iOS Data Protection (AES-256 encryption tied to the
-              device passcode, managed by the operating system). On Android, we use database-layer encryption provided by SQLite3 Multiple
-              Ciphers (sqlite3mc) with AES-256. On Mac, it stays in the app's private folder; to encrypt it on disk, turn on FileVault in
+              Your data is saved locally on your device. On iPhone and iPad, the system encrypts it with AES-256. For your passcode to protect it too, you need to have one turned on. On Android, once that version is out, the app will encrypt its database with AES-256. On Mac, it stays in the app's private folder; to encrypt it on disk, turn on FileVault in
               System Settings. In all cases, we cannot get into what is on your device.
             </p>
           </div>
@@ -113,62 +111,61 @@
         <section class="tramo">
           <h2>3. Third-party services</h2>
           <div class="texto">
-            <p>Bolsillos uses these external services, with limited purposes. The only Bolsillos server that stores information from your budget is hosted by Cloudflare, and it only receives it, encrypted, if you share your summary to connect Claude or ChatGPT on your iPhone or iPad. What you back up or sync to iCloud stays in your own Apple account: it doesn’t go through our servers (see section 5).</p>
+            <p>Bolsillos uses these external services, with limited purposes. As with any internet connection, the ones that connect receive your IP address. The only Bolsillos server that stores information from your budget is hosted by Cloudflare, and it only receives it, encrypted, if you share your summary to connect Claude or ChatGPT on your iPhone or iPad. What you back up or sync to iCloud stays in your own Apple account: it doesn’t go through our servers (see section 5).</p>
             <ul>
               <li>
                 <strong>RevenueCat</strong> — Checks which plan you have and records your Bolsillos purchases; Apple handles the charge. It
-                connects when you open the app on iPhone, iPad and Mac, even on the free plan. It receives a user code that carries neither your name nor your email, your Bolsillos purchases, an identifier Apple gives your device for our apps when available, the device model, the system version, the languages you use, your App Store country and, as with any internet connection, your IP address, from which it can infer the country you are in. It does not receive the accounts, balances or transactions in your budget.
+                connects when you open the app on iPhone, iPad and Mac, even on the free plan. It receives a user code that carries neither your name nor your email, your Bolsillos purchases, an identifier Apple gives your device for our apps when available, the device model, the system version, the languages you use, your App Store country and your IP address, from which it can infer the country you are in. It does not receive the accounts, balances or transactions in your budget.
               </li>
               <li>
                 <strong>Supabase</strong> — It is one of Bolsillos' servers. It keeps the spots left in the Founder and Pioneer offers, the
-                referral program and usage data, if you share it (see section 4). If you buy one of those offers or use referrals, it stores
-                the plan, the purchase date and the cancellation or refund date, the codes and the free months, under the RevenueCat user code. RevenueCat notifies it of those purchases, and the notice may include the product, price and currency. As with any internet connection, it receives your IP address, which may stay in its logs for a while.
+                referral program and usage data, if you share it (see section 4). If you buy one of those offers or open the referrals page, where your code is created, it stores
+                the plan, the purchase date and the cancellation or refund date, the codes and the free months, under the RevenueCat user code. RevenueCat notifies it of purchases and changes on any plan, but we only store those from these offers and referrals. The notice may include the product, price and currency. Your IP address may stay in its logs for a while.
                 It does not receive the amounts, transactions, payees or envelopes in your budget.
               </li>
               <li>
                 <strong>Cloudflare</strong> — It hosts the server that connects Claude and ChatGPT to Bolsillos on iPhone and iPad. It is only used if you
-                turn on that connection: it keeps your summary and what you ask your assistant to record, both encrypted, and, as with any internet connection, receives your IP address (see
+                turn on that connection: it keeps your summary and what you ask your assistant to record, both encrypted (see
                 <a href="#ia">Connect with AI</a>).
               </li>
               <li>
                 <strong>Frankfurter</strong> — Provides exchange rates when you have accounts in other currencies. Only receives the
-                currency codes (for example, USD and COP) and, as with any internet connection, your IP address. Does not receive amounts or
+                currency codes (for example, USD and COP). Does not receive amounts or
                 transactions.
               </li>
               <li>
                 <strong>Google ML Kit</strong> — Reads the text on receipts on your iPhone, iPad or Android device. Google does not receive the photo or the text, but it may receive technical data about the device, usage and performance (see section 6).
               </li>
             </ul>
-            <p>RevenueCat, Supabase and Cloudflare process that data on our behalf, and their contracts commit them to protect it, keep it confidential and use it only to provide us the service. We require the third parties we share data with to give it the same or equal protection as this policy. When you are the one sharing information with another app or an AI assistant, that service’s privacy policy also applies (see section 6). The policies of RevenueCat, Supabase, Cloudflare, Frankfurter and Google are on their websites.</p>
+            <p>RevenueCat, Supabase and Cloudflare process that data on our behalf. Each one publishes a data processing agreement with confidentiality and security commitments. We consider that, for that data, this protection is equal to that of this policy. Those agreements also let them use some technical or usage data to run and improve their own services. When you are the one sharing information with another app or an AI assistant, that service’s privacy policy also applies (see section 6). The policies of RevenueCat, Supabase, Cloudflare, Frankfurter and Google are on their websites.</p>
           </div>
         </section>
         <section class="tramo">
           <h2>4. Usage data, only if you share it</h2>
           <div class="texto">
             <p>
-              Starting with version 2.1, the app asks when you start if you want to share usage data. Until you answer, we send nothing. If you tap “Share”, we receive information about the features you use and the steps you complete, to improve Bolsillos. If you tap “Not now”, we still send nothing. If you delete all your data, we ask you again. Your choice doesn’t change any feature of the app, including Pro. This is what we receive if you share:
+              Starting with version 2.1, the app asks if you want to share usage data, also if you already used Bolsillos. Until you answer, we send nothing. If you tap “Share”, we receive information about the features you use and the steps you complete, to improve Bolsillos. If you tap “Not now”, we still send nothing. If you delete all your data, we ask you again. Your choice doesn’t change any feature of the app, including Pro. This is what we receive if you share:
             </p>
             <p>
-              <strong>A random code.</strong> The app creates a random code on your device and transforms it with SHA-256. The result is the only identifier that goes with the events, along with the app version, platform, language, date and time. It lets us tell that several events come from the same installation, but it doesn’t use your name, email, Apple account or an advertising identifier. It is different from the code we use to recognize your purchases and referrals.
+              <strong>A random code.</strong> The app creates a random code on your device and transforms it with a formula that can’t be reversed. The result is the only identifier that goes with the events, along with the app version, platform, language, date and time. It lets us tell that several events come from the same installation, but it doesn’t use your name, email, Apple account or an advertising identifier. It is different from the code we use to recognize your purchases and referrals.
             </p>
             <p>
               <strong>No amounts or names.</strong> Events come from a closed list of 39 names defined in the app's source code (e.g.
               “onboarding_completed”, “first_envelope_created”, “paywall_viewed”, “voice_input_used”). Beyond that, an event can only carry
               numbers, a yes or no, or options from a list: for example, which welcome step you are on, or which of the three money patterns
               you picked there. We NEVER send amounts, payee names, custom categories, notes or receipt text. Some events do say what
-              happened, for example, that you added your first loan or that Ready to Assign reached zero or went into the red, but without any other
-              amounts, and never with names.
+              happened, for example, that you added your first loan or that Ready to Assign reached zero or went into the red, but never with your figures or names.
               As with any internet connection, the server receives your IP address, but we do not store it with the events.
             </p>
             <p>
               <strong>No cross-app tracking.</strong> We do not cross-reference these events with any external service. We do not share them
               with advertisers or data brokers. We do not use them to profile you or to personalize ads — Bolsillos shows no advertising. In
-              the app we do not use cookies, pixels, Google Analytics, Firebase Analytics, or any third-party tracking SDK. This is our own
+              the app we do not use cookies, pixels, Google Analytics, Firebase Analytics, or any third-party tracking tool. This is our own
               infrastructure on Supabase.
             </p>
             <p><strong>Retention.</strong> We keep events for 1 year. A daily task deletes the ones that have reached it.</p>
             <p>
-              <strong>How to change your choice.</strong> At any time, from <strong>Settings → Privacy &amp; data → Share anonymous usage</strong>. When you turn it off, we stop sending events immediately; those already sent stay in our database until they reach one year. If you used Bolsillos before version 2.1, that setting stays as you had it. In those versions it was on by default: check it there.
+              <strong>How to change your choice.</strong> At any time, from <strong>Settings → Privacy &amp; data → Share anonymous usage</strong>. When you turn it off, we stop sending events immediately; those already sent stay in our database until they reach one year.
             </p>
             <p>
               If you have questions about which specific events we send or want us to email you the full list, write to
@@ -180,22 +177,28 @@
           <h2>5. Backups and sync</h2>
           <div class="texto">
             <p>
-              If you enable iCloud backups (on iPhone, iPad and, from version 2.1, Mac), Bolsillos saves them in your personal iCloud Drive account, encrypted with the password you chose. We have no access to those files. If the app can’t reach iCloud Drive at that moment, the backup stays only on your device; from version 2.1, you’ll see it on the Automatic backup screen. Before you switch devices or delete the app, check that the file appears in iCloud Drive. Local backups are stored on your device. All backups include your receipt and goal photos.
+              If you enable iCloud backups (on iPhone, iPad and, from version 2.1, Mac), Bolsillos saves them in your personal iCloud Drive account, encrypted with the password you chose. We have no access to those files. If the app can’t reach iCloud Drive at that moment, the backup stays only on your device; from version 2.1, you’ll see it on the Automatic backup screen. Before you switch devices or delete the app, check that the file appears in iCloud Drive. Local backups are stored on your device. All backups also include your receipt and goal photos, the images you use as icons and your settings, such as currency, language, your bank’s country, your type of income and whether you share usage data. We keep the 7 most recent automatic backups and older ones are deleted. In iCloud, your iPhone and iPad share those 7; your Macs have their own.
             </p>
             <p>
               <strong>Syncing your devices (optional, with Pro).</strong> Starting with version 2.1 you can have the same envelopes on your iPhone, iPad and Mac. It is off by default. If you turn it on, a private space in your iCloud stores your accounts and loans, your transactions with their payees and notes, your envelopes and what you assign to them, your goals, your scheduled transactions, your tags and your currency.
             </p>
             <p>
-              With Pro, changes on one device reach the others. Without Pro, you can bring the copy already in your iCloud to a device for free. The copy replaces what is on that device. If you already have accounts, transactions, goals or assigned money there, we tell you first and save a backup. If you only have tags, payees or scheduled transactions, they are replaced without a warning. After that, changes you make there don’t reach the others until you have Pro. The copy takes up space in your iCloud, and we don’t charge for it. If it fills up, sync is paused.
+              With Pro, changes on one device reach the others. Without Pro, you can bring the copy already in your iCloud to a device for free, but changes you make there afterwards don’t reach the others until you have Pro.
             </p>
             <p>
-              Receipt and goal photos, images you use as icons, your PIN and what an AI assistant left for review do not sync. However, when you connect a device and choose to merge or replace data, Bolsillos first saves a backup encrypted with your password, which includes those photos and images. It is kept where your automatic backups are saved, which may be your iCloud Drive, until you delete it. If you don’t have automatic backups yet, we ask you to turn them on and choose a password; you can turn them off afterwards. If you bring your data back after forgetting your PIN, that backup may not be made.
+              With or without Pro, bringing the copy can replace what is on that device. If you already have accounts, transactions, goals, assigned money or envelopes there that aren’t in the copy, we tell you first. If you only have tags, payees, scheduled transactions or the same envelopes as the copy, they are replaced without a warning or a backup.
+            </p>
+            <p>
+              The copy takes up space in your iCloud, and we don’t charge for it. If it fills up, sync is paused.
+            </p>
+            <p>
+              Receipt and goal photos, images you use as icons, your PIN and what an AI assistant left for review do not sync. However, if you agree to merge or replace data when you connect a device or bring the copy, Bolsillos first saves a backup encrypted with your password, which includes those photos and images. It is kept where your automatic backups are saved, which may be your iCloud Drive, until you delete it. If you don’t have automatic backups yet, we ask you to turn them on and choose a password; you can turn them off afterwards. If you bring your data back after forgetting your PIN, that backup may not be made.
             </p>
             <p>
               Bolsillos encrypts that data on your device before sending it. To connect another one, you approve it from a device that is already connected or enter the key you saved when you turned on sync. From iOS 18 or macOS 15 you can also create a passkey: Apple keeps it in your iCloud Keychain, and it lets you connect another device with Face ID, Touch ID or your passcode, without typing the key.
             </p>
             <p>
-              Keep that key safe: the passkey can’t recover your data if you forget your Bolsillos PIN. To sync, we don’t receive your data or the key, and we can’t open the copy. If you lose the key, the passkey and all your devices, we can’t recover it.
+              Keep that key safe: the passkey can’t recover your data if you forget your Bolsillos PIN. To sync, we don’t receive your data or the key, and we can’t open the copy. If you lose the key, the passkey and all your devices, we can’t recover that data, but you can still delete the copy (see section 7).
             </p>
             <p>
               If you share your summary on your iPhone or iPad to connect Claude or ChatGPT, that summary is stored on a Bolsillos server and also includes what arrived from your other devices, according to the permissions you gave. On Mac, the summary your assistant reads includes it too, but it doesn’t go through that server. For example, something you enter on your Mac may reach Claude or ChatGPT from your iPhone (see section 6).
@@ -224,15 +227,13 @@
               to transcribe it. If you'd rather avoid this, in either case you can enter your transactions manually.
             </p>
             <p>
-              On Android, behavior depends on your device model. Modern devices with on-device speech recognition (Pixel 6 and newer, Galaxy
-              S22 and newer, and equivalent models) process audio locally. On devices without that capability, the Android operating system
-              may temporarily send audio to Google Speech Services for transcription — this behavior is governed by Android, not by
-              Bolsillos. If this concerns you and you're unsure of your device's capability, don't use voice input: any transaction can be
-              entered manually. Bolsillos does not store or send to its servers either the audio or the transcription.
+              On Android, once that version is out, it will depend on your phone: some turn voice into text right there and others may send the audio to Google.
             </p>
             <p>
-              <strong>Receipt scanning (OCR).</strong> Both on iOS and Android we use Google ML Kit Text Recognition in on-device mode — the
-              Latin text recognition model is embedded in the app bundle. The receipt image and text are read on your device, and Google does not receive them. Its component may send Google technical data about the device and the app, an installation identifier, and usage and performance data. If you save the receipt, the photo also goes in your backups, and what you record is handled like any other transaction.
+              Bolsillos does not store the audio or the transcription, or send them to its servers.
+            </p>
+            <p>
+              <strong>Receipt scanning (OCR).</strong> We use Google ML Kit, which is built into the app. The receipt image and text are read on your device, and Google does not receive them. Its component may send Google technical data about the device and the app, an installation identifier, and usage and performance data. When the app reads a receipt, the photo stays on your device and goes in your backups, even if you don’t save the transaction. What you record is handled like any other transaction.
             </p>
             <p>
               In all cases, recognition only transcribes audio or text.
@@ -246,8 +247,7 @@
             </p>
             <ul>
               <li>
-                <strong>Sharing a summary, on iPhone and iPad.</strong> Bolsillos prepares a file with your envelopes, goals and totals, and you
-                send it to the app you choose. It doesn't go through our servers. Your transactions, with date, type, merchant, account (and the destination one for transfers), envelope and amount, are only included if you turn on that option.
+                <strong>Sharing a summary, on iPhone and iPad.</strong> Bolsillos prepares a text with your envelopes, goals and totals, and you copy it or send it to the app you choose. It doesn't go through our servers. Your transactions, with date, type, payee, account (and the destination one for transfers), envelope and amount, are only included if you turn on that option.
               </li>
               <li>
                 <strong>Connecting Claude or ChatGPT, on iPhone and iPad.</strong> It is off by default. If you tap “Share and continue”, a summary is
@@ -256,7 +256,7 @@
               <li>
                 <strong>On Mac</strong>, the connection is off by default and doesn't use that server. If you turn it on and install the extension or plugin, the app you connect (Claude or Google’s Antigravity) can
                 read a summary: your envelopes and goals, each month's totals, the indicators in Reports and your account names. Your
-                transactions (date, type, merchant, accounts, envelope, amount, status, an internal number and whether they have a note) are a separate permission, also off by default. What you owe today on each card and loan (from version 2.1) and your net worth are two more, also off by default.
+                transactions (date, type, payee, accounts, envelope, amount, status, an internal number and whether they have a note) are a separate permission, also off by default. What you owe today on each card and loan (from version 2.1) and your net worth are two more, also off by default.
                 So is recording purchases and suggesting changes: if you allow it, that AI also sees the purchases waiting for your review
                 and the changes it suggested. While it is on, the extension can read the latest summary even if Bolsillos is closed or
                 locked.
@@ -271,7 +271,7 @@
             <h3 id="claude-iphone">What the server stores if you share your summary with Claude or ChatGPT on iPhone or iPad</h3>
             <ul>
               <li>
-                <strong>Your summary:</strong> what is ready to assign, your free to spend per day, what is available, assigned and spent in each envelope, the totals and the spending per envelope for every month you have in Bolsillos, your goals, the indicators in Reports, your account names and whether you have Pro. This month's and last month's transactions are only included if you turn on “Include transactions”: each one carries its date, type, merchant, account (and the destination one for transfers), envelope, amount, status, an internal number and whether it has a note, but not the text of the note. What you owe today on each card and loan, with the account name, is only included if you turn on “Include what you owe” (from version 2.1).
+                <strong>Your summary:</strong> what is ready to assign, your free to spend per day, what is available, assigned and spent in each envelope, the totals and the spending per envelope for every month you have in Bolsillos, your goals, the indicators in Reports, your account names and whether you have Pro. This month's and last month's transactions are only included if you turn on “Include transactions”: each one carries its date, type, payee, account (and the destination one for transfers), envelope, amount, status, an internal number and whether it has a note, but not the text of the note. What you owe today on each card and loan, with the account name, is only included if you turn on “Include what you owe” (from version 2.1).
               </li>
               <li>
                 <strong>What you ask your assistant to record,</strong> if you have Pro and allow it: purchases and changes wait there, encrypted,
@@ -293,11 +293,9 @@
             </p>
             <h3 id="siri">Siri and Spotlight</h3>
             <p>
-              On iPhone and iPad with iOS 18.2 or later, Bolsillos gives the device's search the name and available amount of your
+              On iPhone and iPad, Siri and Shortcuts can tell you how much you can spend today, what is available this month and what is ready to assign, with the device unlocked. From iOS 18.2, Bolsillos also gives the device's search the name and available amount of your
               envelopes, so you can find them and ask Siri about them, their goals and what you've spent. That doesn't include your
-              accounts, transactions or notes. If you turn on “Data for Siri”, which is off by default, Siri can also read your accounts
-              with their balances and your 5 latest transactions from the past 30 days, with amount, date and envelope, without merchants or
-              notes. Turning it off deletes that data. If you ask Siri about what is on your screen, Apple may process that screen on its
+              accounts, transactions or notes. If you turn on “Data for Siri”, which is off by default, Siri can also read your active accounts, with their type, currency and balance, and your 5 latest transactions from the past 30 days, with amount, date and envelope, without payees or notes. Turning it off deletes that data. If you ask Siri about what is on your screen, Apple may process that screen on its
               private servers.
             </p>
           </div>
@@ -310,11 +308,16 @@
               <li>
                 <strong>From the app:</strong> Settings → Privacy &amp; data → “Delete all my data”. This option requires two-step
                 confirmation and then permanently removes all your accounts, envelopes, transactions, transfers, receipts, goals and their
-                photos, backups and settings on that device. If you use Bolsillos on another one, repeat it there. From an iPhone or iPad with iCloud turned on, it also deletes everything in the Bolsillos folder of your iCloud Drive, including the backups from your other devices. From a Mac, it deletes only the “Mac” folder of Bolsillos there, if it exists, with the backups from all your Macs. If the app can’t reach iCloud Drive, it deletes what is on the device and the backups stay there. From version 2.1 it tells you in most cases, but not all: check the Bolsillos folder in iCloud Drive yourself. Apple may keep deleted files in Recently Deleted for up to 30 days. If you want to keep a copy, first use Settings → Data &amp; backup → “Export backup” and save it outside the
+                photos, backups and settings on that device. If you use Bolsillos on another one, repeat it there. Do this while online.
+                <p>Backups in iCloud Drive are deleted like this:</p>
+                <p><strong>From an iPhone or iPad with iCloud turned on:</strong> everything in the Bolsillos folder, including the backups from your other devices.</p>
+                <p><strong>From a Mac:</strong> only the “Mac” folder, with the backups from all your Macs. The ones from your iPhone and iPad stay there.</p>
+                <p><strong>If the app can’t reach iCloud Drive:</strong> it deletes what is on the device and the backups stay there. It only tells you if automatic backups were set to iCloud at that moment. So check the Bolsillos folder yourself.</p>
+                <p>Apple may keep deleted files for up to 30 days. If you want to keep a copy, first use Settings → Data &amp; backup → “Export backup” and save it outside the
                 Bolsillos folder. Deleting your data doesn't cancel your subscription: you do that in
-                <a href="https://apps.apple.com/account/subscriptions" target="_blank" rel="noopener">your Apple subscriptions</a>.
+                <a href="https://apps.apple.com/account/subscriptions" target="_blank" rel="noopener">your Apple subscriptions</a>.</p>
                 <p>
-                  From any of the three, the sync copy in that device’s iCloud account is deleted too, even if you created it from another device. Do this while online. Your other devices keep their data and stop syncing. If iCloud doesn’t confirm the deletion, the app tells you so you can try again. If you wipe everything through “Forgot your PIN?”, the data on that device and the backups are deleted, including those in iCloud Drive under the rules above, but not the sync copy.
+                  From any of the three, the sync copy in that device’s iCloud account is deleted too, even if you created it from another device. Your other devices keep their data and stop syncing. If iCloud doesn’t confirm the deletion, the app tells you so you can try again. If you wipe everything through “Forgot your PIN?”, the data on that device and the backups are deleted, including those in iCloud Drive under the rules above, but not the sync copy.
                 </p>
                 <p>
                   If you created a passkey, it stays in your iCloud Keychain, but it no longer opens anything. You can delete it in Apple’s Passwords app.
@@ -331,23 +334,17 @@
               </li>
             </ol>
             <p>
-              If you enabled iCloud backups (on iPhone, iPad or Mac), those files live in your personal iCloud Drive account, encrypted with a
-              key derived from your personal password with PBKDF2-HMAC-SHA256 (600,000 iterations; 80,000 if you set up backups in an older version). You can delete
-              them from Settings → your name → iCloud → Manage storage → Bolsillos on your iPhone or iPad. On Mac, open Finder → iCloud Drive → Bolsillos and delete the “Mac” folder, if it exists.
+              If you enabled iCloud backups (on iPhone, iPad or Mac), those files live in your personal iCloud Drive account, encrypted with your personal password. You can delete
+              them from Settings → your name → iCloud → Manage storage → Bolsillos on your iPhone or iPad. On Mac, open Finder → iCloud Drive → Bolsillos. The “Mac” folder holds the backups from your Macs; the loose files are the ones from your iPhone and iPad. Delete the ones you don’t want to keep.
             </p>
             <p>
               Note: if you sync, deleting Bolsillos from your iCloud storage may also delete the sync copy. To remove only the backups, delete them in the Files app, in the Bolsillos folder of iCloud Drive.
             </p>
             <p>
-              RevenueCat stores the data in section 3 under a user code, even if you have never paid. To ask us to start the
-              deletion process for that data, open Settings → Privacy &amp; data in the app, copy “Your anonymous code” and
+              RevenueCat stores the data in section 3 under a user code, even if you have never paid. Supabase uses that same code for your Founder or Pioneer purchases and your referrals. To ask us to start the deletion process for that data, open Settings → Privacy &amp; data in the app while online, copy “Your anonymous code” and
               send it to <a href="mailto:support@bolsillos.app">support@bolsillos.app</a>. Without that code we can't tell
               which data is yours. Copy it before you delete the app. If you use Bolsillos on more than one device, send us
               the code from each one.
-            </p>
-            <p>
-              “Your anonymous code”, and deleting your goal photos and iCloud backups from the app, are available from version 2.0 (on Mac, from version 2.1). If you have
-              an earlier version, uninstalling the app removes those photos, and you delete the backups in iCloud, as explained above.
             </p>
           </div>
         </section>
@@ -388,7 +385,7 @@
               will tell you why and when we will answer: up to 5 more business days for an inquiry and 8 for a claim.
             </p>
             <p>
-              The services in section 3 and those of the website (Plausible, Sender, GitHub and Google) may store or process data outside Colombia. We keep each piece of data for as long as this policy says. We keep your waitlist email until we let you know Android is out or you ask us to delete it, whichever comes first. We keep the data in RevenueCat for as long as it is needed to recognize your purchases and plan or comply with the law; you can ask us to delete it. We keep purchase and referral records for as long as they are needed to honor your plan or comply with the law. This version
+              The services in section 3 and those of the website (Plausible, Sender, GitHub and Google) may store or process data outside Colombia. We keep each piece of data for as long as this policy says, and our databases remain in use while they are needed for the purposes it describes. We keep your waitlist email until we let you know Android is out or you ask us to delete it, whichever comes first. We keep the data in RevenueCat for as long as it is needed to recognize your purchases and plan or comply with the law; you can ask us to delete it. We keep purchase and referral records for as long as they are needed to honor your plan or comply with the law. This version
               applies from the date shown at the top.
             </p>
           </div>

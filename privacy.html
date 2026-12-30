@@ -95,7 +95,7 @@
             <p>
               En el inicio de bolsillos.app contamos las visitas con Plausible, que no usa cookies ni te identifica. Ahí también está el
               formulario de la lista de espera de Android, que es de Sender.net: al abrir el inicio, se conecta con Sender para contar la
-              visita y carga su letra desde Google. Si dejas tu correo, lo guardamos en Sender solo para avisarte. Puedes
+              visita y carga su tipo de letra desde Google. Si dejas tu correo, lo guardamos en Sender solo para avisarte. Puedes
               pedirnos que borremos tu correo en
               <a href="mailto:soporte@bolsillos.app">soporte@bolsillos.app</a>.
             </p>
@@ -109,9 +109,7 @@
           <h2>2. Almacenamiento de datos</h2>
           <div class="texto">
             <p>
-              Tus datos se guardan localmente en tu dispositivo. En iOS, están protegidos con iOS Data Protection (encriptación AES-256
-              amarrada al passcode del dispositivo, gestionada por el sistema operativo). En Android, usamos encriptación a nivel de base de
-              datos provista por SQLite3 Multiple Ciphers (sqlite3mc) con AES-256. En Mac, quedan en la carpeta privada de la app; para
+              Tus datos se guardan localmente en tu dispositivo. En iPhone y iPad, el sistema los cifra con AES-256. Para que tu código de bloqueo también los proteja, debes tener uno activado. En Android, cuando salga esa versión, la app cifrará su base de datos con AES-256. En Mac, quedan en la carpeta privada de la app; para
               cifrarlos en el disco, activa FileVault en Configuración del Sistema. En todos los casos, no podemos entrar a lo que hay en tu dispositivo.
             </p>
           </div>
@@ -119,42 +117,40 @@
         <section class="tramo">
           <h2>3. Servicios de terceros</h2>
           <div class="texto">
-            <p>Bolsillos usa estos servicios externos, con propósitos limitados. El único servidor de Bolsillos que guarda información de tu presupuesto está en Cloudflare, y solo la recibe, cifrada, si compartes tu resumen para conectar a Claude o ChatGPT en tu iPhone o iPad. Lo que respaldas o sincronizas en iCloud queda en tu propia cuenta de Apple: no pasa por nuestros servidores (ver sección 5).</p>
+            <p>Bolsillos usa estos servicios externos, con propósitos limitados. Como en cualquier conexión a internet, los que se conectan reciben tu dirección IP. El único servidor de Bolsillos que guarda información de tu presupuesto está en Cloudflare, y solo la recibe, cifrada, si compartes tu resumen para conectar a Claude o ChatGPT en tu iPhone o iPad. Lo que respaldas o sincronizas en iCloud queda en tu propia cuenta de Apple: no pasa por nuestros servidores (ver sección 5).</p>
             <ul>
               <li>
-                <strong>RevenueCat</strong> — Revisa qué plan tienes y registra tus compras de Bolsillos; el cobro lo hace Apple. Se conecta al abrir la app en iPhone, iPad y Mac, también con el plan gratis. Recibe un código de usuario que no lleva tu nombre ni tu correo, tus compras de Bolsillos, un identificador que Apple le da a tu dispositivo para nuestras apps cuando está disponible, el modelo, la versión del sistema, los idiomas que usas, el país de tu App Store y, como en cualquier conexión a internet, tu dirección IP, con la que puede deducir el país donde estás. No recibe las cuentas, los saldos ni los movimientos de tu presupuesto.
+                <strong>RevenueCat</strong> — Revisa qué plan tienes y registra tus compras de Bolsillos; el cobro lo hace Apple. Se conecta al abrir la app en iPhone, iPad y Mac, también con el plan gratis. Recibe un código de usuario que no lleva tu nombre ni tu correo, tus compras de Bolsillos, un identificador que Apple le da a tu dispositivo para nuestras apps cuando está disponible, el modelo, la versión del sistema, los idiomas que usas, el país de tu App Store y tu dirección IP, con la que puede deducir el país donde estás. No recibe las cuentas, los saldos ni los movimientos de tu presupuesto.
               </li>
               <li>
                 <strong>Supabase</strong> — Es uno de los servidores de Bolsillos. Lleva los cupos de las ofertas Fundador y Pionero, el
-                programa de referidos y los datos de uso, si los compartes (ver sección 4). Si compras una de esas ofertas o usas los referidos,
-                guarda el plan, la fecha de la compra y la de cancelación o reembolso, los códigos y los meses de regalo, con el código de usuario de RevenueCat. RevenueCat le avisa de esas compras y el aviso puede traer el producto, el precio y la moneda. Como en cualquier conexión a internet, recibe tu dirección IP, que puede quedar un
-                tiempo en sus registros. No recibe los montos, los movimientos, los comercios ni los bolsillos de tu presupuesto.
+                programa de referidos y los datos de uso, si los compartes (ver sección 4). Si compras una de esas ofertas o abres la página de referidos, donde se crea tu código, guarda el plan, la fecha de la compra y la de cancelación o reembolso, los códigos y los meses de regalo, con el código de usuario de RevenueCat. RevenueCat le avisa de las compras y los cambios de cualquier plan, pero solo guardamos los de esas ofertas y los referidos. El aviso puede traer el producto, el precio y la moneda. Tu dirección IP puede quedar un tiempo en sus registros. No recibe los montos, los movimientos, los comercios ni los bolsillos de tu presupuesto.
               </li>
               <li>
                 <strong>Cloudflare</strong> — Ahí está el servidor que conecta a Claude y ChatGPT con Bolsillos en iPhone y iPad. Solo se usa si
-                enciendes esa conexión: guarda cifrados tu resumen y lo que le pidas registrar a tu asistente y, como en cualquier conexión a internet, recibe tu dirección IP (ver
+                enciendes esa conexión: guarda cifrados tu resumen y lo que le pidas registrar a tu asistente (ver
                 <a href="#ia">Conectar con IA</a>).
               </li>
               <li>
                 <strong>Frankfurter</strong> — Da las tasas de cambio cuando tienes cuentas en otras monedas. Recibe únicamente los códigos
-                de las monedas (por ejemplo, USD y COP) y, como en cualquier conexión a internet, tu dirección IP. No recibe montos ni
+                de las monedas (por ejemplo, USD y COP). No recibe montos ni
                 movimientos.
               </li>
               <li>
                 <strong>Google ML Kit</strong> — Lee el texto de los recibos en tu iPhone, iPad o Android. Google no recibe la foto ni el texto, pero sí puede recibir datos técnicos del dispositivo, de uso y de rendimiento (ver sección 6).
               </li>
             </ul>
-            <p>RevenueCat, Supabase y Cloudflare tratan esos datos por cuenta nuestra y se comprometen en sus contratos a protegerlos, mantenerlos en reserva y usarlos solo para prestarnos el servicio. A los terceros con los que compartimos datos les exigimos una protección igual o equivalente a la de esta política. Cuando eres tú quien comparte información con otra app o con un asistente de IA, también rige la política de privacidad de ese servicio (ver sección 6). Las políticas de RevenueCat, Supabase, Cloudflare, Frankfurter y Google están en sus sitios.</p>
+            <p>RevenueCat, Supabase y Cloudflare tratan esos datos por cuenta nuestra. Cada uno publica un acuerdo de tratamiento de datos con compromisos de confidencialidad y seguridad. Consideramos que, para esos datos, esa protección es equivalente a la de esta política. Esos acuerdos también les permiten usar algunos datos técnicos o de uso para operar y mejorar sus propios servicios. Cuando eres tú quien comparte información con otra app o con un asistente de IA, también rige la política de privacidad de ese servicio (ver sección 6). Las políticas de RevenueCat, Supabase, Cloudflare, Frankfurter y Google están en sus sitios.</p>
           </div>
         </section>
         <section class="tramo">
           <h2>4. Datos de uso, solo si los compartes</h2>
           <div class="texto">
             <p>
-              Desde la versión 2.1, la app te pregunta al empezar si quieres compartir datos de uso. Antes de que respondas, no enviamos nada. Si tocas «Compartir», recibimos información sobre las funciones que usas y los pasos que completas, para mejorar Bolsillos. Si tocas «Ahora no», seguimos sin enviar nada. Si borras todos tus datos, te lo volvemos a preguntar. Tu decisión no cambia ninguna función de la app, tampoco las de Pro. Esto es lo que recibimos si compartes:
+              Desde la versión 2.1, la app te pregunta si quieres compartir datos de uso, también si ya usabas Bolsillos. Antes de que respondas, no enviamos nada. Si tocas «Compartir», recibimos información sobre las funciones que usas y los pasos que completas, para mejorar Bolsillos. Si tocas «Ahora no», seguimos sin enviar nada. Si borras todos tus datos, te lo volvemos a preguntar. Tu decisión no cambia ninguna función de la app, tampoco las de Pro. Esto es lo que recibimos si compartes:
             </p>
             <p>
-              <strong>Un código al azar.</strong> La app crea en tu dispositivo un código al azar y lo transforma con SHA-256. El resultado es el único identificador que acompaña los eventos, junto con la versión de la app, la plataforma, el idioma, la fecha y la hora. Permite saber que varios eventos vienen de una misma instalación, pero no usa tu nombre, tu correo, tu cuenta de Apple ni un identificador de publicidad. Es distinto del código con el que reconocemos tus compras y referidos.
+              <strong>Un código al azar.</strong> La app crea en tu dispositivo un código al azar y lo transforma con una fórmula que no se puede devolver. El resultado es el único identificador que acompaña los eventos, junto con la versión de la app, la plataforma, el idioma, la fecha y la hora. Permite saber que varios eventos vienen de una misma instalación, pero no usa tu nombre, tu correo, tu cuenta de Apple ni un identificador de publicidad. Es distinto del código con el que reconocemos tus compras y referidos.
             </p>
             <p>
               <strong>Sin montos ni nombres.</strong> Los eventos vienen de una lista cerrada de 39 nombres definidos en el código de la app
@@ -162,20 +158,20 @@
               evento solo puede llevar números, un sí o no, u opciones de una lista: por ejemplo, en qué paso de la bienvenida vas o cuál de
               los tres patrones de dinero escogiste ahí. NUNCA enviamos montos, nombres de comercios, categorías personalizadas, notas ni
               texto de recibos. Algunos eventos sí dicen qué pasó, por ejemplo, que agregaste tu primer préstamo o que Listo para asignar
-              quedó en cero o en rojo, pero sin otros montos ni nombres. Como en cualquier conexión a internet, el servidor recibe tu dirección IP, pero no
+              quedó en cero o en rojo, pero nunca con tus cifras ni nombres. Como en cualquier conexión a internet, el servidor recibe tu dirección IP, pero no
               la guardamos con los eventos.
             </p>
             <p>
-              <strong>Sin tracking cruzado.</strong> No cruzamos estos eventos con ningún servicio externo. No los compartimos con
-              anunciantes ni data brokers. No los usamos para perfilarte ni para personalizar publicidad — Bolsillos no muestra publicidad.
-              En la app no usamos cookies, ni píxeles, ni Google Analytics, ni Firebase Analytics, ni ningún SDK de tracking de terceros. Es
+              <strong>Sin seguimiento entre apps.</strong> No cruzamos estos eventos con ningún servicio externo. No los compartimos con
+              anunciantes ni vendedores de datos. No los usamos para perfilarte ni para personalizar publicidad — Bolsillos no muestra publicidad.
+              En la app no usamos cookies, ni píxeles, ni Google Analytics, ni Firebase Analytics, ni ninguna herramienta de rastreo de terceros. Es
               nuestra propia infraestructura en Supabase.
             </p>
             <p>
               <strong>Retención.</strong> Guardamos los eventos 1 año. Una tarea diaria borra los que ya lo cumplieron.
             </p>
             <p>
-              <strong>Cómo cambiar tu decisión.</strong> En cualquier momento, desde <strong>Configuración → Privacidad y datos → Compartir uso anónimo</strong>. Al apagarlo dejamos de enviar eventos de inmediato; los que ya se enviaron quedan en nuestra base hasta que cumplen el año. Si usabas Bolsillos antes de la versión 2.1, ese ajuste sigue como lo tenías. En esas versiones venía encendido: revísalo ahí.
+              <strong>Cómo cambiar tu decisión.</strong> En cualquier momento, desde <strong>Configuración → Privacidad y datos → Compartir uso anónimo</strong>. Al apagarlo dejamos de enviar eventos de inmediato; los que ya se enviaron quedan en nuestra base hasta que cumplen el año.
             </p>
             <p>
               Si tienes preguntas sobre qué eventos específicos enviamos o quieres que te enviemos la lista completa, escríbenos a
@@ -187,22 +183,28 @@
           <h2>5. Respaldos y sincronización</h2>
           <div class="texto">
             <p>
-              Si activas los respaldos en iCloud (en iPhone, iPad y, desde la versión 2.1, Mac), Bolsillos los guarda en tu cuenta personal de iCloud Drive, cifrados con la contraseña que elegiste. Nosotros no tenemos acceso a esos archivos. Si en ese momento la app no puede entrar a iCloud Drive, el respaldo queda solo en tu dispositivo; desde la versión 2.1, lo verás en la pantalla Respaldo automático. Antes de cambiar de dispositivo o borrar la app, revisa que el archivo aparezca en iCloud Drive. Los respaldos locales se guardan en tu dispositivo. Todos los respaldos incluyen tus fotos de recibos y metas.
+              Si activas los respaldos en iCloud (en iPhone, iPad y, desde la versión 2.1, Mac), Bolsillos los guarda en tu cuenta personal de iCloud Drive, cifrados con la contraseña que elegiste. Nosotros no tenemos acceso a esos archivos. Si en ese momento la app no puede entrar a iCloud Drive, el respaldo queda solo en tu dispositivo; desde la versión 2.1, lo verás en la pantalla Respaldo automático. Antes de cambiar de dispositivo o borrar la app, revisa que el archivo aparezca en iCloud Drive. Los respaldos locales se guardan en tu dispositivo. Todos los respaldos incluyen también tus fotos de recibos y metas, las imágenes que uses como ícono y tus ajustes, como la moneda, el idioma, el país de tu banco, tu tipo de ingresos y si compartes datos de uso. Conservamos los 7 respaldos automáticos más recientes y los anteriores se borran. En iCloud, tu iPhone y tu iPad comparten esos 7; tus Mac tienen los suyos.
             </p>
             <p>
               <strong>Sincronizar tus dispositivos (opcional, con Pro).</strong> Desde la versión 2.1 puedes tener los mismos bolsillos en tu iPhone, tu iPad y tu Mac. Viene apagado. Si lo enciendes, se guardan en un espacio privado de tu iCloud tus cuentas y préstamos, tus movimientos con sus comercios y notas, tus bolsillos y lo que les asignas, tus metas, tus movimientos programados, tus etiquetas y tu moneda.
             </p>
             <p>
-              Con Pro, los cambios de un dispositivo llegan a los demás. Sin Pro, puedes traer gratis a un dispositivo la copia que ya está en tu iCloud. La copia reemplaza lo que haya en ese dispositivo. Si ya tienes ahí cuentas, movimientos, metas o dinero asignado, te avisamos antes y guardamos un respaldo. Si solo tienes etiquetas, comercios o movimientos programados, se reemplazan sin aviso. Después, los cambios que hagas ahí no llegan a los demás hasta que tengas Pro. La copia ocupa espacio en tu iCloud y nosotros no cobramos por él. Si se llena, la sincronización queda en pausa.
+              Con Pro, los cambios de un dispositivo llegan a los demás. Sin Pro, puedes traer gratis a un dispositivo la copia que ya está en tu iCloud, pero los cambios que hagas después ahí no llegan a los demás hasta que tengas Pro.
             </p>
             <p>
-              No se sincronizan las fotos de recibos y metas, las imágenes que uses como ícono, tu PIN ni lo que un asistente de IA dejó por revisar. Eso sí, cuando conectas un dispositivo y eliges juntar o reemplazar datos, Bolsillos guarda antes un respaldo cifrado con tu contraseña, que incluye esas fotos e imágenes. Queda donde guardas tus respaldos automáticos, que puede ser tu iCloud Drive, hasta que tú lo borres. Si todavía no tienes respaldos automáticos, te pedimos activarlos y elegir una contraseña; después puedes apagarlos. Si traes tus datos después de olvidar tu PIN, es posible que no se guarde ese respaldo.
+              Con o sin Pro, traer la copia puede reemplazar lo que haya en ese dispositivo. Si ahí ya tienes cuentas, movimientos, metas, dinero asignado o bolsillos que no estén en la copia, te avisamos antes. Si solo tienes etiquetas, comercios, movimientos programados o los mismos bolsillos de la copia, se reemplazan sin aviso ni respaldo.
+            </p>
+            <p>
+              La copia ocupa espacio en tu iCloud y nosotros no cobramos por él. Si se llena, la sincronización queda en pausa.
+            </p>
+            <p>
+              No se sincronizan las fotos de recibos y metas, las imágenes que uses como ícono, tu PIN ni lo que un asistente de IA dejó por revisar. Eso sí, si al conectar un dispositivo o traer la copia aceptas juntar o reemplazar datos, Bolsillos guarda antes un respaldo cifrado con tu contraseña, que incluye esas fotos e imágenes. Queda donde guardas tus respaldos automáticos, que puede ser tu iCloud Drive, hasta que tú lo borres. Si todavía no tienes respaldos automáticos, te pedimos activarlos y elegir una contraseña; después puedes apagarlos. Si traes tus datos después de olvidar tu PIN, es posible que no se guarde ese respaldo.
             </p>
             <p>
               Bolsillos cifra esos datos en tu dispositivo antes de enviarlos. Para conectar otro, lo apruebas desde uno ya conectado o escribes la clave que guardaste al encender la sincronización. Desde iOS 18 o macOS 15 también puedes crear una llave de acceso: Apple la guarda en tu Llavero de iCloud y con ella conectas otro dispositivo con Face ID, Touch ID o el código, sin escribir la clave.
             </p>
             <p>
-              Guarda bien esa clave: la llave de acceso no sirve para recuperar tus datos si olvidas el PIN de Bolsillos. Para sincronizar, nosotros no recibimos tus datos ni la clave, y no podemos abrir la copia. Si pierdes la clave, la llave de acceso y todos tus dispositivos, no podemos recuperarla.
+              Guarda bien esa clave: la llave de acceso no sirve para recuperar tus datos si olvidas el PIN de Bolsillos. Para sincronizar, nosotros no recibimos tus datos ni la clave, y no podemos abrir la copia. Si pierdes la clave, la llave de acceso y todos tus dispositivos, no podemos recuperar esos datos, pero sí puedes borrar la copia (ver sección 7).
             </p>
             <p>
               Si en tu iPhone o iPad compartes tu resumen para conectar a Claude o ChatGPT, ese resumen sí se guarda en un servidor de Bolsillos e incluye también lo que llegó de tus otros dispositivos, según los permisos que diste. En el Mac, el resumen que lee tu asistente también lo incluye, pero no pasa por ese servidor. Por ejemplo, algo que anotas en el Mac puede llegar a Claude o ChatGPT desde tu iPhone (ver sección 6).
@@ -232,16 +234,13 @@
               a mano.
             </p>
             <p>
-              En Android, el comportamiento depende del modelo de tu dispositivo. Dispositivos modernos con reconocimiento de voz on-device
-              (Pixel 6 y superiores, Galaxy S22 y superiores, y otros equivalentes) procesan el audio localmente. En dispositivos sin esa
-              capacidad, el sistema operativo Android puede enviar el audio temporalmente a Google Speech Services para transcripción — este
-              comportamiento lo gestiona Android, no Bolsillos. Si esto te incomoda y no estás seguro de la capacidad de tu dispositivo, no
-              uses el registro por voz: cualquier movimiento se puede registrar manualmente. Bolsillos no almacena ni envía a sus servidores
-              el audio ni la transcripción.
+              En Android, cuando salga esa versión, dependerá de tu teléfono: algunos convierten la voz en texto ahí mismo y otros pueden enviar el audio a Google.
             </p>
             <p>
-              <strong>Lectura de recibos (OCR).</strong> Tanto en iOS como en Android usamos Google ML Kit Text Recognition en modo
-              on-device — el modelo de reconocimiento de texto Latin viene embedded en el bundle de la app. La imagen y el texto del recibo se leen en tu dispositivo, y Google no los recibe. Su componente sí puede enviarle datos técnicos del dispositivo y de la app, un identificador de la instalación y datos de uso y rendimiento. Si guardas el recibo, la foto va también en tus respaldos, y los datos que registres se tratan como los de cualquier movimiento.
+              Bolsillos no guarda el audio ni lo envía a sus servidores, tampoco la transcripción.
+            </p>
+            <p>
+              <strong>Lectura de recibos (OCR).</strong> Usamos Google ML Kit, que ya viene dentro de la app. La imagen y el texto del recibo se leen en tu dispositivo, y Google no los recibe. Su componente sí puede enviarle datos técnicos del dispositivo y de la app, un identificador de la instalación y datos de uso y rendimiento. Cuando la app lee un recibo, la foto queda en tu dispositivo y va en tus respaldos, aunque no guardes el movimiento. Los datos que registres se tratan como los de cualquier movimiento.
             </p>
             <p>
               En todos los casos, el reconocimiento solo transcribe audio o texto.
@@ -255,8 +254,7 @@
             </p>
             <ul>
               <li>
-                <strong>Compartir un resumen, en iPhone y iPad.</strong> Bolsillos prepara un archivo con tus bolsillos, metas y totales, y tú
-                lo envías a la app que elijas. No pasa por nuestros servidores. Tus movimientos, con fecha, tipo, comercio, cuenta (y la de destino si es una transferencia), bolsillo y monto, solo van si enciendes esa opción.
+                <strong>Compartir un resumen, en iPhone y iPad.</strong> Bolsillos prepara un texto con tus bolsillos, metas y totales, y tú lo copias o lo envías a la app que elijas. No pasa por nuestros servidores. Tus movimientos, con fecha, tipo, comercio, cuenta (y la de destino si es una transferencia), bolsillo y monto, solo van si enciendes esa opción.
               </li>
               <li>
                 <strong>Conectar a Claude o ChatGPT, en iPhone y iPad.</strong> Viene apagado. Si tocas «Compartir y seguir», un resumen se guarda en un
@@ -299,10 +297,9 @@
             </p>
             <h3 id="siri">Siri y Spotlight</h3>
             <p>
-              En iPhone y iPad con iOS 18.2 o posterior, Bolsillos le entrega al buscador del dispositivo el nombre y el disponible de tus
+              En iPhone y iPad, Siri y Atajos pueden decirte cuánto puedes gastar hoy, lo disponible del mes y lo que tienes listo para asignar, con el dispositivo desbloqueado. Desde iOS 18.2, además, Bolsillos le entrega al buscador del dispositivo el nombre y el disponible de tus
               bolsillos, para que los encuentres y le preguntes a Siri por ellos, por sus metas y por lo que llevas gastado. Eso no incluye
-              tus cuentas, tus movimientos ni tus notas. Si enciendes «Datos para Siri», que viene apagado, Siri también puede leer tus
-              cuentas con su saldo y tus 5 movimientos más recientes de los últimos 30 días, con monto, fecha y bolsillo, sin comercios ni
+              tus cuentas, tus movimientos ni tus notas. Si enciendes «Datos para Siri», que viene apagado, Siri también puede leer tus cuentas activas, con su tipo, moneda y saldo, y tus 5 movimientos más recientes de los últimos 30 días, con monto, fecha y bolsillo, sin comercios ni
               notas. Al apagarlo, esos datos se borran. Si le preguntas a Siri por lo que ves en pantalla, Apple puede procesar esa pantalla
               en sus servidores privados.
             </p>
@@ -316,11 +313,16 @@
               <li>
                 <strong>Desde la app:</strong> Configuración → Privacidad y datos → “Borrar todos mis datos”. Esta opción pide confirmación
                 de dos pasos y luego elimina permanentemente todas tus cuentas, bolsillos, movimientos, transferencias, recibos, metas con
-                sus fotos, respaldos y configuración de ese dispositivo. Si usas Bolsillos en otro, repítelo allá. Desde un iPhone o iPad con iCloud encendido, borra también todo lo que haya en la carpeta Bolsillos de tu iCloud Drive, incluidos los respaldos de tus otros dispositivos. Desde un Mac, borra allá solo la carpeta «Mac» de Bolsillos, si existe, con los respaldos de todos tus Mac. Si la app no puede entrar a iCloud Drive, borra lo del dispositivo y los respaldos siguen allá. Desde la versión 2.1 te avisa en la mayoría de los casos, pero no en todos: revisa tú la carpeta Bolsillos de iCloud Drive. Apple puede guardar los archivos borrados en «Eliminado» hasta 30 días. Si quieres conservar una copia, usa antes Configuración → Datos y respaldo → “Exportar respaldo” y
+                sus fotos, respaldos y configuración de ese dispositivo. Si usas Bolsillos en otro, repítelo allá. Hazlo con internet.
+                <p>Los respaldos de iCloud Drive se borran así:</p>
+                <p><strong>Desde un iPhone o iPad con iCloud encendido:</strong> todo lo que haya en la carpeta Bolsillos, incluidos los respaldos de tus otros dispositivos.</p>
+                <p><strong>Desde un Mac:</strong> solo la carpeta «Mac», con los respaldos de todos tus Mac. Los del iPhone y el iPad siguen allá.</p>
+                <p><strong>Si la app no puede entrar a iCloud Drive:</strong> borra lo del dispositivo y los respaldos siguen allá. Solo te avisa si en ese momento los respaldos automáticos estaban puestos en iCloud. Por eso, revisa tú la carpeta Bolsillos.</p>
+                <p>Apple puede guardar los archivos borrados hasta 30 días. Si quieres conservar una copia, usa antes Configuración → Datos y respaldo → “Exportar respaldo” y
                 guárdala fuera de la carpeta Bolsillos. Borrar tus datos no cancela tu suscripción: eso se hace en
-                <a href="https://apps.apple.com/account/subscriptions" target="_blank" rel="noopener">tus suscripciones de Apple</a>.
+                <a href="https://apps.apple.com/account/subscriptions" target="_blank" rel="noopener">tus suscripciones de Apple</a>.</p>
                 <p>
-                  Desde cualquiera de los tres también se borra la copia de la sincronización que haya en la cuenta de iCloud de ese dispositivo, aunque la hayas creado desde otro. Hazlo con internet. Tus otros dispositivos conservan sus datos y dejan de sincronizar. Si iCloud no confirma el borrado, la app te avisa para que lo intentes otra vez. Si borras todo con «Olvidé mi PIN», se borran los datos de ese dispositivo y los respaldos, también los de iCloud Drive con las reglas de arriba, pero no la copia de la sincronización.
+                  Desde cualquiera de los tres también se borra la copia de la sincronización que haya en la cuenta de iCloud de ese dispositivo, aunque la hayas creado desde otro. Tus otros dispositivos conservan sus datos y dejan de sincronizar. Si iCloud no confirma el borrado, la app te avisa para que lo intentes otra vez. Si borras todo con «Olvidé mi PIN», se borran los datos de ese dispositivo y los respaldos, también los de iCloud Drive con las reglas de arriba, pero no la copia de la sincronización.
                 </p>
                 <p>
                   Si creaste una llave de acceso, sigue en tu Llavero de iCloud, pero ya no abre nada. Puedes borrarla en la app Contraseñas de Apple.
@@ -337,24 +339,17 @@
               </li>
             </ol>
             <p>
-              Si activaste respaldos en iCloud (en iPhone, iPad o Mac), esos archivos viven en tu cuenta personal de iCloud Drive, encriptados
-              con una llave derivada de tu contraseña personal con PBKDF2-HMAC-SHA256 (600.000 iteraciones; 80.000 si configuraste los respaldos en una versión antigua). Puedes eliminarlos desde Configuración → tu nombre → iCloud → Administrar almacenamiento → Bolsillos en tu
-              iPhone o iPad. En el Mac, abre Finder → iCloud Drive → Bolsillos y borra la carpeta «Mac», si existe.
+              Si activaste respaldos en iCloud (en iPhone, iPad o Mac), esos archivos viven en tu cuenta personal de iCloud Drive, cifrados con tu contraseña personal. Puedes eliminarlos desde Configuración → tu nombre → iCloud → Administrar almacenamiento → Bolsillos en tu
+              iPhone o iPad. En el Mac, abre Finder → iCloud Drive → Bolsillos. En la carpeta «Mac» están los respaldos de tus Mac; los archivos sueltos son los de tu iPhone y tu iPad. Borra los que no quieras conservar.
             </p>
             <p>
               Ojo: si sincronizas, al borrar Bolsillos desde el almacenamiento de iCloud también se puede borrar la copia de la sincronización. Para quitar solo los respaldos, bórralos en la app Archivos, en la carpeta Bolsillos de iCloud Drive.
             </p>
             <p>
-              RevenueCat guarda los datos de la sección 3 con un código de usuario, aunque nunca hayas pagado. Para pedirnos que
-              iniciemos el proceso de eliminación de esos datos, abre Configuración → Privacidad y datos en la app, copia «Tu
+              RevenueCat guarda los datos de la sección 3 con un código de usuario, aunque nunca hayas pagado. Supabase usa ese mismo código para tus compras Fundador o Pionero y tus referidos. Para pedirnos que iniciemos el proceso de eliminación de esos datos, abre con internet Configuración → Privacidad y datos en la app, copia «Tu
               código anónimo» y envíanoslo a <a href="mailto:soporte@bolsillos.app">soporte@bolsillos.app</a>. Sin ese código
               no podemos saber cuáles son tuyos. Cópialo antes de borrar la app. Si usas Bolsillos en más de un dispositivo,
               mándanos el código de cada uno.
-            </p>
-            <p>
-              «Tu código anónimo», el borrado de las fotos de tus metas y el de los respaldos de iCloud desde la app están disponibles desde la versión
-              2.0 (en Mac, desde la 2.1). Si tienes una versión anterior, desinstalar la app quita esas fotos, y los respaldos los borras en iCloud, como se
-              explica arriba.
             </p>
           </div>
         </section>
@@ -397,7 +392,7 @@
               más tiempo, te contamos por qué y cuándo respondemos: máximo 5 días hábiles más para una consulta y 8 para un reclamo.
             </p>
             <p>
-              Los servicios de la sección 3 y los de la página web (Plausible, Sender, GitHub y Google) pueden guardar o procesar datos fuera de Colombia. Conservamos cada dato por el tiempo que indica esta política. El correo de la lista de espera, hasta que te avisemos de la salida en Android o nos pidas borrarlo, lo que pase primero. Los datos de RevenueCat, mientras hagan falta para reconocer tus compras y tu plan o cumplir la ley; puedes pedirnos borrarlos. Los registros de compras y de referidos, mientras hagan falta para reconocer tu plan o cumplir la ley. Esta
+              Los servicios de la sección 3 y los de la página web (Plausible, Sender, GitHub y Google) pueden guardar o procesar datos fuera de Colombia. Conservamos cada dato por el tiempo que indica esta política, y nuestras bases de datos siguen vigentes mientras hagan falta para los usos que describe. El correo de la lista de espera, hasta que te avisemos de la salida en Android o nos pidas borrarlo, lo que pase primero. Los datos de RevenueCat, mientras hagan falta para reconocer tus compras y tu plan o cumplir la ley; puedes pedirnos borrarlos. Los registros de compras y de referidos, mientras hagan falta para reconocer tu plan o cumplir la ley. Esta
               versión rige desde la fecha que aparece arriba.
             </p>
           </div>
