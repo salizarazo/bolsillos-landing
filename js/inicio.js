@@ -909,12 +909,12 @@
     es: [
       'Anota el gasto ahí mismo, apenas pagas.',
       'Mira todos tus bolsillos de una vez: lo que has gastado y lo que queda en cada uno.',
-      'Revisa tus movimientos en una tabla, con buscador, filtros y atajos de teclado.',
+      'Muy pronto. Revisa tus movimientos en una tabla, con buscador, filtros y atajos de teclado.',
     ],
     en: [
       'Log the expense right there, as soon as you pay.',
       'See all your envelopes at once: what you’ve spent and what’s left in each one.',
-      'Go over your transactions in a table, with search, filters and keyboard shortcuts.',
+      'Coming soon. Go over your transactions in a table, with search, filters and keyboard shortcuts.',
     ],
   };
   const estante = $('#estante'),
