@@ -942,7 +942,7 @@
         ponTalla(i);
       }),
   );
-  if (quieto) ponTalla(2);
+  if (quieto) ponTalla(0);
   else {
     eqs.forEach((e) => e.classList.remove('sale'));
     cual.forEach((b, i) => b.setAttribute('aria-pressed', i === 0));
@@ -959,7 +959,7 @@
     );
     escenas.push(() => {
       if (toco) return;
-      if (bajo.matches) return ponTalla(2);
+      if (bajo.matches) return ponTalla(0);
       const r = repisa.getBoundingClientRect(),
         e = estante.getBoundingClientRect(),
         q = $('.talla', estante).getBoundingClientRect();
