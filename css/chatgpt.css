@@ -32,12 +32,22 @@
   overflow: auto;
   border: 2px solid #c9d8e6;
   border-radius: 14px;
-  background: #fff;
+  /* La sombra de abajo avisa que hay más texto y se quita al llegar al final. */
+  background:
+    linear-gradient(#fff0, #fff 70%) bottom/100% 72px no-repeat local,
+    linear-gradient(#0d1f3d00, #0d1f3d47) bottom/100% 44px no-repeat scroll,
+    #fff;
   font: inherit;
   font-size: 16px;
   line-height: 1.5;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+@media (max-width: 480px) {
+  .pide pre {
+    padding: 14px;
+    font-size: 15px;
+  }
 }
 .guia {
   padding-top: clamp(64px, 7vw, 100px);
